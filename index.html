@@ -298,7 +298,27 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 .more span{position:absolute;left:18px;bottom:16px;z-index:2;color:#fff;font:500 15px/1 var(--display);letter-spacing:-.02em}
 .more small{position:absolute;right:18px;bottom:17px;z-index:2;color:rgba(255,255,255,.7);font:400 11px/1 var(--body)}
 .center{display:flex;justify-content:center;margin-top:56px}
-.cases .case:last-of-type{margin-bottom:0}
+.wq{margin:0;padding:clamp(22px,3vw,34px);border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-card)}
+.wq-n{display:flex;align-items:flex-end;gap:14px;padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.wq-n b{font:500 clamp(64px,8vw,104px)/.82 var(--display);letter-spacing:-.06em}
+.wq-n span{font:500 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-bottom:4px}
+.wq blockquote{margin:0;font:400 clamp(16px,1.5vw,19px)/1.5 var(--display);letter-spacing:-.015em;text-wrap:pretty}
+.wq figcaption{display:flex;align-items:center;gap:12px;margin-top:22px}
+.wq figcaption img{width:40px;height:40px;border-radius:99px;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
+.wq figcaption b{display:block;font:500 14px/1.2 var(--display);letter-spacing:-.01em}
+.wq figcaption small{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+.case-mini{display:grid;gap:20px;align-items:center;margin:0 12px;padding:14px;border-radius:16px;background:var(--surface);box-shadow:0 0 0 1px rgba(0,0,0,.04) inset}
+.case-mini .player{aspect-ratio:16/9;border-radius:10px;box-shadow:var(--sh-card)}
+.case-mini .player:hover{transform:translateY(-3px)}
+.case-mini .kicker{margin-bottom:12px}
+.case-mini h3{font-size:clamp(19px,1.8vw,22px);text-wrap:balance}
+.case-mini dl{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:14px}
+.case-mini dt{font:400 11px/1 var(--body);color:var(--muted);margin-bottom:6px}
+.case-mini dd{font:600 15px/1 var(--display);letter-spacing:-.02em}
+.case-mini .btn{justify-self:start}
+.cm-copy{padding:0 6px}
+@media (min-width:860px){.case-mini{grid-template-columns:240px 1fr auto;gap:28px;margin:0 44px;padding:16px 26px 16px 16px}}
+
 
 /* founders page */
 .page{border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);margin-top:calc(var(--sec)*.5)}
@@ -495,7 +515,7 @@ footer nav a:active{transform:none}
         <div class="sbtns"><a class="btn b-dark" href="launch-videos.html" aria-label="Learn more about launch videos">Learn more <svg><use href="#chev"/></svg></a><a class="btn b-soft" href="#book">Work with us</a></div>
       </div>
       <div class="mos" aria-hidden="true">
-        <span class="t wide"><video muted loop playsinline preload="none" poster="assets/svc/launch-main.jpg" data-src="assets/svc/launch-main.mp4"></video></span>
+        <span class="t wide"><video muted loop playsinline preload="none" poster="assets/svc/launch-jobs.jpg" data-src="assets/svc/launch-jobs.mp4"></video></span>
       </div>
     </article>
   </div>
@@ -584,21 +604,33 @@ footer nav a:active{transform:none}
 
     <article class="case rv">
       <div>
-        <span class="kicker"><i></i>Founder story</span>
-        <h3>How a 1985 Steve Jobs tape reached 975K views</h3>
-        <p>“Ask Aristotle a Question” is built from a rare 1985 recording of Jobs at 30, in his own words with no narrator. It opens on a riddle and pays off with what he predicted.</p>
-        <a class="btn b-soft" href="https://www.instagram.com/orgn.media/" target="_blank" rel="noopener">Watch on Instagram <svg><use href="#chev"/></svg></a>
+        <span class="kicker"><i></i>Signups</span>
+        <h3>How Waqademy got 570 signups from 4 videos in its first month</h3>
+        <p>We made four videos for Waqademy. In the first month of uploads they brought in 570 signups, about 140 for every video published.</p>
         <dl class="facts">
-          <div><dt>Views</dt><dd>975K</dd></div>
-          <div><dt>Shares</dt><dd>13K</dd></div>
-          <div><dt>Likes</dt><dd>53K</dd></div>
-          <div><dt>Saves</dt><dd>22K</dd></div>
+          <div><dt>Signups</dt><dd>570</dd></div>
+          <div><dt>Videos published</dt><dd>4</dd></div>
+          <div><dt>Signups per video</dt><dd>~140</dd></div>
+          <div><dt>Timeframe</dt><dd>First month</dd></div>
         </dl>
       </div>
-      <div class="stage">
-        <div class="player"><video muted loop playsinline preload="none" poster="assets/card-aristotle.jpg" data-src="assets/card-aristotle.mp4"></video></div>
-        <footer><span>Ask Aristotle a Question · 0:49</span><a href="https://www.instagram.com/orgn.media/" target="_blank" rel="noopener">@orgn.media ›</a></footer>
+      <div class="stage even">
+        <figure class="wq">
+          <div class="wq-n"><b>570</b><span>signups<br>from 4 videos</span></div>
+          <blockquote>“The numbers speak for themselves. We had 570 signups from just 4 videos in the first month of uploads.”</blockquote>
+          <figcaption><img src="assets/clients/waqas-majeed.jpg" alt="" loading="lazy" width="160" height="160"><span><b>Waqas Majeed</b><small>Founder, Waqademy</small></span></figcaption>
+        </figure>
       </div>
+    </article>
+
+    <article class="case-mini rv">
+      <div class="player"><video muted loop playsinline preload="none" poster="assets/card-aristotle.jpg" data-src="assets/card-aristotle.mp4"></video></div>
+      <div class="cm-copy">
+        <span class="kicker"><i></i>Founder story</span>
+        <h3>How a 1985 Steve Jobs tape reached 975K views</h3>
+        <dl><div><dt>Views</dt><dd>975K</dd></div><div><dt>Likes</dt><dd>53K</dd></div><div><dt>Saves</dt><dd>22K</dd></div><div><dt>Shares</dt><dd>13K</dd></div></dl>
+      </div>
+      <a class="btn b-soft" href="https://www.instagram.com/orgn.media/" target="_blank" rel="noopener">Watch on Instagram <svg><use href="#chev"/></svg></a>
     </article>
 
     <div class="center rv"><a class="btn b-soft" href="case-studies.html">View all case studies <svg><use href="#chev"/></svg></a></div>
