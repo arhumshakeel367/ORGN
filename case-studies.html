@@ -468,6 +468,19 @@ footer nav a:active{transform:none}
 .shorts em{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:6px;padding:34px 12px 12px;background:linear-gradient(to top,rgba(0,0,0,.92) 36%,transparent);color:#fff;font:500 16px/1 var(--display);font-style:normal;letter-spacing:-.02em}
 .shorts em svg{width:15px;height:15px}
 .shorts .note{display:flex;align-items:flex-end;padding:18px;border-radius:12px;border:1px dashed var(--line);font-size:14px;line-height:1.6;color:var(--muted)}
+.slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:400/627;border-radius:12px;border:1px dashed var(--line-h);background:repeating-linear-gradient(135deg,transparent 0 11px,rgba(0,0,0,.025) 11px 12px),var(--surface);text-align:center}
+.shorts .slot{box-shadow:none;background:repeating-linear-gradient(135deg,transparent 0 11px,rgba(0,0,0,.025) 11px 12px),var(--surface)}
+.slot i{font:500 11px/1.4 var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.slot small{font:400 12px/1 var(--body);color:var(--muted)}
+.slot.wide{aspect-ratio:16/10}
+.wres{display:grid;gap:14px;padding:0 12px}
+.wquote{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(24px,3vw,36px);border-radius:16px;background:#07090b;color:var(--snow)}
+.wquote blockquote{margin:0;font:400 clamp(18px,1.9vw,24px)/1.45 var(--display);letter-spacing:-.02em;text-wrap:pretty}
+.wquote figcaption{display:flex;align-items:center;gap:12px}
+.wquote figcaption img{width:44px;height:44px;border-radius:99px;object-fit:cover}
+.wquote figcaption b{display:block;font:500 15px/1.2 var(--display)}
+.wquote figcaption small{display:block;margin-top:3px;font-size:12px;color:rgba(244,244,242,.6)}
+@media (min-width:720px){.wres{grid-template-columns:1fr 1fr;padding:0 44px}}
 .bax{display:grid;gap:14px;padding:0 12px}
 .bax .side{padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-card)}
 .bax .side.on{background:#07090b;border-color:transparent;color:var(--snow)}
@@ -537,6 +550,7 @@ footer nav a:active{transform:none}
     <nav class="toc" aria-label="Case studies">
       <a href="#orgn"><span class="n">01</span><div><b>ORGN’s page</b><small>789 → 6,410 followers in 31 days</small></div><svg><use href="#chev"/></svg></a>
       <a href="#jhs"><span class="n">02</span><div><b>The James Hempton Show</b><small>323 → 1.03K subscribers in 2.5 months</small></div><svg><use href="#chev"/></svg></a>
+      <a href="#waqademy"><span class="n">03</span><div><b>Waqademy</b><small>570 signups from 4 videos in the first month</small></div><svg><use href="#chev"/></svg></a>
     </nav>
   </div></div>
 </header>
@@ -613,6 +627,44 @@ footer nav a:active{transform:none}
     <div class="sub rv"><h3>What it led to</h3></div>
     <div class="two rv">
       <p>Shorts now reach 10,000+ views consistently, and the show is easier to pitch. Guests say yes more readily to a podcast they have already seen in their feed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cs" id="waqademy">
+  <div class="rail">
+    <div class="cs-mark rv"><b>03</b><span>Case study</span><i>Waqademy</i><em>Ed tech</em></div>
+    <div class="cs-top rv">
+      <div>
+        <div class="who"><img src="assets/clients/waqas-majeed.jpg" alt="" width="88" height="88"><span>Signups</span></div>
+        <h2>How Waqademy got 570 signups from 4 videos in its first month</h2>
+      </div>
+      <p>Waqademy is an ed tech platform that teaches students business, economics and entrepreneurship. Founder Waqas Majeed needed students to find it and sign up.</p>
+    </div>
+    <dl class="stats rv">
+      <div><dt>Signups</dt><dd>570</dd></div>
+      <div><dt>Videos published</dt><dd>4</dd></div>
+      <div><dt>Signups per video</dt><dd>~140</dd></div>
+      <div><dt>Timeframe</dt><dd>First month</dd></div>
+    </dl>
+
+    <div class="sub rv"><h3>The four videos</h3><span>Published in the first month of uploads</span></div>
+    <div class="shorts rv"><span class="slot"><i>Video 01</i><small>Image to come</small></span><span class="slot"><i>Video 02</i><small>Image to come</small></span><span class="slot"><i>Video 03</i><small>Image to come</small></span><span class="slot"><i>Video 04</i><small>Image to come</small></span></div>
+
+    <div class="sub rv"><h3>What we did</h3></div>
+    <div class="pts three">
+      <article class="pt rv"><span class="n">01</span><h4>Made for students</h4><p>Each video was written for the students Waqademy teaches, on the subjects it teaches: business, economics and entrepreneurship.</p></article>
+      <article class="pt rv"><span class="n">02</span><h4>Few videos, each one built to convert</h4><p>Four videos went out in the month. Each was scripted and edited to send the viewer to sign up, not only to be watched.</p></article>
+      <article class="pt rv"><span class="n">03</span><h4>Measured in signups</h4><p>We counted signups, not views. The four videos brought in 570, about 140 each.</p></article>
+    </div>
+
+    <div class="sub rv"><h3>The result</h3></div>
+    <div class="wres rv">
+      <span class="slot wide"><i>Signups dashboard</i><small>Image to come</small></span>
+      <figure class="wquote">
+        <blockquote>“The numbers speak for themselves. We had 570 signups from just 4 videos in the first month of uploads. The results were pretty insane, and communication with Arhum and his team has been absolutely seamless.”</blockquote>
+        <figcaption><img src="assets/clients/waqas-majeed.jpg" alt="" loading="lazy" width="160" height="160"><span><b>Waqas Majeed</b><small>Founder, Waqademy</small></span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
