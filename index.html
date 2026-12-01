@@ -239,6 +239,24 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 .proof .label{display:inline-block;margin-bottom:18px}
 .proof h2{font-size:clamp(34px,4.4vw,56px);margin:0 auto}
 .proof .lead{margin:16px auto 0;max-width:30em;font-size:16px;line-height:1.5;color:var(--snow-50)}
+.proof .rcards-rail{padding-top:44px}
+.rcards{display:grid;gap:10px;padding:0 12px;text-align:left}
+.rcard{display:flex;align-items:stretch;gap:14px;padding:10px;border-radius:14px;background:rgba(255,255,255,.045);box-shadow:0 0 0 1px rgba(255,255,255,.1) inset,0 24px 50px -24px rgba(0,0,0,.8);color:var(--snow);transition:transform .7s var(--spring)}
+.rcard:hover{transform:translateY(-4px)}
+.rcard:active{transform:none}
+.rcard:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.rcard img{flex:none;width:78px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:8px}
+.rcard div{display:flex;flex-direction:column;min-width:0;padding:4px 4px 4px 0}
+.rcard small{font:400 12px/1.2 var(--body);color:var(--snow-50)}
+.rcard b{margin-top:5px;font:500 16px/1.2 var(--display);letter-spacing:-.02em}
+.rcard .v{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font:500 12px/1 var(--mono);letter-spacing:.02em}
+.rcard .v svg{width:13px;height:13px}
+.rcard .go{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:12px;font:500 13px/1 var(--body);color:var(--snow-70)}
+.rcard .go svg{width:11px;height:11px;transition:transform .5s var(--spring)}
+.rcard:hover .go{color:var(--snow)}
+.rcard:hover .go svg{transform:translateX(3px)}
+@media (min-width:600px){.rcards{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.rcards{grid-template-columns:repeat(4,1fr);padding:0 44px}}
 .proof-rows{position:relative;margin-top:52px;display:grid;gap:18px}
 .proof-row{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .proof-t{display:flex;width:max-content;animation:mq 70s linear infinite}
@@ -298,6 +316,10 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 .more span{position:absolute;left:18px;bottom:16px;z-index:2;color:#fff;font:500 15px/1 var(--display);letter-spacing:-.02em}
 .more small{position:absolute;right:18px;bottom:17px;z-index:2;color:rgba(255,255,255,.7);font:400 11px/1 var(--body)}
 .center{display:flex;justify-content:center;margin-top:56px}
+.cases .case:last-of-type{margin-bottom:0}
+.wq-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}
+.wq-top img{height:34px;width:auto}
+.wq-top span{padding:5px 10px;border-radius:99px;background:var(--surface);box-shadow:0 0 0 1px var(--line) inset;font:500 11px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
 .wq{margin:0;padding:clamp(22px,3vw,34px);border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-card)}
 .wq-n{display:flex;align-items:flex-end;gap:14px;padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
 .wq-n b{font:500 clamp(64px,8vw,104px)/.82 var(--display);letter-spacing:-.06em}
@@ -532,6 +554,26 @@ footer nav a:active{transform:none}
     <div class="proof-row"><div class="proof-t"><img src="assets/proof/aristotle.jpg" alt="" loading="lazy" width="640" height="377"><img src="assets/proof/dalen.jpg" alt="" loading="lazy" width="640" height="376"><img src="assets/proof/account30.jpg" alt="" loading="lazy" width="640" height="440"><img src="assets/proof/r204k.jpg" alt="" loading="lazy" width="640" height="414"><img src="assets/proof/jensen.jpg" alt="" loading="lazy" width="640" height="379"><img src="assets/proof/r114k.jpg" alt="" loading="lazy" width="640" height="382"><img src="assets/proof/r54k.jpg" alt="" loading="lazy" width="640" height="379"><img src="assets/proof/aristotle.jpg" alt="" loading="lazy" width="640" height="377"><img src="assets/proof/dalen.jpg" alt="" loading="lazy" width="640" height="376"><img src="assets/proof/account30.jpg" alt="" loading="lazy" width="640" height="440"><img src="assets/proof/r204k.jpg" alt="" loading="lazy" width="640" height="414"><img src="assets/proof/jensen.jpg" alt="" loading="lazy" width="640" height="379"><img src="assets/proof/r114k.jpg" alt="" loading="lazy" width="640" height="382"><img src="assets/proof/r54k.jpg" alt="" loading="lazy" width="640" height="379"></div></div>
     <div class="proof-row"><div class="proof-t rev"><img src="assets/proof/godfather.jpg" alt="" loading="lazy" width="640" height="376"><img src="assets/proof/r150k.jpg" alt="" loading="lazy" width="640" height="415"><img src="assets/proof/account30-nov18.jpg" alt="" loading="lazy" width="640" height="438"><img src="assets/proof/dentist.jpg" alt="" loading="lazy" width="640" height="382"><img src="assets/proof/r43k.jpg" alt="" loading="lazy" width="640" height="376"><img src="assets/proof/r419k.jpg" alt="" loading="lazy" width="640" height="383"><img src="assets/proof/r340k.jpg" alt="" loading="lazy" width="640" height="383"><img src="assets/proof/r958k.jpg" alt="" loading="lazy" width="640" height="389"><img src="assets/proof/godfather.jpg" alt="" loading="lazy" width="640" height="376"><img src="assets/proof/r150k.jpg" alt="" loading="lazy" width="640" height="415"><img src="assets/proof/account30-nov18.jpg" alt="" loading="lazy" width="640" height="438"><img src="assets/proof/dentist.jpg" alt="" loading="lazy" width="640" height="382"><img src="assets/proof/r43k.jpg" alt="" loading="lazy" width="640" height="376"><img src="assets/proof/r419k.jpg" alt="" loading="lazy" width="640" height="383"><img src="assets/proof/r340k.jpg" alt="" loading="lazy" width="640" height="383"><img src="assets/proof/r958k.jpg" alt="" loading="lazy" width="640" height="389"></div></div>
   </div>
+  <div class="rail rcards-rail">
+    <div class="rcards">
+      <a class="rcard rv" href="https://www.instagram.com/reel/DfmLkh0IWB8/" target="_blank" rel="noopener">
+        <img src="assets/top/jobs.jpg" alt="" loading="lazy" width="360" height="640">
+        <div><small>Steve Jobs</small><b>Ask Aristotle a Question</b><span class="v"><svg><use href="#eye"/></svg>975K views</span><span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span></div>
+      </a>
+      <a class="rcard rv" href="https://www.instagram.com/reel/Df4kxJfokU2/" target="_blank" rel="noopener">
+        <img src="assets/top/jensen-2.jpg" alt="" loading="lazy" width="360" height="640">
+        <div><small>Jensen Huang</small><b>Nobody Wanted It</b><span class="v"><svg><use href="#eye"/></svg>510K views</span><span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span></div>
+      </a>
+      <a class="rcard rv" href="https://www.instagram.com/reel/DfZTZoEISPZ/" target="_blank" rel="noopener">
+        <img src="assets/top/jensen-1.jpg" alt="" loading="lazy" width="360" height="640">
+        <div><small>Jensen Huang</small><b>Ample Doses</b><span class="v"><svg><use href="#eye"/></svg>343K views</span><span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span></div>
+      </a>
+      <a class="rcard rv" href="https://www.instagram.com/reel/DgU51NNIBcL/" target="_blank" rel="noopener">
+        <img src="assets/top/luckey.jpg" alt="" loading="lazy" width="360" height="640">
+        <div><small>Palmer Luckey</small><b>I Acquired Them</b><span class="v"><svg><use href="#eye"/></svg>97.8K views</span><span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span></div>
+      </a>
+    </div>
+  </div>
 </section>
 
 <section class="cases" id="case-studies">
@@ -617,21 +659,12 @@ footer nav a:active{transform:none}
       </div>
       <div class="stage even">
         <figure class="wq">
+          <div class="wq-top"><img src="assets/clients/waqademy-logo.png" alt="Waqademy" width="520" height="237"><span>Ed tech</span></div>
           <div class="wq-n"><b>570</b><span>signups<br>from 4 videos</span></div>
           <blockquote>“The numbers speak for themselves. We had 570 signups from just 4 videos in the first month of uploads.”</blockquote>
           <figcaption><img src="assets/clients/waqas-majeed.jpg" alt="" loading="lazy" width="160" height="160"><span><b>Waqas Majeed</b><small>Founder, Waqademy</small></span></figcaption>
         </figure>
       </div>
-    </article>
-
-    <article class="case-mini rv">
-      <div class="player"><video muted loop playsinline preload="none" poster="assets/card-aristotle.jpg" data-src="assets/card-aristotle.mp4"></video></div>
-      <div class="cm-copy">
-        <span class="kicker"><i></i>Founder story</span>
-        <h3>How a 1985 Steve Jobs tape reached 975K views</h3>
-        <dl><div><dt>Views</dt><dd>975K</dd></div><div><dt>Likes</dt><dd>53K</dd></div><div><dt>Saves</dt><dd>22K</dd></div><div><dt>Shares</dt><dd>13K</dd></div></dl>
-      </div>
-      <a class="btn b-soft" href="https://www.instagram.com/orgn.media/" target="_blank" rel="noopener">Watch on Instagram <svg><use href="#chev"/></svg></a>
     </article>
 
     <div class="center rv"><a class="btn b-soft" href="case-studies.html">View all case studies <svg><use href="#chev"/></svg></a></div>
