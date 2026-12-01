@@ -392,6 +392,45 @@ footer nav a:active{transform:none}
 .reelwall img{position:absolute;left:50%;top:50%;width:215%;max-width:none;height:auto;transform:translate(-50%,-50%) rotateX(24deg) rotateZ(-8deg) scale(1.02);transition:transform 1.4s var(--spring)}
 .reelwall:hover img{transform:translate(-50%,-52%) rotateX(24deg) rotateZ(-8deg) scale(1.07)}
 .reelwall::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 90% at 50% 40%,rgba(6,7,9,0) 40%,rgba(6,7,9,.7) 100%);box-shadow:0 0 0 1px rgba(255,255,255,.12) inset}
+
+/* phone menu + larger tap targets */
+.mbtn{display:inline-grid;place-content:center;gap:5px;flex:none;width:44px;height:44px;margin-left:8px;border-radius:99px;background:rgba(255,255,255,.12);box-shadow:0 0 0 1px rgba(255,255,255,.28) inset;color:var(--snow);transition:transform .5s var(--spring),opacity .3s}
+.mbtn i{display:block;width:16px;height:1.5px;border-radius:2px;background:currentColor;transition:transform .5s var(--spring)}
+.mbtn:hover{opacity:.85}
+.mbtn:active{transform:scale(.94)}
+.mbtn:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.pill .mbtn{width:40px;height:40px;margin-left:6px;background:rgba(10,10,10,.06);box-shadow:0 0 0 1px rgba(10,10,10,.14) inset;color:var(--ink)}
+.mnav{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;padding:22px 24px 32px;background:rgba(3,4,5,.97);color:var(--snow);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .35s ease,transform .6s var(--spring),visibility 0s .35s;overflow-y:auto}
+.mnav.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .6s var(--spring)}
+.mnav-top{display:flex;align-items:center;justify-content:space-between}
+.mnav-top img{width:44px;height:44px;object-fit:contain}
+.mnav .mbtn{margin:0}
+.mnav .mbtn i:first-child{transform:translateY(3.25px) rotate(45deg)}
+.mnav .mbtn i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+.mnav nav{display:flex;flex-direction:column;margin-top:36px}
+.mnav nav a{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);font:500 30px/1.1 var(--display);letter-spacing:-.04em;transition:opacity .3s,transform .5s var(--spring)}
+.mnav nav a svg{width:14px;height:14px;opacity:.5}
+.mnav nav a:hover{opacity:.7}
+.mnav nav a:active{transform:translateX(4px)}
+.mnav nav a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.mnav .sub{margin-top:26px;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(244,244,242,.5)}
+.mnav .sub+nav{margin-top:6px}
+.mnav .sub+nav a{font-size:20px;padding:14px 0}
+.mnav .btn{margin-top:auto;justify-content:center;padding:17px 20px}
+.mnav .sub+nav+.btn{margin-top:32px}
+@media (min-width:720px){.mbtn,.mnav{display:none}}
+@media (max-width:719px){
+  .nav-in>.btn,.pill>.btn{margin-left:auto}
+  .btn{padding:15px 18px 15px 20px}
+  .pill .btn{padding:13px 14px 13px 16px}
+  .pill{padding:6px 6px 6px 14px}
+  footer nav a{padding:9px 0;line-height:1.6}
+  footer h4{margin-bottom:10px}
+  footer .blurb a{display:inline-block;padding:10px 0}
+  .legal .soc{gap:4px;margin-right:-12px}
+  .legal a{padding:13px}
+  .legal svg{width:20px;height:20px}
+}
 </style>
 </head>
 <body>
@@ -426,6 +465,15 @@ footer nav a:active{transform:none}
   <a class="brand" href="/" aria-label="ORGN home"><img src="assets/orgn-black.png" alt="ORGN"></a>
   <nav class="links" aria-label="Sections"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#case-studies">Case studies</a><a href="/#faq">FAQ</a></nav>
   <a class="btn b-dark" href="#book">Book a call <svg><use href="#chev"/></svg></a>
+  <button class="mbtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
+</div>
+
+<div class="mnav" id="mnav" aria-hidden="true">
+  <div class="mnav-top"><img src="assets/orgn-white.png" alt="ORGN"><button class="mbtn" type="button" aria-label="Close menu"><i></i><i></i></button></div>
+  <nav aria-label="Menu"><a href="/#services">Services<svg><use href="#chev"/></svg></a><a href="/#work">Work<svg><use href="#chev"/></svg></a><a href="/#case-studies">Case studies<svg><use href="#chev"/></svg></a><a href="/#faq">FAQ<svg><use href="#chev"/></svg></a></nav>
+  <span class="sub">Pages</span>
+  <nav aria-label="Pages"><a href="founder-stories.html">Founder stories<svg><use href="#chev"/></svg></a><a href="podcasting.html">Podcasting<svg><use href="#chev"/></svg></a><a href="launch-videos.html">Launch videos<svg><use href="#chev"/></svg></a><a href="case-studies.html">Case studies in detail<svg><use href="#chev"/></svg></a></nav>
+  <a class="btn b-light" href="#book">Book a call <svg><use href="#chev"/></svg></a>
 </div>
 
 <header class="hero sub-hero dark" id="top">
@@ -436,6 +484,7 @@ footer nav a:active{transform:none}
     <a class="brand" href="/" aria-label="ORGN home"><img src="assets/orgn-white.png" alt="ORGN"></a>
     <nav class="links" aria-label="Primary"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#case-studies">Case studies</a><a href="/#faq">FAQ</a></nav>
     <a class="btn b-light" href="#book">Book a call <svg><use href="#chev"/></svg></a>
+    <button class="mbtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
   </div></div></div>
 
   <div class="rail"><div class="hero-in">
@@ -802,6 +851,18 @@ footer nav a:active{transform:none}
   if('IntersectionObserver' in window) new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();load()}},{rootMargin:'900px'}).observe(box);
   else load();
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href$="#book"]'); if(a)load()});
+})();
+</script>
+<script>
+// phone menu
+(()=>{
+  const m=document.getElementById('mnav'); if(!m)return;
+  const btns=[...document.querySelectorAll('.mbtn')];
+  const set=on=>{m.classList.toggle('on',on); m.setAttribute('aria-hidden',on?'false':'true'); document.documentElement.style.overflow=on?'hidden':''; btns.forEach(b=>b.setAttribute('aria-expanded',on?'true':'false')); if(on){const c=m.querySelector('.mbtn'); c&&c.focus()}};
+  btns.forEach(b=>b.addEventListener('click',()=>set(!m.classList.contains('on'))));
+  m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+  matchMedia('(min-width:720px)').addEventListener('change',e=>{if(e.matches)set(false)});
 })();
 </script>
 </body>
