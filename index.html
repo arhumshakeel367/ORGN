@@ -239,8 +239,11 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 .proof .label{display:inline-block;margin-bottom:18px}
 .proof h2{font-size:clamp(34px,4.4vw,56px);margin:0 auto}
 .proof .lead{margin:16px auto 0;max-width:30em;font-size:16px;line-height:1.5;color:var(--snow-50)}
-.proof .rcards-rail{padding-top:48px}
-.rcards{display:grid;gap:12px;padding:0 12px;text-align:left}
+.rmarq{overflow:hidden;padding:54px 0 64px;text-align:left;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.rmarq-t{display:flex;width:max-content;animation:mq 64s linear infinite;will-change:transform}
+.rmarq:hover .rmarq-t,.rmarq:focus-within .rmarq-t{animation-play-state:paused}
+.rcard{flex:none;width:312px;margin-right:14px}
+@media (prefers-reduced-motion:reduce){.rmarq{overflow-x:auto}.rmarq-t{animation:none}}
 .rcard{display:grid;grid-template-columns:auto 1fr;align-items:stretch;gap:12px 16px;padding:12px;border-radius:16px;background:#fbfbfa;color:#0a0a0a;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 34px 60px -28px rgba(0,0,0,.9),0 10px 22px -12px rgba(0,0,0,.6);transition:transform .7s var(--spring)}
 .rcard:hover{transform:translateY(-5px)}
 .rcard:active{transform:translateY(-1px)}
@@ -258,9 +261,7 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 .rcard .go{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:10px 12px;border-radius:99px;background:#0a0a0a;color:#f4f4f2;font:500 12px/1 var(--body)}
 .rcard .go svg{width:10px;height:10px;transition:transform .5s var(--spring)}
 .rcard:hover .go svg{transform:translateX(3px)}
-@media (min-width:640px){.rcards{grid-template-columns:1fr 1fr}}
-@media (min-width:1180px){.rcards{grid-template-columns:repeat(4,1fr);padding:0 44px}}
-.proof-rows{position:relative;margin-top:52px;display:grid;gap:18px}
+.proof-rows{position:relative;margin-top:0;display:grid;gap:18px}
 .proof-row{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .proof-t{display:flex;width:max-content;animation:mq 70s linear infinite}
 .proof-t.rev{animation-direction:reverse}
@@ -493,15 +494,16 @@ footer nav a:active{transform:none}
   .legal svg{width:20px;height:20px}
 }
 @media (max-width:639px){
-  .rcards{display:flex;gap:10px;margin:0 calc(var(--gut)*-1);padding:6px 20px 26px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .rcards::-webkit-scrollbar{display:none}
-  .rcard{flex:none;width:min(80vw,310px);scroll-snap-align:center}
-  .rcard.rv{opacity:1;transform:none}
-  .proof .rcards-rail{padding-top:36px}
-  .proof-rows{margin-top:26px}
+  .rmarq{padding:36px 0 34px}
+  .rcard{width:min(80vw,310px);margin-right:10px}
   .hero-in::before{content:"";position:absolute;left:0;right:0;top:50%;height:440px;transform:translateY(-50%);z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(1,2,3,0),rgba(1,2,3,.86) 24%,rgba(1,2,3,.86) 76%,rgba(1,2,3,0))}
 }
 @media (hover:none) and (pointer:coarse){
+  .rmarq{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:none;mask-image:none;padding-left:20px;padding-right:10px;scroll-padding-left:20px}
+  .rmarq::-webkit-scrollbar{display:none}
+  .rmarq-t{animation:none}
+  .rmarq-t>.rcard{scroll-snap-align:start}
+  .rmarq-t>.rcard:nth-child(n+9){display:none}
   .tmarq{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:none;mask-image:none;padding-left:20px;padding-right:6px;scroll-padding-left:20px}
   .tmarq::-webkit-scrollbar{display:none}
   .tmarq-t{animation:none}
@@ -627,37 +629,133 @@ footer nav a:active{transform:none}
     <h2 class="rv">Curated Content.</h2>
     <p class="lead rv">Quality at a cadence that cannot be replicated.</p>
   </div>
-  <div class="rail rcards-rail">
-    <div class="rcards">
-      <a class="rcard rv" href="https://www.instagram.com/reel/DfmLkh0IWB8/" target="_blank" rel="noopener">
+  <div class="rmarq rv">
+    <div class="rmarq-t">
+      <a class="rcard" href="https://www.instagram.com/reel/DfmLkh0IWB8/" target="_blank" rel="noopener">
         <span class="cov"><img src="assets/top/jobs.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Steve Jobs</small><b>Ask Aristotle a Question</b>
-          <span class="nums"><span><i>Views</i><em>1M</em></span><span><i>Likes</i><em>61.8K</em></span><span><i>Comments</i><em>286</em></span></span>
+          <span class="nums"><span><i>Views</i><em>1M</em></span><span><i>Likes</i><em>63K</em></span><span><i>Comments</i><em>290</em></span></span>
         </span>
         <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
       </a>
-      <a class="rcard rv" href="https://www.instagram.com/reel/Df4kxJfokU2/" target="_blank" rel="noopener">
+      <a class="rcard" href="https://www.instagram.com/reel/Df4kxJfokU2/" target="_blank" rel="noopener">
         <span class="cov"><img src="assets/top/jensen-2.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Jensen Huang</small><b>Nobody Wanted It</b>
-          <span class="nums"><span><i>Views</i><em>610K</em></span><span><i>Likes</i><em>47.9K</em></span><span><i>Comments</i><em>156</em></span></span>
+          <span class="nums"><span><i>Views</i><em>633K</em></span><span><i>Likes</i><em>49.7K</em></span><span><i>Comments</i><em>158</em></span></span>
         </span>
         <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
       </a>
-      <a class="rcard rv" href="https://www.instagram.com/reel/DfZTZoEISPZ/" target="_blank" rel="noopener">
+      <a class="rcard" href="https://www.instagram.com/reel/DfZTZoEISPZ/" target="_blank" rel="noopener">
         <span class="cov"><img src="assets/top/jensen-1.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Jensen Huang</small><b>Ample Doses of Pain</b>
-          <span class="nums"><span><i>Views</i><em>350K</em></span><span><i>Likes</i><em>20.8K</em></span><span><i>Comments</i><em>125</em></span></span>
+          <span class="nums"><span><i>Views</i><em>351K</em></span><span><i>Likes</i><em>20.8K</em></span><span><i>Comments</i><em>125</em></span></span>
         </span>
         <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
       </a>
-      <a class="rcard rv" href="https://www.instagram.com/reel/DgU51NNIBcL/" target="_blank" rel="noopener">
+      <a class="rcard" href="https://www.instagram.com/reel/DgU51NNIBcL/" target="_blank" rel="noopener">
         <span class="cov"><img src="assets/top/luckey.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Palmer Luckey</small><b>I Acquired Them</b>
-          <span class="nums"><span><i>Views</i><em>117K</em></span><span><i>Likes</i><em>10.7K</em></span><span><i>Comments</i><em>62</em></span></span>
+          <span class="nums"><span><i>Views</i><em>128K</em></span><span><i>Likes</i><em>11.9K</em></span><span><i>Comments</i><em>70</em></span></span>
+        </span>
+        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+      </a>
+      <a class="rcard" href="https://www.instagram.com/reel/DgUMxo3I-wI/" target="_blank" rel="noopener">
+        <span class="cov"><img src="assets/top/zuckerberg.jpg" alt="" loading="lazy" width="360" height="640"></span>
+        <span class="body">
+          <small>Mark Zuckerberg</small><b>Working for Them</b>
+          <span class="nums"><span><i>Views</i><em>60.6K</em></span><span><i>Likes</i><em>1.7K</em></span><span><i>Comments</i><em>13</em></span></span>
+        </span>
+        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+      </a>
+      <a class="rcard" href="https://www.instagram.com/reel/DgK2UmWoWiW/" target="_blank" rel="noopener">
+        <span class="cov"><img src="assets/top/wang.jpg" alt="" loading="lazy" width="360" height="640"></span>
+        <span class="body">
+          <small>Alexandr Wang</small><b>Why Not Us</b>
+          <span class="nums"><span><i>Views</i><em>54.5K</em></span><span><i>Likes</i><em>4.1K</em></span><span><i>Comments</i><em>9</em></span></span>
+        </span>
+        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+      </a>
+      <a class="rcard" href="https://www.instagram.com/reel/DfjfbikImIz/" target="_blank" rel="noopener">
+        <span class="cov"><img src="assets/top/jobs-money.jpg" alt="" loading="lazy" width="360" height="640"></span>
+        <span class="body">
+          <small>Steve Jobs</small><b>Never for the Money</b>
+          <span class="nums"><span><i>Views</i><em>35.7K</em></span><span><i>Likes</i><em>3.4K</em></span><span><i>Comments</i><em>10</em></span></span>
+        </span>
+        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+      </a>
+      <a class="rcard" href="https://www.instagram.com/reel/Df158IUo8sC/" target="_blank" rel="noopener">
+        <span class="cov"><img src="assets/top/jobs-idea.jpg" alt="" loading="lazy" width="360" height="640"></span>
+        <span class="body">
+          <small>Steve Jobs</small><b>A Great Idea Isn’t Enough</b>
+          <span class="nums"><span><i>Views</i><em>22.8K</em></span><span><i>Likes</i><em>1.9K</em></span><span><i>Comments</i><em>6</em></span></span>
+        </span>
+        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+      </a>
+      <a class="rcard" href="https://www.instagram.com/reel/DfmLkh0IWB8/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="cov"><img src="assets/top/jobs.jpg" alt="" loading="lazy" width="360" height="640"></span>
+        <span class="body">
+          <small>Steve Jobs</small><b>Ask Aristotle a Question</b>
+          <span class="nums"><span><i>Views</i><em>1M</em></span><span><i>Likes</i><em>63K</em></span><span><i>Comments</i><em>290</em></span></span>
+        </span>
+        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+      </a>
+      <a class="rcard" href="https://www.instagram.com/reel/Df4kxJfokU2/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="cov"><img src="assets/top/jensen-2.jpg" alt="" loading="lazy" width="360" height="640"></span>
+        <span class="body">
+          <small>Jensen Huang</small><b>Nobody Wanted It</b>
+          <span class="nums"><span><i>Views</i><em>633K</em></span><span><i>Likes</i><em>49.7K</em></span><span><i>Comments</i><em>158</em></span></span>
+        </span>
+        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+      </a>
+      <a class="rcard" href="https://www.instagram.com/reel/DfZTZoEISPZ/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="cov"><img src="assets/top/jensen-1.jpg" alt="" loading="lazy" width="360" height="640"></span>
+        <span class="body">
+          <small>Jensen Huang</small><b>Ample Doses of Pain</b>
+          <span class="nums"><span><i>Views</i><em>351K</em></span><span><i>Likes</i><em>20.8K</em></span><span><i>Comments</i><em>125</em></span></span>
+        </span>
+        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+      </a>
+      <a class="rcard" href="https://www.instagram.com/reel/DgU51NNIBcL/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="cov"><img src="assets/top/luckey.jpg" alt="" loading="lazy" width="360" height="640"></span>
+        <span class="body">
+          <small>Palmer Luckey</small><b>I Acquired Them</b>
+          <span class="nums"><span><i>Views</i><em>128K</em></span><span><i>Likes</i><em>11.9K</em></span><span><i>Comments</i><em>70</em></span></span>
+        </span>
+        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+      </a>
+      <a class="rcard" href="https://www.instagram.com/reel/DgUMxo3I-wI/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="cov"><img src="assets/top/zuckerberg.jpg" alt="" loading="lazy" width="360" height="640"></span>
+        <span class="body">
+          <small>Mark Zuckerberg</small><b>Working for Them</b>
+          <span class="nums"><span><i>Views</i><em>60.6K</em></span><span><i>Likes</i><em>1.7K</em></span><span><i>Comments</i><em>13</em></span></span>
+        </span>
+        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+      </a>
+      <a class="rcard" href="https://www.instagram.com/reel/DgK2UmWoWiW/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="cov"><img src="assets/top/wang.jpg" alt="" loading="lazy" width="360" height="640"></span>
+        <span class="body">
+          <small>Alexandr Wang</small><b>Why Not Us</b>
+          <span class="nums"><span><i>Views</i><em>54.5K</em></span><span><i>Likes</i><em>4.1K</em></span><span><i>Comments</i><em>9</em></span></span>
+        </span>
+        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+      </a>
+      <a class="rcard" href="https://www.instagram.com/reel/DfjfbikImIz/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="cov"><img src="assets/top/jobs-money.jpg" alt="" loading="lazy" width="360" height="640"></span>
+        <span class="body">
+          <small>Steve Jobs</small><b>Never for the Money</b>
+          <span class="nums"><span><i>Views</i><em>35.7K</em></span><span><i>Likes</i><em>3.4K</em></span><span><i>Comments</i><em>10</em></span></span>
+        </span>
+        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+      </a>
+      <a class="rcard" href="https://www.instagram.com/reel/Df158IUo8sC/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="cov"><img src="assets/top/jobs-idea.jpg" alt="" loading="lazy" width="360" height="640"></span>
+        <span class="body">
+          <small>Steve Jobs</small><b>A Great Idea Isn’t Enough</b>
+          <span class="nums"><span><i>Views</i><em>22.8K</em></span><span><i>Likes</i><em>1.9K</em></span><span><i>Comments</i><em>6</em></span></span>
         </span>
         <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
       </a>
