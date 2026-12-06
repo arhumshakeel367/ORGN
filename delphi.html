@@ -515,7 +515,7 @@ function endcard(p,t,q,cta,live,big){
 }
 function render(p,t){
   const rank=[...T].sort((a,b)=>b.tot-a.tot).indexOf(t)+1, by=Object.fromEntries(p.foot.map(f=>[f.id,f])), th=id=>'assets/delphi/p/'+p.slug+'/'+id+'.webp';
-  const sec=(id,no,label,h,lede,body)=>'<section class="dsec" id="d-'+id+'"><div class="rail"><div class="in"><div class="dh"><div><span class="mono">'+no+' / '+label+'</span><h2>'+h+'</h2></div><p>'+lede+'</p></div></div>'+body+'</div></section>';
+  const sec=(id,no,label,h,lede,body)=>'<section class="dsec" id="d-'+id+'"><div class="rail"><div class="in"><div class="dh"><div><span class="mono">'+no+' / '+label+'</span><h2>'+h+'</h2></div>'+(lede?'<p>'+lede+'</p>':'')+'</div></div>'+body+'</div></section>';
   return '<div class="dbar"><div class="rail"><button class="back" type="button" data-x><svg><use href="#arr"/></svg>All twins</button><span class="who"><img src="assets/delphi/'+t.s+'.webp" alt=""><span>'+esc(t.n)+'</span></span>'+
     '<nav>'+[['story','Story'],['arch','Archive'],['foot','Footage'],['ang','Reel angles'],['qs','End card'],['src','Sources']].map(a=>'<button class="lk" type="button" data-go="'+a[0]+'">'+a[1]+'</button>').join('')+'</nav>'+
     '<a class="btn" href="https://www.delphi.co/'+t.s+'" target="_blank" rel="noopener">Talk to the twin <svg><use href="#arr"/></svg></a></div></div>'+
@@ -524,7 +524,7 @@ function render(p,t){
       P.map((x,i)=>t.f[i]>0&&t.u[i]?'<a href="'+esc(t.u[i])+'" target="_blank" rel="noopener"><svg><use href="#'+x[0]+'"/></svg>'+fmt(t.f[i])+' <small>'+x[1]+'</small></a>':'').join('')+
       p.more.map(m=>'<a href="'+esc(m[2])+'" target="_blank" rel="noopener">'+esc(m[0])+' <small>'+esc(m[1])+'</small></a>').join('')+'</div></div></div>'+
     '<div class="facts">'+p.stats.map(s=>'<div><b>'+esc(s[0])+'</b><small>'+esc(s[1])+'</small></div>').join('')+'</div></div></header>'+
-  sec('story','01','The story','From a fight in 1994 to a Stanford lab','The spine every reel hangs from.',
+  sec('story','01','The story','From a fight in 1994 to a Stanford lab','',
     '<div class="in"><div class="tl">'+p.story.map(s=>'<div><span class="mono">'+esc(s[0])+'</span><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p></div>').join('')+'</div><p class="fine">'+esc(p.story_note)+'</p></div>')+
   sec('arch','02','Archive','Ten years on camera','How he looked at each turn of the story, from a stage in 2016 to the first episode.',
     '<div class="strip">'+p.arch.map(a=>'<a class="st" href="'+yt(a[0])+'" target="_blank" rel="noopener"><i><img src="'+th(a[0])+'" alt="" loading="lazy" width="480" height="270"></i><b>'+esc(a[1])+'</b><span>'+esc(a[2])+'</span></a>').join('')+'</div><div class="in"><p class="fine">'+esc(p.arch_note)+'</p></div>')+
