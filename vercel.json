@@ -2,6 +2,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/founder-stories",
+      "destination": "/curated-content",
+      "permanent": true
+    },
+    {
       "source": "/(.*)",
       "has": [
         {
