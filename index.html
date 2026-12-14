@@ -132,6 +132,18 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 .marq-t em{display:inline-grid;place-items:center;width:34px;height:34px;border:1px dashed rgba(244,244,242,.35);border-radius:8px;font:500 7px/1 var(--mono);letter-spacing:.06em;font-style:normal;color:rgba(244,244,242,.5)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
+/* hero: clients backed by */
+.bk{position:absolute;left:0;right:0;bottom:30px;z-index:2;animation:rise 1s .3s var(--spring) both}
+.bk::before{content:"";position:absolute;left:0;right:0;top:-56px;bottom:-30px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,6,0),rgba(3,5,6,.82) 45%,rgba(3,5,6,.94))}
+.bk-in{display:flex;align-items:center;gap:32px;padding:0 12px}
+.bk-l{flex:none;padding-right:32px;border-right:1px solid rgba(244,244,242,.16);font:500 12px/1.4 var(--body);color:rgba(244,244,242,.58);white-space:nowrap}
+.bk-m{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.bk-t{display:flex;align-items:center;width:max-content;animation:mq 44s linear infinite;will-change:transform}
+.bk-t span{display:flex;align-items:center;gap:9px;margin-right:76px;font:500 18px/1 var(--display);letter-spacing:-.02em;color:#fff;opacity:.8;white-space:nowrap}
+.bk-t img{display:block;width:auto}
+.bk-t .sq{height:17px}.bk-t .yc{height:22px}.bk-t .ff{height:25px}.bk-t .mv{height:32px}
+@media (prefers-reduced-motion:reduce){.bk-t{animation:none}}
+@media (max-width:639px){.bk{bottom:22px}.bk-in{flex-direction:column;gap:14px;padding:0}.bk-l{padding:0;border:0}.bk-m{width:100%}.bk-t span{margin-right:48px;font-size:16px}.bk-t .sq{height:13px}.bk-t .yc{height:19px}.bk-t .ff{height:21px}.bk-t .mv{height:27px}}
 /* backers grid */
 .backers{padding:72px 0 0}
 .backers .label{display:block;text-align:center;margin-bottom:28px}
@@ -570,6 +582,10 @@ footer nav a:active{transform:none}
     </div>
     <p class="sub">Curated content, podcasts and launch videos that put your company in front of investors, talent and customers.</p>
   </div></div>
+  <div class="bk"><div class="rail"><div class="bk-in">
+    <span class="bk-l">Our clients are backed by</span>
+    <div class="bk-m"><div class="bk-t"><span><img class="sq" src="assets/backers/sequoia.svg" alt="Sequoia Capital" width="180" height="24"></span><span><img class="yc" src="assets/backers/yc.svg" alt="Y Combinator" width="48" height="48">Combinator</span><span><img class="ff" src="assets/backers/founders-fund.svg" alt="Founders Fund" width="133" height="14"></span><span><img class="mv" src="assets/backers/menlo.png" alt="Menlo Ventures" width="1600" height="634"></span><span><img class="sq" src="assets/backers/sequoia.svg" alt="" width="180" height="24"></span><span><img class="yc" src="assets/backers/yc.svg" alt="" width="48" height="48">Combinator</span><span><img class="ff" src="assets/backers/founders-fund.svg" alt="" width="133" height="14"></span><span><img class="mv" src="assets/backers/menlo.png" alt="" width="1600" height="634"></span><span><img class="sq" src="assets/backers/sequoia.svg" alt="" width="180" height="24"></span><span><img class="yc" src="assets/backers/yc.svg" alt="" width="48" height="48">Combinator</span><span><img class="ff" src="assets/backers/founders-fund.svg" alt="" width="133" height="14"></span><span><img class="mv" src="assets/backers/menlo.png" alt="" width="1600" height="634"></span><span><img class="sq" src="assets/backers/sequoia.svg" alt="" width="180" height="24"></span><span><img class="yc" src="assets/backers/yc.svg" alt="" width="48" height="48">Combinator</span><span><img class="ff" src="assets/backers/founders-fund.svg" alt="" width="133" height="14"></span><span><img class="mv" src="assets/backers/menlo.png" alt="" width="1600" height="634"></span></div></div>
+  </div></div></div>
 
 </header>
 
