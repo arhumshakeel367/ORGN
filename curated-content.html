@@ -353,31 +353,62 @@ footer nav a:active{transform:none}
 .sub-hero .plan{flex:none;width:min(100%,420px);align-self:center;padding:14px;border-radius:18px;background:#040404;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 40px 80px -30px rgba(0,0,0,.9);animation:rise 1s .2s var(--spring) both}
 .sub-hero .plan img{display:block;width:100%;height:auto}
 .pod{padding:var(--sec) 0 calc(var(--sec)*.6)}
-.phases{position:relative;display:grid;gap:14px;padding:0 12px}
-.phase{display:grid;gap:10px;padding:10px;border-radius:20px;background:var(--surface);box-shadow:0 0 0 1px rgba(0,0,0,.05) inset}
-.ph{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:26px;border-radius:12px;background:#07090b;color:var(--snow);box-shadow:0 26px 48px -30px rgba(10,14,22,.7),0 8px 16px -10px rgba(10,14,22,.3)}
-.ph::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 90% at 100% 0,rgba(255,255,255,.09),transparent 60%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/100% 21px}
-.ph>*{position:relative}
-.ph .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.07);box-shadow:0 0 0 1px rgba(255,255,255,.14) inset}
-.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.ph .k{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(244,244,242,.55)}
-.ph h3{margin-top:12px;font-size:clamp(28px,3vw,38px);letter-spacing:-.04em}
-.ph p{margin-top:12px;max-width:30em;font-size:14px;line-height:1.65;color:rgba(244,244,242,.68)}
-.pis{display:grid;gap:10px}
-.pi{display:flex;flex-direction:column;padding:22px;border-radius:12px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-card);transition:transform .7s var(--spring)}
-.pi:hover{transform:translateY(-3px)}
-.pi .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--surface);box-shadow:0 0 0 1px var(--line) inset;color:var(--ink);transition:transform .7s var(--spring)}
-.pi:hover .ic{transform:rotate(-6deg) scale(1.06)}
-.pi h4{margin-top:22px;font:500 18px/1.2 var(--display);letter-spacing:-.025em}
-.pi p{margin-top:8px;font-size:14px;line-height:1.6;color:var(--muted)}
-@media (min-width:600px){.pis{grid-template-columns:1fr 1fr}}
-@media (min-width:1000px){.pis.three{grid-template-columns:repeat(3,1fr)}}
+.sec-sub{margin-top:14px;max-width:26em;font-size:16px;line-height:1.6;color:var(--muted)}
+.steps{padding:0 12px}
+.st{display:grid;gap:30px;padding:44px 0;border-top:1px solid var(--line)}
+.st:last-child{padding-bottom:8px}
+.tg{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tg b{font-weight:500;color:var(--ink)}
+.st-w h3{margin-top:18px;font-size:clamp(32px,3.8vw,48px);letter-spacing:-.045em}
+.st-w p{margin-top:16px;max-width:24em;font-size:16px;line-height:1.6;color:var(--muted)}
+.st-w p b{font-weight:400;color:var(--ink)}
+.ob{position:relative;overflow:hidden;width:100%;max-width:540px;padding:22px;border-radius:18px;background:#0a0c0f;color:var(--snow);box-shadow:0 0 0 1px rgba(255,255,255,.1) inset,0 34px 60px -36px rgba(10,14,22,.8),0 10px 22px -14px rgba(10,14,22,.35)}
+.ob::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 70% at 85% 0,rgba(255,255,255,.1),transparent 62%)}
+.ob>*{position:relative}
+.ob-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px}
+.ob-h b{font:500 18px/1.2 var(--display);letter-spacing:-.03em}
+.ob-h small{display:block;margin-top:5px;font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(244,244,242,.45)}
+.mt{flex:none;padding:6px 9px;border-radius:99px;font:500 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(244,244,242,.6);box-shadow:0 0 0 1px rgba(255,255,255,.16) inset}
+.wp{flex:none;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:99px;background:var(--snow);color:#0a0c0f;font:500 10px/1 var(--body);white-space:nowrap}
+.wp svg,.ck svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ob-k{display:block;padding:16px 0 10px;font:500 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(244,244,242,.42)}
+.rw{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.08);font-size:14px;line-height:1.35}
+.rw i{flex:none;font:500 9px/1 var(--mono);font-style:normal;letter-spacing:.06em;color:rgba(244,244,242,.4)}
+.rw span{flex:1}
+.ck{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--snow);color:#0a0c0f}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tl{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:12px;border-radius:10px;background:rgba(255,255,255,.045);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset;font-size:13px;line-height:1.3}
+.tl small{display:block;margin-top:4px;font-size:11px;color:rgba(244,244,242,.5)}
+.g5 .tl{gap:8px;padding:10px 8px;font-size:11px}
+.g5 .tl i{font:500 8px/1 var(--mono);font-style:normal;color:rgba(244,244,242,.4)}
+.sl{display:grid;grid-template-columns:54px 1fr;gap:8px 14px;align-items:start;padding:18px 0;border-top:1px solid rgba(255,255,255,.08)}
+.sl i{padding-top:2px;font:500 9px/1 var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,244,242,.45)}
+.sl div{display:grid;gap:9px}
+.sl u{display:block;height:6px;border-radius:3px;background:rgba(244,244,242,.26);text-decoration:none}
+.cv{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:9/16;background:#14171b;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset}
+.cv img{width:100%;height:100%;object-fit:cover}
+.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 38%);box-shadow:0 0 0 1px rgba(255,255,255,.12) inset;border-radius:inherit}
+.cv .wp{position:absolute;left:50%;bottom:8px;z-index:1;transform:translateX(-50%)}
+.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.pills .wp{justify-content:center;padding:9px 6px;font-size:11px}
+.pf{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 6px 14px;border-radius:12px;background:rgba(255,255,255,.045);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset;font:500 8px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(244,244,242,.5)}
+.pf svg{width:26px;height:26px;color:var(--snow)}
+.pl{position:relative;overflow:hidden;border-radius:12px;aspect-ratio:16/9;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset}
+.pl img{width:100%;height:100%;object-fit:cover}
+.pl .wp{position:absolute;left:10px;top:10px}
+.pl u{position:absolute;left:12px;right:12px;bottom:10px;height:3px;border-radius:2px;background:rgba(255,255,255,.22)}
+.pl u::after{content:"";position:absolute;left:0;top:0;bottom:0;width:26%;border-radius:2px;background:var(--snow)}
+.ob .g4.dl{margin-top:8px}
+.g3>*,.g4>*,.g5>*{min-width:0}
+@media (max-width:479px){.ob{padding:18px}.g3{gap:6px}.g3 .tl{padding:10px 8px;font-size:12px}.g3 .tl .wp{gap:4px;padding:5px 7px;font-size:9px}.g4.dl{grid-template-columns:1fr 1fr}.g5 .tl{font-size:10px;padding:9px 6px}}
 @media (min-width:900px){
-  .phases{padding:0 44px}
-  .phase{grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr)}
-  .ph{padding:30px}
+  .steps{padding:0 44px}
+  .st{grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:72px;align-items:center;padding:72px 0}
+  .ob{padding:26px}
 }
-.fproof{display:grid;gap:22px;margin:14px 12px 0;padding:26px;border-radius:20px;background:#07090b;color:var(--snow);box-shadow:0 26px 48px -30px rgba(10,14,22,.7),0 8px 16px -10px rgba(10,14,22,.3);transition:transform .7s var(--spring)}
+.fproof{display:grid;gap:22px;margin:56px 12px 0;padding:26px;border-radius:20px;background:#07090b;color:var(--snow);box-shadow:0 26px 48px -30px rgba(10,14,22,.7),0 8px 16px -10px rgba(10,14,22,.3);transition:transform .7s var(--spring)}
 .fproof:hover{transform:translateY(-3px)}
 .fproof:active{transform:none}
 .fproof:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
@@ -389,7 +420,7 @@ footer nav a:active{transform:none}
 .fproof .go{display:inline-flex;align-items:center;gap:8px;font:500 14px/1 var(--body)}
 .fproof .go svg{width:12px;height:12px;transition:transform .5s var(--spring)}
 .fproof:hover .go svg{transform:translateX(3px)}
-@media (min-width:900px){.fproof{grid-template-columns:1fr 1.3fr auto;align-items:end;gap:44px;margin:14px 44px 0;padding:32px}.fproof dl{grid-template-columns:repeat(4,auto);justify-content:space-between}}
+@media (min-width:900px){.fproof{grid-template-columns:1fr 1.3fr auto;align-items:end;gap:44px;margin:72px 44px 0;padding:32px}.fproof dl{grid-template-columns:repeat(4,auto);justify-content:space-between}}
 .pgrid{display:grid;gap:12px;padding:0 12px}
 .pcard{display:flex;flex-direction:column;min-height:230px;padding:26px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-card);transition:transform .7s var(--spring)}
 .pcard:hover{transform:translateY(-4px)}
@@ -518,38 +549,30 @@ footer nav a:active{transform:none}
 <section class="pod" id="what">
   <div class="rail">
     <div class="sec-head rv">
-      <div><span class="label">Curated content</span><h2>What we handle</h2></div>
+      <div><span class="label">Curated content</span><h2>What we handle</h2><p class="sec-sub">How every piece is made, from the first call to the feed.</p></div>
       <a class="btn b-soft" href="#book">Book a call <svg><use href="#chev"/></svg></a>
     </div>
-    <div class="phases">
-      <div class="phase">
-        <div class="ph rv">
-          <span class="ic"><svg><use href="#i-search"/></svg></span>
-          <div><span class="k">Step 01 · Before we write</span><h3>Research</h3><p>Every piece starts with a story chosen for your audience and a plan for how to tell it.</p></div>
-        </div>
-        <div class="pis"><article class="pi rv"><span class="ic"><svg><use href="#i-user"/></svg></span><h4>Story</h4><p>A founder, a company or an idea your audience already cares about, and the moment in it worth telling. Every claim is traced to a source.</p></article><article class="pi rv"><span class="ic"><svg><use href="#i-board"/></svg></span><h4>Structure</h4><p>How the piece will run, beat by beat, and the footage, tape and documents each beat needs.</p></article></div>
-      </div>
-      <div class="phase">
-        <div class="ph rv">
-          <span class="ic"><svg><use href="#i-doc"/></svg></span>
-          <div><span class="k">Step 02 · On the page</span><h3>Script</h3><p>Written in full before anything is cut.</p></div>
-        </div>
-        <div class="pis three"><article class="pi rv"><span class="ic"><svg><use href="#eye"/></svg></span><h4>Hook</h4><p>The first three seconds, written to earn the rest.</p></article><article class="pi rv"><span class="ic"><svg><use href="#i-list"/></svg></span><h4>Body</h4><p>The story, told in as few words as it needs.</p></article><article class="pi rv"><span class="ic"><svg><use href="#save"/></svg></span><h4>Close</h4><p>A closing line worth saving and sharing.</p></article></div>
-      </div>
-      <div class="phase">
-        <div class="ph rv">
-          <span class="ic"><svg><use href="#i-sliders"/></svg></span>
-          <div><span class="k">Step 03 · In the edit</span><h3>Edit</h3><p>Cut, captioned and scored like a film, at the length of a reel.</p></div>
-        </div>
-        <div class="pis three"><article class="pi rv"><span class="ic"><svg><use href="#i-cut"/></svg></span><h4>Cut</h4><p>Built on real footage, with a cover designed for each piece.</p></article><article class="pi rv"><span class="ic"><svg><use href="#i-layers"/></svg></span><h4>Caption</h4><p>Captioned word by word, in time with the voice.</p></article><article class="pi rv"><span class="ic"><svg><use href="#i-wave"/></svg></span><h4>Score</h4><p>Music and sound, mixed like a film.</p></article></div>
-      </div>
-      <div class="phase">
-        <div class="ph rv">
-          <span class="ic"><svg><use href="#i-send"/></svg></span>
-          <div><span class="k">Step 04 · Once it is ready</span><h3>Distribute</h3><p>Published everywhere your audience is, so each piece builds on the last.</p></div>
-        </div>
-        <div class="pis"><article class="pi rv"><span class="ic"><svg><use href="#i-send"/></svg></span><h4>Across platforms</h4><p>Published natively to Instagram, YouTube, X and LinkedIn.</p></article><article class="pi rv"><span class="ic"><svg><use href="#i-cal"/></svg></span><h4>A steady schedule</h4><p>Pieces go out on a regular schedule, and the numbers on each one shape the next.</p></article></div>
-      </div>
+    <div class="steps">
+      <article class="st">
+        <div class="st-w rv"><span class="tg">Step <b>01</b> / 05</span><h3>Discovery call</h3><p>We start by understanding your company, your product <b>and what you want content to do for you.</b></p></div>
+        <div class="ob rv"><div class="ob-h"><div><b>Discovery call</b><small>30 minutes · Google Meet</small></div><span class="mt">First step</span></div><div class="rw"><i>01</i><span>Your company and your product</span><b class="ck"><svg viewBox="0 0 10 10"><path d="M1.5 5.4l2.3 2.3L8.5 2.6"/></svg></b></div><div class="rw"><i>02</i><span>Your goals around content</span><b class="ck"><svg viewBox="0 0 10 10"><path d="M1.5 5.4l2.3 2.3L8.5 2.6"/></svg></b></div><div class="rw"><i>03</i><span>Your audience and what they care about</span><b class="ck"><svg viewBox="0 0 10 10"><path d="M1.5 5.4l2.3 2.3L8.5 2.6"/></svg></b></div></div>
+      </article>
+      <article class="st">
+        <div class="st-w rv"><span class="tg">Step <b>02</b> / 05</span><h3>Research</h3><p>Every piece starts with a story chosen for your audience, <b>and a plan for how to tell it.</b></p></div>
+        <div class="ob rv"><div class="ob-h"><div><b>The story</b><small>Chosen for your audience</small></div><span class="mt">Every piece</span></div><div class="g3"><div class="tl">Interviews<span class="wp"><svg viewBox="0 0 10 10"><path d="M1.5 5.4l2.3 2.3L8.5 2.6"/></svg>Reviewed</span></div><div class="tl">Podcasts<span class="wp"><svg viewBox="0 0 10 10"><path d="M1.5 5.4l2.3 2.3L8.5 2.6"/></svg>Reviewed</span></div><div class="tl">News coverage<span class="wp"><svg viewBox="0 0 10 10"><path d="M1.5 5.4l2.3 2.3L8.5 2.6"/></svg>Reviewed</span></div></div><span class="ob-k">Structure</span><div class="g5"><div class="tl"><i>01</i>Clip</div><div class="tl"><i>02</i>Article</div><div class="tl"><i>03</i>Clip</div><div class="tl"><i>04</i>Footage</div><div class="tl"><i>05</i>Clip</div></div></div>
+      </article>
+      <article class="st">
+        <div class="st-w rv"><span class="tg">Step <b>03</b> / 05</span><h3>Script</h3><p>Written in full before anything is cut: <b>hook, body, close.</b></p></div>
+        <div class="ob rv"><div class="ob-h"><div><b>Script</b></div><span class="mt">Draft 01</span></div><div class="sl"><i>Hook</i><div><u style="width:78%"></u><u style="width:52%"></u></div></div><div class="sl"><i>Body</i><div><u style="width:100%"></u><u style="width:92%"></u><u style="width:66%"></u></div></div><div class="sl"><i>Close</i><div><u style="width:84%"></u><u style="width:40%"></u></div></div></div>
+      </article>
+      <article class="st">
+        <div class="st-w rv"><span class="tg">Step <b>04</b> / 05</span><h3>Post-production</h3><p>We edit every piece and add captions, music and sound, so it plays like a short film. <b>First cuts come with a cover, sent to you for review.</b></p></div>
+        <div class="ob rv"><div class="g3"><div class="cv"><img src="assets/top/jensen-3.jpg" alt="" loading="lazy" width="360" height="640"><span class="wp"><svg viewBox="0 0 10 10"><path d="M1.5 5.4l2.3 2.3L8.5 2.6"/></svg>Approved</span></div><div class="cv"><img src="assets/top/luckey.jpg" alt="" loading="lazy" width="360" height="640"><span class="wp"><svg viewBox="0 0 10 10"><path d="M1.5 5.4l2.3 2.3L8.5 2.6"/></svg>Approved</span></div><div class="cv"><img src="assets/top/jobs.jpg" alt="" loading="lazy" width="360" height="640"><span class="wp"><svg viewBox="0 0 10 10"><path d="M1.5 5.4l2.3 2.3L8.5 2.6"/></svg>Approved</span></div></div><div class="pills"><span class="wp"><svg viewBox="0 0 10 10"><path d="M1.5 5.4l2.3 2.3L8.5 2.6"/></svg>Edited</span><span class="wp"><svg viewBox="0 0 10 10"><path d="M1.5 5.4l2.3 2.3L8.5 2.6"/></svg>Captions</span><span class="wp"><svg viewBox="0 0 10 10"><path d="M1.5 5.4l2.3 2.3L8.5 2.6"/></svg>Music</span></div></div>
+      </article>
+      <article class="st">
+        <div class="st-w rv"><span class="tg">Step <b>05</b> / 05</span><h3>Distribute</h3><p>Published everywhere your audience is, <b>on a steady schedule.</b></p></div>
+        <div class="ob rv"><div class="g4"><div class="pf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17" cy="7" r=".9" fill="currentColor" stroke="none"/></svg>Instagram</div><div class="pf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor" stroke="none"/></svg>YouTube</div><div class="pf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 4.5l14 15M19 4.5l-14 15"/></svg>X</div><div class="pf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 10.8v5.700M11.500 16.500v-5.700M11.500 13.600c0-1.700 1.100-2.800 2.500-2.800s2.200 1 2.200 2.700v3"/><circle cx="8" cy="7.800" r=".9" fill="currentColor" stroke="none"/></svg>LinkedIn</div></div></div>
+      </article>
     </div>
     <a class="fproof rv" href="case-studies.html#orgn">
       <div><span class="k">Proof · our own page</span><h3>We run ORGN’s own page on curated content.</h3></div>
