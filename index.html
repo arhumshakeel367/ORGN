@@ -995,7 +995,7 @@ footer nav a:active{transform:none}
   document.querySelectorAll('canvas.code').forEach(cv=>{
     const host=cv.parentElement;
     const ctx=cv.getContext('2d'); if(!ctx)return;
-    const SRC=[
+    const CODE=[
       'import torch',
       'import torch.nn as nn',
       'from torch.optim import AdamW',
@@ -1050,11 +1050,105 @@ footer nav a:active{transform:none}
       '$ git commit -m "ship it" && git push origin main',
       ''
     ];
+    const QUANTUM=[
+      '|ψ> = α|0> + β|1>',
+      '|α|^2 + |β|^2 = 1',
+      '',
+      'H|0> = (|0> + |1>) / sqrt(2)',
+      'CNOT (H ⊗ I) |00> = (|00> + |11>) / sqrt(2)',
+      '',
+      'q0: |0> --[H]---*-----------[M]--',
+      'q1: |0> --------X----*------[M]--',
+      'q2: |0> -------------X------[M]--',
+      '',
+      'iħ d/dt |ψ(t)> = H |ψ(t)>',
+      'U(θ) = exp(-i θ σ / 2)',
+      'Rz(φ) = diag(e^(-iφ/2), e^(iφ/2))',
+      '',
+      'from qiskit import QuantumCircuit',
+      'qc = QuantumCircuit(3, 3)',
+      'qc.h(0)',
+      'qc.cx(0, 1)',
+      'qc.cx(1, 2)',
+      'qc.measure([0, 1, 2], [0, 1, 2])',
+      'counts = backend.run(qc, shots=1024).result()',
+      '',
+      'ρ = |ψ><ψ|',
+      'S(ρ) = -Tr(ρ log ρ)',
+      '<Z> = <ψ| Z |ψ>',
+      '',
+      'q0: |0> --[X]--[H]--*--[T]--[M]--',
+      'q1: |0> --[H]-------X-------[M]--',
+      '',
+      '|Φ+> = (|00> + |11>) / sqrt(2)',
+      '|Φ-> = (|00> - |11>) / sqrt(2)',
+      '|Ψ+> = (|01> + |10>) / sqrt(2)',
+      '',
+      'def grover(oracle, n):',
+      '    qc = QuantumCircuit(n)',
+      '    qc.h(range(n))',
+      '    for _ in range(int(pi / 4 * sqrt(2 ** n))):',
+      '        qc.append(oracle, range(n))',
+      '        qc.append(diffuser(n), range(n))',
+      '    return qc',
+      '',
+      'search:  O(sqrt(N)) queries',
+      'factor:  O((log N)^3) gates',
+      '[X, P] = iħ',
+      'σx σy = i σz',
+      ''
+    ];
+    const COMPUTE=[
+      'θ <- θ - η ∇L(θ)',
+      'L(θ) = -1/n Σ log p(y_i | x_i; θ)',
+      '',
+      'softmax(z)_i = exp(z_i) / Σ_j exp(z_j)',
+      'Attention(Q, K, V) = softmax(Q K^T / sqrt(d_k)) V',
+      'σ(x) = 1 / (1 + e^(-x))',
+      '',
+      'P(A | B) = P(B | A) P(A) / P(B)',
+      'H(X) = -Σ p(x) log2 p(x)',
+      'KL(P || Q) = Σ P(x) log(P(x) / Q(x))',
+      '',
+      'F(ω) = ∫ f(t) e^(-iωt) dt',
+      'e^(iπ) + 1 = 0',
+      'lim n->∞ (1 + 1/n)^n = e',
+      '',
+      'det(A - λI) = 0',
+      'A = U Σ V^T',
+      '| a b |   | x |   | ax + by |',
+      '| c d | . | y | = | cx + dy |',
+      '',
+      'T(n) = 2 T(n/2) + O(n)',
+      '     = O(n log n)',
+      '',
+      '0x7ffe4a10:  48 8b 45 f8 48 89 c7 e8 3a ff ff ff',
+      '0x7ffe4a1c:  89 45 fc 8b 45 fc 83 c0 01 5d c3 90',
+      '',
+      '1011 0110 XOR 0101 1100 = 1110 1010',
+      '0xFF AND 0x3C = 0x3C',
+      '2^10 = 1024    2^32 = 4294967296',
+      '',
+      'mov   rax, [rbp-8]',
+      'add   rax, rdx',
+      'cmp   rax, 0x40',
+      'jne   .loop',
+      '',
+      'f(x) = Σ_n f^(n)(a) (x - a)^n / n!',
+      'd/dx e^x = e^x',
+      '∂L/∂w = ∂L/∂y . ∂y/∂w',
+      '',
+      'fib(n) = fib(n-1) + fib(n-2)',
+      'gcd(a, b) = gcd(b, a mod b)',
+      'P vs NP',
+      ''
+    ];
+    const PAGES=[CODE,QUANTUM,COMPUTE], HOLD=11000, MORPH=2600, BAND=.24, GLY='01<>/{}[]=+*#%$&|;:';
     const COLW=58, FS=13, CH=21;
     const mono=getComputedStyle(document.documentElement).getPropertyValue('--mono')||'ui-monospace, monospace';
     const fg=getComputedStyle(cv).color;
     const prng=seed=>{let a=seed>>>0;return()=>{a|=0;a=(a+0x6d2b79f5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}};
-    let W=0,H=0,CW=8,cols=0,rows=0,chars=[],heat=new Float32Array(0),rate=new Float32Array(0),amb=new Float32Array(0),raf=0,last=0,vis=true;
+    let W=0,H=0,CW=8,cols=0,rows=0,chars=[],pages=[],ord=new Float32Array(0),page=0,to=-1,t0=0,held=0,heat=new Float32Array(0),rate=new Float32Array(0),amb=new Float32Array(0),raf=0,last=0,vis=true;
     const ptr={x:0,y:0,t:-1e9,has:false}, auto={x:0,y:0,init:false};
     const resize=()=>{
       const dpr=Math.min(devicePixelRatio||1,2), r=cv.getBoundingClientRect(); W=r.width; H=r.height;
@@ -1063,10 +1157,13 @@ footer nav a:active{transform:none}
       CW=ctx.measureText('M').width||8;
       cols=Math.max(1,Math.ceil(W/CW)); rows=Math.max(1,Math.ceil(H/CH));
       const n=cols*rows; chars=new Array(n); heat=new Float32Array(n); rate=new Float32Array(n).fill(1.2); amb=new Float32Array(n);
-      for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){
-        const c=Math.floor(gx/COLW), line=SRC[(gy+c*19)%SRC.length], ch=line[gx%COLW]||' ';
-        chars[gy*cols+gx]=ch;
-      }
+      pages=PAGES.map(SRC=>{const a=new Array(n); for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){
+        const c=Math.floor(gx/COLW), line=SRC[(gy+c*19)%SRC.length]; a[gy*cols+gx]=line[gx%COLW]||' ';
+      } return a});
+      chars=pages[page]; to=-1; held=0;
+      // each cell's place in the wave that carries one page into the next: a soft diagonal front with a little scatter
+      ord=new Float32Array(n); const jr=prng(0x51ed27^n);
+      for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++) ord[gy*cols+gx]=(gx/cols*.72+gy/rows*.28)*(1-BAND)*.86+jr()*(1-BAND)*.14;
       // faint ground state: a few whole fragments of lines, so the page reads as code at rest
       const rand=prng(0xa53f9c1^(cols*71+rows));
       for(let gy=0;gy<rows;gy++){
@@ -1077,13 +1174,22 @@ footer nav a:active{transform:none}
         }
       }
     };
-    const draw=()=>{
+    const draw=now=>{
       ctx.clearRect(0,0,W,H); ctx.fillStyle=fg;
+      const mor=to>=0, p=mor?Math.min(1,(now-t0)/MORPH):0, nx=mor?pages[to]:null, tick=Math.floor(now/80);
       for(let gy=0;gy<rows;gy++){
         const y=gy*CH+CH/2;
         for(let gx=0;gx<cols;gx++){
-          const i=gy*cols+gx, ch=chars[i]; if(ch===' ')continue;
-          const lum=Math.max(amb[i],heat[i]); if(lum<=.03)continue;
+          const i=gy*cols+gx; let ch=chars[i], lum=Math.max(amb[i],heat[i]);
+          if(mor){
+            const k=(p-ord[i])/BAND;
+            if(k>=1)ch=nx[i];
+            else if(k>0){
+              if(ch===' '&&nx[i]===' ')continue;
+              ch=GLY[((Math.imul(i+1,2654435761)^Math.imul(tick+1,40503))>>>7)%GLY.length]; lum=Math.max(lum,.07+.2*Math.sin(Math.PI*k));
+            }
+          }
+          if(ch===' '||lum<=.03)continue;
           ctx.globalAlpha=Math.min(.92,lum*.98); ctx.fillText(ch,gx*CW,y);
         }
       }
@@ -1119,11 +1225,15 @@ footer nav a:active{transform:none}
         auto.x+=(tx-auto.x)*.04; auto.y+=(ty-auto.y)*.04;
         stamp(auto.x,auto.y,Math.min(220,W*.44),.45,.95);
       } else auto.init=false;
-      draw(); raf=requestAnimationFrame(loop);
+      // pages take turns: hold, then the wave carries the next one in
+      held+=dt*1000;
+      if(to<0&&held>HOLD){to=(page+1)%pages.length;t0=now}
+      if(to>=0&&now-t0>=MORPH){page=to;chars=pages[page];to=-1;held=0}
+      draw(now); raf=requestAnimationFrame(loop);
     };
     resize();
-    let rt=0; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>{resize(); if(still){stamp(W*.68,H*.42,Math.min(260,W*.5),0,.8);draw()}},150)},{passive:true});
-    if(still){stamp(W*.68,H*.42,Math.min(260,W*.5),0,.8); draw(); return}
+    let rt=0; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>{resize(); if(still){stamp(W*.68,H*.42,Math.min(260,W*.5),0,.8);draw(0)}},150)},{passive:true});
+    if(still){stamp(W*.68,H*.42,Math.min(260,W*.5),0,.8); draw(0); return}
     host.addEventListener('pointermove',move,{passive:true});
     host.addEventListener('pointerleave',()=>{ptr.has=false},{passive:true});
     new IntersectionObserver(es=>{vis=es[0].isIntersecting; if(vis&&!raf){last=0;raf=requestAnimationFrame(loop)}}).observe(host);
