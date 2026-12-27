@@ -120,9 +120,21 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 @media (min-width:783px){.hero h1{font-size:clamp(36px,4.6vw,58px)}}
 .hero .sub{max-width:320px;text-wrap:balance;font-size:17px;line-height:1.5;color:rgba(244,244,242,.92);text-shadow:0 1px 2px rgba(0,0,0,.6),0 0 24px rgba(0,0,0,.5)}
 .hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px}
-.hero .left>*{animation:rise 1s var(--spring) both}
-.hero .left>*:nth-child(2){animation-delay:.1s}
-.hero .sub{animation:rise 1s .2s var(--spring) both}
+.hero .left>*{animation:rise 1s .45s var(--spring) both}
+.hero .left>*:nth-child(2){animation-delay:.55s}
+.hero .sub{animation:rise 1s .65s var(--spring) both}
+.hero>canvas.code{animation:none;will-change:transform,opacity}
+.bgx{position:absolute;right:2px;bottom:112px;z-index:3;display:flex;animation:rise 1s 1s var(--spring) both}
+.bgx button{position:relative;display:flex;align-items:center;gap:7px;padding:10px 10px 13px;font:500 10.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#f4f4f2;opacity:.42;transition:opacity .4s ease,transform .5s var(--spring)}
+.bgx button:hover{opacity:.8}
+.bgx button:active{transform:scale(.95)}
+.bgx button[aria-pressed=true]{opacity:1}
+.bgx i{font-style:normal;opacity:.55}
+.bgx button::after{content:"";position:absolute;left:10px;right:10px;bottom:5px;height:1px;background:rgba(244,244,242,.3)}
+.bgx u{position:absolute;left:10px;right:10px;bottom:5px;z-index:1;height:1px;background:#f4f4f2;transform:scaleX(var(--p,0));transform-origin:0 50%;opacity:0}
+.bgx button[aria-pressed=true] u{opacity:1}
+@media (max-width:782px){.bgx{left:2px;right:auto;bottom:104px}.bgx button:not([aria-pressed=true]) span{display:none}}
+@media (prefers-reduced-motion:reduce){.bgx{display:none}}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .strip{position:absolute;left:0;right:0;bottom:32px;z-index:2}
 .marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
@@ -133,7 +145,7 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* hero: clients backed by */
-.bk{position:absolute;left:0;right:0;bottom:30px;z-index:2;animation:rise 1s .3s var(--spring) both}
+.bk{position:absolute;left:0;right:0;bottom:30px;z-index:2;animation:rise 1s .8s var(--spring) both}
 .bk::before{content:"";position:absolute;left:0;right:0;top:-56px;bottom:-30px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,6,0),rgba(3,5,6,.82) 45%,rgba(3,5,6,.94))}
 .bk-in{display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 12px}
 .bk-l{font:500 12px/1.4 var(--body);color:rgba(244,244,242,.58);white-space:nowrap}
@@ -272,6 +284,26 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 .rcard .nums i{display:block;font:400 10.5px/1 var(--body);font-style:normal;color:#6b6b6b;margin-bottom:6px}
 .rcard .nums em{display:block;font:600 15px/1 var(--display);font-style:normal;letter-spacing:-.02em}
 .rcard .go{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:10px 12px;border-radius:99px;background:#0a0a0a;color:#f4f4f2;font:500 12px/1 var(--body)}
+.rdlg{width:min(94vw,980px);max-height:94vh;margin:auto;padding:0;border:0;border-radius:18px;overflow:hidden;background:#0a0c0f;color:var(--snow);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 60px 120px -40px rgba(0,0,0,.9)}
+.rdlg[open]{animation:rd-in .5s var(--spring) both}
+.rdlg::backdrop{background:rgba(1,2,3,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.rdlg video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(94vh - 76px);background:#000}
+.rdlg .rm{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px 14px 20px}
+.rdlg .rm small{display:block;font:400 12px/1.2 var(--body);color:var(--snow-50)}
+.rdlg .rm b{display:block;margin-top:4px;font:500 17px/1.15 var(--display);letter-spacing:-.025em}
+.rdlg .rm .btn{flex:none;font-size:13px}
+.rdlg .rx{position:absolute;right:10px;top:10px;z-index:2;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(10,12,15,.72);color:#f4f4f2;box-shadow:0 0 0 1px rgba(255,255,255,.22) inset;transition:transform .5s var(--spring)}
+.rdlg .rx:hover{transform:scale(1.08) rotate(90deg)}
+.rdlg .rx:active{transform:scale(.92)}
+.rdlg .rx svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+@keyframes rd-in{from{opacity:0;transform:translateY(18px) scale(.97)}}
+@media (max-width:639px){.rdlg .rm{flex-direction:column;align-items:flex-start;gap:12px}}
+.snd{position:absolute;right:10px;bottom:10px;z-index:2;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(10,12,15,.72);color:#f4f4f2;box-shadow:0 0 0 1px rgba(255,255,255,.22) inset;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .5s var(--spring)}
+.snd:hover{transform:scale(1.08)}
+.snd:active{transform:scale(.94)}
+.snd:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.snd svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.snd .w{opacity:0}.snd[aria-pressed=true] .w{opacity:1}.snd[aria-pressed=true] .x{opacity:0}
 .rcard .go svg{width:10px;height:10px;transition:transform .5s var(--spring)}
 .rcard:hover .go svg{transform:translateX(3px)}
 .proof-rows{position:relative;margin-top:0;display:grid;gap:18px}
@@ -532,6 +564,11 @@ footer nav a:active{transform:none}
   .mos .tri.swipe::-webkit-scrollbar{display:none}
   .mos .tri.swipe .t{flex:none;width:66%;scroll-snap-align:start}
 }
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-old(root){animation:vt-out .26s ease both}
+::view-transition-new(root){animation:vt-in .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
 </style>
 </head>
 <body>
@@ -581,6 +618,7 @@ footer nav a:active{transform:none}
       </div>
     </div>
     <p class="sub">Curated content, podcasts and launch videos that put your company in front of investors, talent and customers.</p>
+    <div class="bgx" role="group" aria-label="Hero background"><button type="button" aria-pressed="true"><i>01</i><span>Code</span><u></u></button><button type="button" aria-pressed="false"><i>02</i><span>Quantum</span><u></u></button><button type="button" aria-pressed="false"><i>03</i><span>Computation</span><u></u></button><button type="button" aria-pressed="false"><i>04</i><span>Story</span><u></u></button></div>
   </div></div>
   <div class="bk"><div class="rail"><div class="bk-in">
     <span class="bk-l">Clients backed by</span>
@@ -632,8 +670,8 @@ footer nav a:active{transform:none}
         <dl class="facts sv"><div><dt>Launch films</dt><dd>Funding, product or company</dd></div><div><dt>Product demos</dt><dd>Understood in under a minute</dd></div><div><dt>Carousels</dt><dd>Instagram and LinkedIn</dd></div><div><dt>Storyboard</dt><dd>Every shot planned first</dd></div></dl>
         <div class="sbtns"><a class="btn b-dark" href="launch-videos.html" aria-label="Learn more about launch videos">Learn more <svg><use href="#chev"/></svg></a><a class="btn b-soft" href="#book">Work with us</a></div>
       </div>
-      <div class="mos" aria-hidden="true">
-        <span class="t wide"><video muted loop playsinline preload="none" poster="assets/svc/launch-showreel.jpg" data-src="assets/svc/launch-showreel.mp4"></video></span>
+      <div class="mos">
+        <span class="t wide"><video muted loop playsinline preload="none" poster="assets/svc/launch-showreel.jpg" data-src="assets/svc/launch-showreel.mp4?v=2" aria-label="ORGN showreel"></video><button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 20 20"><path d="M3 7.800v4.400h2.800L9.500 15.500v-11L5.800 7.800z"/><path class="w" d="M12.500 7.300a3.800 3.800 0 010 5.400M14.800 5a7 7 0 010 10"/><path class="x" d="M12.800 8l4 4M16.800 8l-4 4"/></svg></button></span>
       </div>
     </article>
   </div>
@@ -648,21 +686,21 @@ footer nav a:active{transform:none}
   </div>
   <div class="rmarq rv">
     <div class="rmarq-t">
-      <a class="rcard" href="https://www.instagram.com/reel/Dg21gXMI0nX/" target="_blank" rel="noopener">
+      <a class="rcard" data-reel="dgx1" href="https://www.instagram.com/reel/Dg21gXMI0nX/" target="_blank" rel="noopener">
         <span class="cov"><img src="assets/top/jensen-3.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Jensen Huang</small><b>The First DGX-1</b>
           <span class="nums"><span><i>Views</i><em>2.78M</em></span><span><i>Likes</i><em>201K</em></span><span><i>Shares</i><em>17.2K</em></span></span>
         </span>
-        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+        <span class="go">Watch the reel <svg><use href="#chev"/></svg></span>
       </a>
-      <a class="rcard" href="https://www.instagram.com/reel/DfmLkh0IWB8/" target="_blank" rel="noopener">
+      <a class="rcard" data-reel="aristotle" href="https://www.instagram.com/reel/DfmLkh0IWB8/" target="_blank" rel="noopener">
         <span class="cov"><img src="assets/top/jobs.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Steve Jobs</small><b>Ask Aristotle a Question</b>
           <span class="nums"><span><i>Views</i><em>1.18M</em></span><span><i>Likes</i><em>71.6K</em></span><span><i>Shares</i><em>16.3K</em></span></span>
         </span>
-        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+        <span class="go">Watch the reel <svg><use href="#chev"/></svg></span>
       </a>
       <a class="rcard" href="https://www.instagram.com/reel/Df4kxJfokU2/" target="_blank" rel="noopener">
         <span class="cov"><img src="assets/top/jensen-2.jpg" alt="" loading="lazy" width="360" height="640"></span>
@@ -672,21 +710,21 @@ footer nav a:active{transform:none}
         </span>
         <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
       </a>
-      <a class="rcard" href="https://www.instagram.com/reel/DfZTZoEISPZ/" target="_blank" rel="noopener">
+      <a class="rcard" data-reel="ample-doses" href="https://www.instagram.com/reel/DfZTZoEISPZ/" target="_blank" rel="noopener">
         <span class="cov"><img src="assets/top/jensen-1.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Jensen Huang</small><b>Ample Doses of Pain</b>
           <span class="nums"><span><i>Views</i><em>360K</em></span><span><i>Likes</i><em>21.1K</em></span><span><i>Shares</i><em>6.7K</em></span></span>
         </span>
-        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+        <span class="go">Watch the reel <svg><use href="#chev"/></svg></span>
       </a>
-      <a class="rcard" href="https://www.instagram.com/reel/DgU51NNIBcL/" target="_blank" rel="noopener">
+      <a class="rcard" data-reel="acquired-them" href="https://www.instagram.com/reel/DgU51NNIBcL/" target="_blank" rel="noopener">
         <span class="cov"><img src="assets/top/luckey.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Palmer Luckey</small><b>I Acquired Them</b>
           <span class="nums"><span><i>Views</i><em>191K</em></span><span><i>Likes</i><em>18.0K</em></span><span><i>Shares</i><em>2.9K</em></span></span>
         </span>
-        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+        <span class="go">Watch the reel <svg><use href="#chev"/></svg></span>
       </a>
       <a class="rcard" href="https://www.instagram.com/reel/DgUMxo3I-wI/" target="_blank" rel="noopener">
         <span class="cov"><img src="assets/top/zuckerberg.jpg" alt="" loading="lazy" width="360" height="640"></span>
@@ -696,45 +734,45 @@ footer nav a:active{transform:none}
         </span>
         <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
       </a>
-      <a class="rcard" href="https://www.instagram.com/reel/DgK2UmWoWiW/" target="_blank" rel="noopener">
+      <a class="rcard" data-reel="why-not-us" href="https://www.instagram.com/reel/DgK2UmWoWiW/" target="_blank" rel="noopener">
         <span class="cov"><img src="assets/top/wang.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Alexandr Wang</small><b>Why Not Us</b>
           <span class="nums"><span><i>Views</i><em>78.0K</em></span><span><i>Likes</i><em>5.9K</em></span><span><i>Shares</i><em>799</em></span></span>
         </span>
-        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+        <span class="go">Watch the reel <svg><use href="#chev"/></svg></span>
       </a>
-      <a class="rcard" href="https://www.instagram.com/reel/DfjfbikImIz/" target="_blank" rel="noopener">
+      <a class="rcard" data-reel="never-for-the-money" href="https://www.instagram.com/reel/DfjfbikImIz/" target="_blank" rel="noopener">
         <span class="cov"><img src="assets/top/jobs-money.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Steve Jobs</small><b>Never for the Money</b>
           <span class="nums"><span><i>Views</i><em>37.8K</em></span><span><i>Likes</i><em>3.5K</em></span><span><i>Shares</i><em>443</em></span></span>
         </span>
-        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+        <span class="go">Watch the reel <svg><use href="#chev"/></svg></span>
       </a>
-      <a class="rcard" href="https://www.instagram.com/reel/Df158IUo8sC/" target="_blank" rel="noopener">
+      <a class="rcard" data-reel="great-idea" href="https://www.instagram.com/reel/Df158IUo8sC/" target="_blank" rel="noopener">
         <span class="cov"><img src="assets/top/jobs-idea.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Steve Jobs</small><b>A Great Idea Isn’t Enough</b>
           <span class="nums"><span><i>Views</i><em>28.5K</em></span><span><i>Likes</i><em>2.3K</em></span><span><i>Shares</i><em>500</em></span></span>
         </span>
-        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+        <span class="go">Watch the reel <svg><use href="#chev"/></svg></span>
       </a>
-      <a class="rcard" href="https://www.instagram.com/reel/Dg21gXMI0nX/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+      <a class="rcard" data-reel="dgx1" href="https://www.instagram.com/reel/Dg21gXMI0nX/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
         <span class="cov"><img src="assets/top/jensen-3.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Jensen Huang</small><b>The First DGX-1</b>
           <span class="nums"><span><i>Views</i><em>2.78M</em></span><span><i>Likes</i><em>201K</em></span><span><i>Shares</i><em>17.2K</em></span></span>
         </span>
-        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+        <span class="go">Watch the reel <svg><use href="#chev"/></svg></span>
       </a>
-      <a class="rcard" href="https://www.instagram.com/reel/DfmLkh0IWB8/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+      <a class="rcard" data-reel="aristotle" href="https://www.instagram.com/reel/DfmLkh0IWB8/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
         <span class="cov"><img src="assets/top/jobs.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Steve Jobs</small><b>Ask Aristotle a Question</b>
           <span class="nums"><span><i>Views</i><em>1.18M</em></span><span><i>Likes</i><em>71.6K</em></span><span><i>Shares</i><em>16.3K</em></span></span>
         </span>
-        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+        <span class="go">Watch the reel <svg><use href="#chev"/></svg></span>
       </a>
       <a class="rcard" href="https://www.instagram.com/reel/Df4kxJfokU2/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
         <span class="cov"><img src="assets/top/jensen-2.jpg" alt="" loading="lazy" width="360" height="640"></span>
@@ -744,21 +782,21 @@ footer nav a:active{transform:none}
         </span>
         <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
       </a>
-      <a class="rcard" href="https://www.instagram.com/reel/DfZTZoEISPZ/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+      <a class="rcard" data-reel="ample-doses" href="https://www.instagram.com/reel/DfZTZoEISPZ/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
         <span class="cov"><img src="assets/top/jensen-1.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Jensen Huang</small><b>Ample Doses of Pain</b>
           <span class="nums"><span><i>Views</i><em>360K</em></span><span><i>Likes</i><em>21.1K</em></span><span><i>Shares</i><em>6.7K</em></span></span>
         </span>
-        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+        <span class="go">Watch the reel <svg><use href="#chev"/></svg></span>
       </a>
-      <a class="rcard" href="https://www.instagram.com/reel/DgU51NNIBcL/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+      <a class="rcard" data-reel="acquired-them" href="https://www.instagram.com/reel/DgU51NNIBcL/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
         <span class="cov"><img src="assets/top/luckey.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Palmer Luckey</small><b>I Acquired Them</b>
           <span class="nums"><span><i>Views</i><em>191K</em></span><span><i>Likes</i><em>18.0K</em></span><span><i>Shares</i><em>2.9K</em></span></span>
         </span>
-        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+        <span class="go">Watch the reel <svg><use href="#chev"/></svg></span>
       </a>
       <a class="rcard" href="https://www.instagram.com/reel/DgUMxo3I-wI/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
         <span class="cov"><img src="assets/top/zuckerberg.jpg" alt="" loading="lazy" width="360" height="640"></span>
@@ -768,29 +806,29 @@ footer nav a:active{transform:none}
         </span>
         <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
       </a>
-      <a class="rcard" href="https://www.instagram.com/reel/DgK2UmWoWiW/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+      <a class="rcard" data-reel="why-not-us" href="https://www.instagram.com/reel/DgK2UmWoWiW/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
         <span class="cov"><img src="assets/top/wang.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Alexandr Wang</small><b>Why Not Us</b>
           <span class="nums"><span><i>Views</i><em>78.0K</em></span><span><i>Likes</i><em>5.9K</em></span><span><i>Shares</i><em>799</em></span></span>
         </span>
-        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+        <span class="go">Watch the reel <svg><use href="#chev"/></svg></span>
       </a>
-      <a class="rcard" href="https://www.instagram.com/reel/DfjfbikImIz/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+      <a class="rcard" data-reel="never-for-the-money" href="https://www.instagram.com/reel/DfjfbikImIz/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
         <span class="cov"><img src="assets/top/jobs-money.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Steve Jobs</small><b>Never for the Money</b>
           <span class="nums"><span><i>Views</i><em>37.8K</em></span><span><i>Likes</i><em>3.5K</em></span><span><i>Shares</i><em>443</em></span></span>
         </span>
-        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+        <span class="go">Watch the reel <svg><use href="#chev"/></svg></span>
       </a>
-      <a class="rcard" href="https://www.instagram.com/reel/Df158IUo8sC/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+      <a class="rcard" data-reel="great-idea" href="https://www.instagram.com/reel/Df158IUo8sC/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
         <span class="cov"><img src="assets/top/jobs-idea.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Steve Jobs</small><b>A Great Idea Isn’t Enough</b>
           <span class="nums"><span><i>Views</i><em>28.5K</em></span><span><i>Likes</i><em>2.3K</em></span><span><i>Shares</i><em>500</em></span></span>
         </span>
-        <span class="go">Watch on Instagram <svg><use href="#chev"/></svg></span>
+        <span class="go">Watch the reel <svg><use href="#chev"/></svg></span>
       </a>
     </div>
   </div>
@@ -1143,13 +1181,54 @@ footer nav a:active{transform:none}
       'P vs NP',
       ''
     ];
-    const PAGES=[CODE,QUANTUM,COMPUTE], HOLD=6000, MORPH=2400, BAND=.24, GLY='01<>/{}[]=+*#%$&|;:';
+    const STORY=[
+      '01  JENSEN HUANG  /  THE FIRST DGX-1',
+      'HOOK   "By 2016, I had built this computer',
+      '        called the DGX-1."',
+      '       "It cost Nvidia a few billion dollars',
+      '        to make the first one."',
+      '',
+      '02  STEVE JOBS  /  ASK ARISTOTLE A QUESTION',
+      'HOOK   "Do you know who Alexander the Great\'s',
+      '        tutor was for about 14 years?"',
+      '       "You know, Aristotle."',
+      '       "I became immensely jealous."',
+      '',
+      '03  JENSEN HUANG  /  AMPLE DOSES OF PAIN',
+      'HOOK   "One of my great advantages is that',
+      '        I have very low expectations."',
+      '       "I mean that."',
+      '',
+      '04  ALEXANDR WANG  /  WHY NOT US',
+      'HOOK   Mark Zuckerberg paid $14 billion to bring',
+      '       the birthday boy in this photo to Meta.',
+      '',
+      '05  STEVE JOBS  /  NEVER FOR THE MONEY',
+      'HOOK   "I was worth about over a million dollars',
+      '        when I was 23,"',
+      '       "and over 10 million dollars when I was 24,"',
+      '       "and over a hundred million dollars',
+      '        when I was 25."',
+      '',
+      '06  STEVE JOBS  /  A GREAT IDEA ISN\'T ENOUGH',
+      'HOOK   "It\'s the disease of thinking that a really',
+      '        great idea is 90% of the work."',
+      '',
+      'RESEARCH   story and structure',
+      'SCRIPT     hook, body, close',
+      'EDIT       edited, captions, music',
+      'DISTRIBUTE across platforms',
+      ''
+    ];
+    const PAGES=[CODE,QUANTUM,COMPUTE,STORY], HOLD=6000, MORPH=2400, BAND=.24, GLY='01<>/{}[]=+*#%$&|;:';
     const COLW=58, FS=13, CH=21;
     const mono=getComputedStyle(document.documentElement).getPropertyValue('--mono')||'ui-monospace, monospace';
     const fg=getComputedStyle(cv).color;
     const prng=seed=>{let a=seed>>>0;return()=>{a|=0;a=(a+0x6d2b79f5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}};
-    let W=0,H=0,CW=8,cols=0,rows=0,chars=[],pages=[],ord=new Float32Array(0),jit=new Float32Array(0),typ=null,rips=[],ripT=0,page=0,to=-1,t0=0,held=0,heat=new Float32Array(0),rate=new Float32Array(0),amb=new Float32Array(0),raf=0,last=0,vis=true;
+    let W=0,H=0,CW=8,cols=0,rows=0,chars=[],pages=[],ord=new Float32Array(0),jit=new Float32Array(0),typ=null,say=null,rips=[],ripT=0,pulses=[],lastAct=-1,page=0,to=-1,t0=0,held=0,heat=new Float32Array(0),rate=new Float32Array(0),amb=new Float32Array(0),raf=0,last=0,vis=true;
     const ptr={x:0,y:0,t:-1e9,has:false}, auto={x:0,y:0,init:false};
+    const isHero=host.classList.contains('hero'), tabs=isHero?[...host.querySelectorAll('.bgx button')]:[];
+    let intro=isHero&&!still?{t0:0}:null;
     const resize=()=>{
       const dpr=Math.min(devicePixelRatio||1,2), r=cv.getBoundingClientRect(); W=r.width; H=r.height;
       cv.width=Math.max(1,Math.round(W*dpr)); cv.height=Math.max(1,Math.round(H*dpr));
@@ -1182,7 +1261,7 @@ footer nav a:active{transform:none}
       }
     };
     // each page has its own ground and furniture, drawn under the type and cross-faded with the wave
-    const under=(now,wq,wc)=>{
+    const under=(now,wq,wc,ws)=>{
       const live=now-ptr.t<2600, px=live?ptr.x:auto.x, py=live?ptr.y:auto.y;
       if(wq>0){ // quantum: blue-black field, a drifting glow, circuit wires with travelling pulses, ripples from the pointer
         ctx.globalAlpha=wq; ctx.fillStyle='rgb(3,8,21)'; ctx.fillRect(0,0,W,H);
@@ -1213,13 +1292,19 @@ footer nav a:active{transform:none}
         const ex=prog*W; for(let x=12;x<ex;x+=12)ctx.lineTo(x,f(x)); ctx.lineTo(ex,f(ex)); ctx.stroke();
         ctx.globalAlpha=.6*wc*fade; ctx.beginPath(); ctx.arc(ex,f(ex),2.4,0,6.283); ctx.fill();
       }
+      if(ws>0){ // story: a lit stage, one hook line read out word by word
+        ctx.globalAlpha=ws; ctx.fillStyle='rgb(7,7,8)'; ctx.fillRect(0,0,W,H);
+        const sx=W*.5+(px-W*.5)*.3, g=ctx.createRadialGradient(sx,-H*.2,0,sx,-H*.2,H*1.3);
+        g.addColorStop(0,'rgba(255,255,255,.2)'); g.addColorStop(.55,'rgba(255,255,255,.05)'); g.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+        if(say&&ws===1){const k=Math.min(say.w.length,Math.floor((now-say.t0)/240)+1), e=say.w[k-1][1]; ctx.fillStyle=fg; ctx.globalAlpha=.6; ctx.fillRect(say.gx0*CW,say.gy*CH+CH-2,(e-say.gx0)*CW,1)}
+      }
       ctx.globalAlpha=1;
     };
     const draw=now=>{
       ctx.clearRect(0,0,W,H);
       const mor=to>=0, p=mor?Math.min(1,(now-t0)/MORPH):0, nx=mor?pages[to]:null, tick=Math.floor(now/80);
-      const wt=k=>mor?(k===page?1-p:k===to?p:0):(k===page?1:0), wq=wt(1), wc=wt(2);
-      under(now,wq,wc); ctx.fillStyle=fg;
+      const wt=k=>mor?(k===page?1-p:k===to?p:0):(k===page?1:0), wq=wt(1), wc=wt(2), ws=wt(3), iq=intro?(now-intro.t0)/1300:9;
+      under(now,wq,wc,ws); ctx.fillStyle=fg;
       if(typ&&page===0&&!mor){ // code: a cursor types a line out
         const n=Math.min(typ.len,Math.floor((now-typ.t0)/55));
         if(Math.floor(now/420)%2===0||n<typ.len){ctx.globalAlpha=.8; ctx.fillRect((typ.gx0+n)*CW+1,typ.gy*CH+3,CW-1,CH-6)}
@@ -1229,6 +1314,7 @@ footer nav a:active{transform:none}
         for(let gx=0;gx<cols;gx++){
           const i=gy*cols+gx; let ch=chars[i], lum=Math.max(amb[i],heat[i]);
           // quantum: a scatter of characters hovers between dim and lit
+          if(iq<1.2){const d=iq-(gy/rows*.62+gx/cols*.38); if(d<0)continue; if(d<.14)lum=Math.max(lum,.62*(1-d/.14))} // first load: the page types itself in
           if(wq>0&&jit[i]<.035)lum=Math.max(lum,wq*(.2+.18*Math.sin(now*.0021+jit[i]*900)));
           if(mor){
             const k=(p-ord[i])/BAND;
@@ -1277,7 +1363,24 @@ footer nav a:active{transform:none}
       } else auto.init=false;
       // pages take turns: hold, then the wave carries the next one in
       held+=dt*1000;
+      if(intro){if(!intro.t0)intro.t0=now; else if(now-intro.t0>1700)intro=null}
       if(to<0&&held>HOLD){to=(page+1)%pages.length;t0=now;wave(to%3)}
+      // a click sends one ring of light out through the page
+      for(let q=pulses.length-1;q>=0;q--){
+        const pu=pulses[q], r=(now-pu.t)*.8, mr=Math.hypot(W,H); if(r>mr){pulses.splice(q,1);continue}
+        const fall=.3+.7*(1-r/mr);
+        for(let gy=0;gy<rows;gy++){const dy=(gy+.5)*CH-pu.y; if(Math.abs(dy)>r+36)continue;
+          for(let gx=0;gx<cols;gx++){const d=Math.abs(Math.hypot((gx+.5)*CW-pu.x,dy)-r); if(d<36){const f=(1-d/36)*fall, i=gy*cols+gx; if(f>heat[i]){heat[i]=f;rate[i]=1.5}}}}
+      }
+      if(page===3&&to<0){
+        if(!say||now>say.end+900){
+          const gy=Math.floor(Math.random()*rows), c=Math.floor(Math.random()*Math.ceil(cols/COLW)), line=STORY[(gy+c*19)%STORY.length], w=[], re=/\S+/g; let m;
+          while((m=re.exec(line)))if(c*COLW+m.index+m[0].length<cols)w.push([c*COLW+m.index,c*COLW+m.index+m[0].length]);
+          say=w.length>3?{gy,gx0:w[0][0],w,t0:now,end:now+w.length*240}:null;
+        }
+        if(say){const k=Math.min(say.w.length,Math.floor((now-say.t0)/240)+1); for(let j=0;j<k;j++)for(let x=say.w[j][0];x<say.w[j][1];x++){const i=say.gy*cols+x; if(heat[i]<.95){heat[i]=.95;rate[i]=.3}}}
+      } else say=null;
+      if(tabs.length){const act=to>=0?to:page; if(act!==lastAct){tabs.forEach((b,k)=>b.setAttribute('aria-pressed',k===act));lastAct=act} tabs[act].style.setProperty('--p',to>=0?0:Math.min(1,held/HOLD).toFixed(3))}
       if(page===0&&to<0){
         if(!typ||now>typ.end+1100){
           const gy=Math.floor(Math.random()*rows), c=Math.floor(Math.random()*Math.ceil(cols/COLW)), line=CODE[(gy+c*19)%CODE.length], ind=line.length-line.trimStart().length, gx0=c*COLW+ind, len=Math.min(line.length-ind,cols-1-gx0);
@@ -1293,6 +1396,11 @@ footer nav a:active{transform:none}
     if(still){stamp(W*.68,H*.42,Math.min(260,W*.5),0,.8); draw(0); return}
     host.addEventListener('pointermove',move,{passive:true});
     host.addEventListener('pointerleave',()=>{ptr.has=false},{passive:true});
+    host.addEventListener('pointerdown',e=>{if(e.target.closest('a,button,input,iframe')||pulses.length>2)return; const b=cv.getBoundingClientRect(); pulses.push({x:e.clientX-b.left,y:e.clientY-b.top,t:performance.now()})},{passive:true});
+    tabs.forEach((b,k)=>b.addEventListener('click',()=>{if(to>=0)return; if(k===page){held=0;return} to=k;t0=performance.now();wave(k%3)}));
+    if(isHero){ // the page sinks back and dims as the visitor scrolls on
+      let sr=0; addEventListener('scroll',()=>{if(sr)return; sr=requestAnimationFrame(()=>{sr=0; const y=Math.min(scrollY,H); cv.style.transform='translate3d(0,'+(y*.24).toFixed(1)+'px,0)'; cv.style.opacity=(1-y/H*.65).toFixed(3)})},{passive:true});
+    }
     new IntersectionObserver(es=>{vis=es[0].isIntersecting; if(vis&&!raf){last=0;raf=requestAnimationFrame(loop)}}).observe(host);
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(resize);
   });
@@ -1440,6 +1548,51 @@ footer nav a:active{transform:none}
   m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
   addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
   matchMedia('(min-width:720px)').addEventListener('change',e=>{if(e.matches)set(false)});
+})();
+</script>
+
+<dialog class="rdlg" id="rdlg" aria-label="Reel player">
+  <button class="rx" type="button" aria-label="Close"><svg viewBox="0 0 12 12"><path d="M1.5 1.5l9 9M10.500 1.500l-9 9"/></svg></button>
+  <video controls playsinline preload="none"></video>
+  <div class="rm"><div><small></small><b></b></div><a class="btn b-light" target="_blank" rel="noopener">Watch on Instagram <svg><use href="#chev"/></svg></a></div>
+</dialog>
+<script>
+// reel cards open a player on the page; the Instagram link stays as the fallback
+(()=>{
+  const d=document.getElementById('rdlg'); if(!d||!d.showModal)return;
+  const v=d.querySelector('video'), ig=d.querySelector('a'), who=d.querySelector('small'), ttl=d.querySelector('b');
+  const shut=()=>{v.pause(); v.removeAttribute('src'); v.load()};
+  document.querySelectorAll('a.rcard[data-reel]').forEach(a=>a.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey)return; e.preventDefault();
+    who.textContent=a.querySelector('small').textContent; ttl.textContent=a.querySelector('b').textContent; ig.href=a.href;
+    v.src='assets/reels/'+a.dataset.reel+'.mp4'; d.showModal(); v.focus({preventScroll:true}); v.play().catch(()=>{});
+  }));
+  d.querySelector('.rx').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+  d.addEventListener('close',shut);
+})();
+</script>
+
+<script>
+// sound button on the showreel
+document.querySelectorAll('.snd').forEach(b=>{const v=b.parentElement.querySelector('video'); b.addEventListener('click',()=>{
+  if(!v.src&&v.dataset.src)v.src=v.dataset.src; v.muted=!v.muted; if(!v.muted)v.play().catch(()=>{});
+  b.setAttribute('aria-pressed',String(!v.muted)); b.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off');
+})});
+</script>
+
+<script>
+// numbers count up the first time they scroll into view
+(()=>{
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return; io.unobserve(e.target);
+    const el=e.target, m=el.textContent.match(/^(.*?)(\d[\d,]*(?:\.\d+)?)(\D*)$/); if(!m)return;
+    const pre=m[1], end=+m[2].replace(/,/g,''), suf=m[3], dec=(m[2].split('.')[1]||'').length, com=m[2].includes(','), t0=performance.now();
+    const tick=now=>{const t=Math.min(1,(now-t0)/1500), v=end*(1-Math.pow(1-t,4)); el.textContent=pre+(com?Math.round(v).toLocaleString('en-US'):v.toFixed(dec))+suf; if(t<1)requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);
+  }),{threshold:.6});
+  document.querySelectorAll('.case .facts dd, .fol b').forEach(el=>{el.style.fontVariantNumeric='tabular-nums';io.observe(el)});
 })();
 </script>
 </body>

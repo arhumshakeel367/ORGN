@@ -498,6 +498,11 @@ footer nav a:active{transform:none}
   .legal a{padding:13px}
   .legal svg{width:20px;height:20px}
 }
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-old(root){animation:vt-out .26s ease both}
+::view-transition-new(root){animation:vt-in .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
 </style>
 </head>
 <body>
@@ -934,6 +939,21 @@ footer nav a:active{transform:none}
   m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
   addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
   matchMedia('(min-width:720px)').addEventListener('change',e=>{if(e.matches)set(false)});
+})();
+</script>
+
+<script>
+// numbers count up the first time they scroll into view
+(()=>{
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return; io.unobserve(e.target);
+    const el=e.target, m=el.textContent.match(/^(.*?)(\d[\d,]*(?:\.\d+)?)(\D*)$/); if(!m)return;
+    const pre=m[1], end=+m[2].replace(/,/g,''), suf=m[3], dec=(m[2].split('.')[1]||'').length, com=m[2].includes(','), t0=performance.now();
+    const tick=now=>{const t=Math.min(1,(now-t0)/1500), v=end*(1-Math.pow(1-t,4)); el.textContent=pre+(com?Math.round(v).toLocaleString('en-US'):v.toFixed(dec))+suf; if(t<1)requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);
+  }),{threshold:.6});
+  document.querySelectorAll('.fproof dd').forEach(el=>{el.style.fontVariantNumeric='tabular-nums';io.observe(el)});
 })();
 </script>
 </body>

@@ -489,6 +489,17 @@ footer nav a:active{transform:none}
   .legal a{padding:13px}
   .legal svg{width:20px;height:20px}
 }
+.snd{position:absolute;right:10px;bottom:10px;z-index:2;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(10,12,15,.72);color:#f4f4f2;box-shadow:0 0 0 1px rgba(255,255,255,.22) inset;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .5s var(--spring)}
+.snd:hover{transform:scale(1.08)}
+.snd:active{transform:scale(.94)}
+.snd:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.snd svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.snd .w{opacity:0}.snd[aria-pressed=true] .w{opacity:1}.snd[aria-pressed=true] .x{opacity:0}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-old(root){animation:vt-out .26s ease both}
+::view-transition-new(root){animation:vt-in .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
 </style>
 </head>
 <body>
@@ -555,7 +566,7 @@ footer nav a:active{transform:none}
         <a class="btn b-text" href="#what">What we handle</a>
       </div>
     </div>
-    <div class="reel-pl" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/svc/launch-showreel.jpg" data-src="assets/svc/launch-showreel.mp4"></video><span class="wp">Showreel</span></div>
+    <div class="reel-pl"><video muted loop playsinline preload="none" poster="assets/svc/launch-showreel.jpg" data-src="assets/svc/launch-showreel.mp4?v=2" aria-label="ORGN showreel"></video><span class="wp">Showreel</span><button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 20 20"><path d="M3 7.800v4.400h2.800L9.500 15.500v-11L5.800 7.800z"/><path class="w" d="M12.500 7.300a3.800 3.800 0 010 5.400M14.800 5a7 7 0 010 10"/><path class="x" d="M12.800 8l4 4M16.800 8l-4 4"/></svg></button></div>
   </div></div>
 </header>
 
@@ -576,7 +587,7 @@ footer nav a:active{transform:none}
       </article>
       <article class="st">
         <div class="st-w rv"><span class="tg">Step <b>03</b> / 04</span><h3>Production</h3><p>One story, made in every format the launch needs: <b>a launch film, a product demo and a carousel.</b></p></div>
-        <div class="ob rv"><div class="pl"><video muted loop playsinline preload="none" poster="assets/svc/launch-showreel.jpg" data-src="assets/svc/launch-showreel.mp4"></video><span class="wp">Launch film</span></div><div class="g4 dl"><div class="tl an" style="--i:0"><span>Launch film<small>Funding, product or company</small></span></div><div class="tl an" style="--i:1"><span>Product demo<small>Understood in under a minute</small></span></div><div class="tl an" style="--i:2"><span>Carousel<small>Instagram and LinkedIn</small></span></div><div class="tl an" style="--i:3"><span>Edit and sound<small>Fitted to each platform</small></span></div></div></div>
+        <div class="ob rv"><div class="pl"><video muted loop playsinline preload="none" poster="assets/svc/launch-showreel.jpg" data-src="assets/svc/launch-showreel.mp4?v=2"></video><span class="wp">Launch film</span></div><div class="g4 dl"><div class="tl an" style="--i:0"><span>Launch film<small>Funding, product or company</small></span></div><div class="tl an" style="--i:1"><span>Product demo<small>Understood in under a minute</small></span></div><div class="tl an" style="--i:2"><span>Carousel<small>Instagram and LinkedIn</small></span></div><div class="tl an" style="--i:3"><span>Edit and sound<small>Fitted to each platform</small></span></div></div></div>
       </article>
       <article class="st">
         <div class="st-w rv"><span class="tg">Step <b>04</b> / 04</span><h3>Distribution</h3><p>Everything goes out together on launch day, <b>where your investors, hires and customers will see it.</b></p></div>
@@ -917,6 +928,14 @@ footer nav a:active{transform:none}
   addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
   matchMedia('(min-width:720px)').addEventListener('change',e=>{if(e.matches)set(false)});
 })();
+</script>
+
+<script>
+// sound button on the showreel
+document.querySelectorAll('.snd').forEach(b=>{const v=b.parentElement.querySelector('video'); b.addEventListener('click',()=>{
+  if(!v.src&&v.dataset.src)v.src=v.dataset.src; v.muted=!v.muted; if(!v.muted)v.play().catch(()=>{});
+  b.setAttribute('aria-pressed',String(!v.muted)); b.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off');
+})});
 </script>
 </body>
 </html>
