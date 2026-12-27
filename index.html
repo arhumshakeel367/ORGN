@@ -509,7 +509,7 @@ footer nav a:active{transform:none}
 @media (max-width:639px){
   .rmarq{padding:36px 0 34px}
   .rcard{width:min(80vw,310px);margin-right:10px}
-  .hero-in::before{content:"";position:absolute;left:0;right:0;top:50%;height:440px;transform:translateY(-50%);z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(1,2,3,0),rgba(1,2,3,.86) 24%,rgba(1,2,3,.86) 76%,rgba(1,2,3,0))}
+  .hero-in::before{content:"";position:absolute;left:-40px;right:-40px;top:50%;height:440px;transform:translateY(-50%);z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(1,2,3,0),rgba(1,2,3,.86) 24%,rgba(1,2,3,.86) 76%,rgba(1,2,3,0))}
 }
 @media (hover:none) and (pointer:coarse){
   .rmarq{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:none;mask-image:none;padding-left:20px;padding-right:10px;scroll-padding-left:20px}
@@ -1143,12 +1143,12 @@ footer nav a:active{transform:none}
       'P vs NP',
       ''
     ];
-    const PAGES=[CODE,QUANTUM,COMPUTE], HOLD=11000, MORPH=2600, BAND=.24, GLY='01<>/{}[]=+*#%$&|;:';
+    const PAGES=[CODE,QUANTUM,COMPUTE], HOLD=6000, MORPH=2400, BAND=.24, GLY='01<>/{}[]=+*#%$&|;:';
     const COLW=58, FS=13, CH=21;
     const mono=getComputedStyle(document.documentElement).getPropertyValue('--mono')||'ui-monospace, monospace';
     const fg=getComputedStyle(cv).color;
     const prng=seed=>{let a=seed>>>0;return()=>{a|=0;a=(a+0x6d2b79f5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}};
-    let W=0,H=0,CW=8,cols=0,rows=0,chars=[],pages=[],ord=new Float32Array(0),page=0,to=-1,t0=0,held=0,heat=new Float32Array(0),rate=new Float32Array(0),amb=new Float32Array(0),raf=0,last=0,vis=true;
+    let W=0,H=0,CW=8,cols=0,rows=0,chars=[],pages=[],ord=new Float32Array(0),jit=new Float32Array(0),typ=null,rips=[],ripT=0,page=0,to=-1,t0=0,held=0,heat=new Float32Array(0),rate=new Float32Array(0),amb=new Float32Array(0),raf=0,last=0,vis=true;
     const ptr={x:0,y:0,t:-1e9,has:false}, auto={x:0,y:0,init:false};
     const resize=()=>{
       const dpr=Math.min(devicePixelRatio||1,2), r=cv.getBoundingClientRect(); W=r.width; H=r.height;
@@ -1162,8 +1162,7 @@ footer nav a:active{transform:none}
       } return a});
       chars=pages[page]; to=-1; held=0;
       // each cell's place in the wave that carries one page into the next: a soft diagonal front with a little scatter
-      ord=new Float32Array(n); const jr=prng(0x51ed27^n);
-      for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++) ord[gy*cols+gx]=(gx/cols*.72+gy/rows*.28)*(1-BAND)*.86+jr()*(1-BAND)*.14;
+      ord=new Float32Array(n); jit=new Float32Array(n); const jr=prng(0x51ed27^n); for(let i=0;i<n;i++)jit[i]=jr(); typ=null;
       // faint ground state: a few whole fragments of lines, so the page reads as code at rest
       const rand=prng(0xa53f9c1^(cols*71+rows));
       for(let gy=0;gy<rows;gy++){
@@ -1174,13 +1173,63 @@ footer nav a:active{transform:none}
         }
       }
     };
+    // the wave that carries one page into the next comes from a different side each time: diagonal, top down, outward from the pointer
+    const wave=dir=>{
+      const live=performance.now()-ptr.t<2600, ox=live?ptr.x:W/2, oy=live?ptr.y:H/2, md=Math.hypot(Math.max(ox,W-ox),Math.max(oy,H-oy))||1;
+      for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){
+        const i=gy*cols+gx, u=dir===1?gy/rows:dir===2?Math.hypot((gx+.5)*CW-ox,(gy+.5)*CH-oy)/md:gx/cols*.72+gy/rows*.28;
+        ord[i]=(u*.86+jit[i]*.14)*(1-BAND);
+      }
+    };
+    // each page has its own ground and furniture, drawn under the type and cross-faded with the wave
+    const under=(now,wq,wc)=>{
+      const live=now-ptr.t<2600, px=live?ptr.x:auto.x, py=live?ptr.y:auto.y;
+      if(wq>0){ // quantum: blue-black field, a drifting glow, circuit wires with travelling pulses, ripples from the pointer
+        ctx.globalAlpha=wq; ctx.fillStyle='rgb(3,8,21)'; ctx.fillRect(0,0,W,H);
+        const cx=W*(.6+.25*Math.sin(now*.00011)), cy=H*(.42+.2*Math.cos(now*.00009)), g=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*.62);
+        g.addColorStop(0,'rgba(64,104,196,.17)'); g.addColorStop(1,'rgba(64,104,196,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+        ctx.strokeStyle=fg; ctx.fillStyle=fg; ctx.lineWidth=1;
+        for(let gy=3,k=0;gy<rows;gy+=6,k++){
+          const y=Math.round(gy*CH)+.5;
+          ctx.globalAlpha=.07*wq; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
+          ctx.globalAlpha=.16*wq; for(let x=90+(k*137)%230;x<W;x+=310) ctx.strokeRect(Math.round(x)-7.5,y-8,15,15);
+          const span=W+260, hx=((now*(.05+(k%3)*.022)+k*417)%span)-130, pg=ctx.createLinearGradient(hx-90,0,hx,0);
+          pg.addColorStop(0,'rgba(244,244,242,0)'); pg.addColorStop(1,'rgba(244,244,242,.55)');
+          ctx.globalAlpha=wq; ctx.strokeStyle=pg; ctx.beginPath(); ctx.moveTo(hx-90,y); ctx.lineTo(hx,y); ctx.stroke(); ctx.strokeStyle=fg;
+          ctx.globalAlpha=.7*wq; ctx.beginPath(); ctx.arc(hx,y,1.6,0,6.283); ctx.fill();
+        }
+        rips=rips.filter(r=>now-r.t<1500);
+        for(const r of rips){const a=(now-r.t)/1500; ctx.globalAlpha=(1-a)*(1-a)*.26*wq; ctx.beginPath(); ctx.arc(r.x,r.y,18+a*230,0,6.283); ctx.stroke()}
+      }
+      if(wc>0){ // computation: graphite ground, a dotted grid that wakes near the pointer, one curve drawing itself
+        ctx.globalAlpha=wc; ctx.fillStyle='rgb(15,16,18)'; ctx.fillRect(0,0,W,H);
+        ctx.fillStyle=fg; const G=CH*2;
+        for(let y=G/2;y<H;y+=G)for(let x=G/2;x<W;x+=G){
+          const d=Math.hypot(x-px,y-py), near=d<190?(1-d/190):0;
+          ctx.globalAlpha=(.1+.5*near)*wc; const sz=1.2+near*1.4; ctx.fillRect(x-sz/2,y-sz/2,sz,sz);
+        }
+        const cyc=(now%9500)/9500, prog=Math.min(1,cyc/.68), fade=cyc>.82?1-(cyc-.82)/.18:1, f=x=>H*(.8-.56/(1+Math.exp(-(x/W-.5)*9)));
+        ctx.strokeStyle=fg; ctx.lineWidth=1.25; ctx.globalAlpha=.2*wc*fade; ctx.beginPath(); ctx.moveTo(0,f(0));
+        const ex=prog*W; for(let x=12;x<ex;x+=12)ctx.lineTo(x,f(x)); ctx.lineTo(ex,f(ex)); ctx.stroke();
+        ctx.globalAlpha=.6*wc*fade; ctx.beginPath(); ctx.arc(ex,f(ex),2.4,0,6.283); ctx.fill();
+      }
+      ctx.globalAlpha=1;
+    };
     const draw=now=>{
-      ctx.clearRect(0,0,W,H); ctx.fillStyle=fg;
+      ctx.clearRect(0,0,W,H);
       const mor=to>=0, p=mor?Math.min(1,(now-t0)/MORPH):0, nx=mor?pages[to]:null, tick=Math.floor(now/80);
+      const wt=k=>mor?(k===page?1-p:k===to?p:0):(k===page?1:0), wq=wt(1), wc=wt(2);
+      under(now,wq,wc); ctx.fillStyle=fg;
+      if(typ&&page===0&&!mor){ // code: a cursor types a line out
+        const n=Math.min(typ.len,Math.floor((now-typ.t0)/55));
+        if(Math.floor(now/420)%2===0||n<typ.len){ctx.globalAlpha=.8; ctx.fillRect((typ.gx0+n)*CW+1,typ.gy*CH+3,CW-1,CH-6)}
+      }
       for(let gy=0;gy<rows;gy++){
         const y=gy*CH+CH/2;
         for(let gx=0;gx<cols;gx++){
           const i=gy*cols+gx; let ch=chars[i], lum=Math.max(amb[i],heat[i]);
+          // quantum: a scatter of characters hovers between dim and lit
+          if(wq>0&&jit[i]<.035)lum=Math.max(lum,wq*(.2+.18*Math.sin(now*.0021+jit[i]*900)));
           if(mor){
             const k=(p-ord[i])/BAND;
             if(k>=1)ch=nx[i];
@@ -1212,6 +1261,7 @@ footer nav a:active{transform:none}
         for(let k=1;k<=steps;k++){const t=k/steps;stamp(ptr.x+dx*t,ptr.y+dy*t,rad,decay,1)}
       } else stamp(x,y,120,.6,1);
       ptr.x=x; ptr.y=y; ptr.t=now; ptr.has=true;
+      if(page===1&&to<0&&now-ripT>260&&rips.length<7){rips.push({x,y,t:now});ripT=now}
     };
     const loop=now=>{
       raf=0; if(!vis)return;
@@ -1227,7 +1277,14 @@ footer nav a:active{transform:none}
       } else auto.init=false;
       // pages take turns: hold, then the wave carries the next one in
       held+=dt*1000;
-      if(to<0&&held>HOLD){to=(page+1)%pages.length;t0=now}
+      if(to<0&&held>HOLD){to=(page+1)%pages.length;t0=now;wave(to%3)}
+      if(page===0&&to<0){
+        if(!typ||now>typ.end+1100){
+          const gy=Math.floor(Math.random()*rows), c=Math.floor(Math.random()*Math.ceil(cols/COLW)), line=CODE[(gy+c*19)%CODE.length], ind=line.length-line.trimStart().length, gx0=c*COLW+ind, len=Math.min(line.length-ind,cols-1-gx0);
+          typ=len>9?{gy,gx0,len,t0:now,end:now+len*55}:null;
+        }
+        if(typ){const n=Math.min(typ.len,Math.floor((now-typ.t0)/55)); for(let k=0;k<n;k++){const i=typ.gy*cols+typ.gx0+k; if(heat[i]<.82){heat[i]=.82;rate[i]=.4}}}
+      } else typ=null;
       if(to>=0&&now-t0>=MORPH){page=to;chars=pages[page];to=-1;held=0}
       draw(now); raf=requestAnimationFrame(loop);
     };
