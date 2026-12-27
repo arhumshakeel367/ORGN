@@ -1202,7 +1202,7 @@ footer nav a:active{transform:none}
         for(const r of rips){const a=(now-r.t)/1500; ctx.globalAlpha=(1-a)*(1-a)*.26*wq; ctx.beginPath(); ctx.arc(r.x,r.y,18+a*230,0,6.283); ctx.stroke()}
       }
       if(wc>0){ // computation: graphite ground, a dotted grid that wakes near the pointer, one curve drawing itself
-        ctx.globalAlpha=wc; ctx.fillStyle='rgb(15,16,18)'; ctx.fillRect(0,0,W,H);
+        ctx.globalAlpha=wc; ctx.fillStyle='rgb(36,38,42)'; ctx.fillRect(0,0,W,H);
         ctx.fillStyle=fg; const G=CH*2;
         for(let y=G/2;y<H;y+=G)for(let x=G/2;x<W;x+=G){
           const d=Math.hypot(x-px,y-py), near=d<190?(1-d/190):0;
