@@ -637,19 +637,6 @@ footer nav a:active{transform:none}
   </div>
 </section>
 
-<section class="work dark" id="work">
-  <div class="rail">
-    <span class="label rv">Our work</span>
-    <h2 class="rv">Shows we’ve produced.</h2>
-    <div class="films one">
-      <a class="film feat rv" data-film="new-order-trailer" href="assets/films/new-order-trailer.mp4">
-        <span class="fp"><img src="assets/films/new-order-trailer.webp" alt="" loading="lazy" width="960" height="540"><i class="pl"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.200 4.600v10.800l8.800-5.400z"/></svg></i><em>1:21</em></span>
-        <span class="fm"><small>New Order India · Episode trailer</small><b>AI Policy Roundtable</b><p>A roundtable on AI policy in India with voices from OpenAI, Google and MediaNama. We edited the full three-camera episode and cut its trailers.</p><span class="go">Watch the trailer <svg><use href="#chev"/></svg></span></span>
-      </a>
-    </div>
-  </div>
-</section>
-
 <section class="cta dark" id="book">
   <div class="rail">
     <div class="cta-card has-cal rv">
@@ -980,30 +967,6 @@ footer nav a:active{transform:none}
   m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
   addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
   matchMedia('(min-width:720px)').addEventListener('change',e=>{if(e.matches)set(false)});
-})();
-</script>
-
-<dialog class="rdlg" id="rdlg" aria-label="Video player">
-  <button class="rx" type="button" aria-label="Close"><svg viewBox="0 0 12 12"><path d="M1.5 1.5l9 9M10.500 1.500l-9 9"/></svg></button>
-  <video controls playsinline preload="none"></video>
-  <div class="rm"><div><small></small><b></b></div><a class="btn b-light" target="_blank" rel="noopener">Watch on Instagram <svg><use href="#chev"/></svg></a></div>
-</dialog>
-<script>
-// work cards open a player on the page; nothing loads until one is clicked
-(()=>{
-  const d=document.getElementById('rdlg'); if(!d||!d.showModal)return;
-  const v=d.querySelector('video'), ig=d.querySelector('a'), who=d.querySelector('small'), ttl=d.querySelector('b');
-  let from=null;
-  const shut=()=>{v.pause(); v.removeAttribute('src'); v.load(); const f=from; from=null; if(f)requestAnimationFrame(()=>f.blur())};
-  document.querySelectorAll('a[data-reel],a[data-film]').forEach(a=>a.addEventListener('click',e=>{
-    if(e.metaKey||e.ctrlKey||e.shiftKey)return; e.preventDefault();
-    const film=a.dataset.film;
-    who.textContent=a.querySelector('small').textContent; ttl.textContent=a.querySelector('b').textContent; ig.hidden=!!film; if(!film)ig.href=a.href; from=e.detail>0?a:null;
-    v.src=film?'assets/films/'+film+'.mp4':'assets/reels/'+a.dataset.reel+'.mp4'; d.showModal(); v.focus({preventScroll:true}); v.play().catch(()=>{});
-  }));
-  d.querySelector('.rx').addEventListener('click',()=>d.close());
-  d.addEventListener('click',e=>{if(e.target===d)d.close()});
-  d.addEventListener('close',shut);
 })();
 </script>
 </body>

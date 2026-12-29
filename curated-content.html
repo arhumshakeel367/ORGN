@@ -610,6 +610,15 @@ footer nav a:active{transform:none}
 @media (min-width:900px){.fproof{grid-template-columns:1fr 1.15fr;align-items:center;gap:48px;margin:0 44px;padding:40px}}
 @media (max-width:520px){.fproof{padding:22px}.fp-ch{height:160px;margin:18px 16px 0}.fp-r dl div{padding:16px 14px}}
 @media (prefers-reduced-motion:reduce){.fp-ch .cov{display:none}.fp-ch .b,.fp-ch .dot{opacity:1;transform:none}.fproof .k i::after{animation:none}}
+.sub-hero .reel-pl{position:relative;flex:none;width:min(100%,560px);aspect-ratio:16/9;align-self:center;overflow:hidden;border-radius:16px;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 80px -30px rgba(0,0,0,.9);animation:rise 1s .2s var(--spring) both}
+.sub-hero .reel-pl video{position:static;opacity:1;transition:none;width:100%;height:100%;object-fit:cover}
+.reel-pl .wp{position:absolute;left:12px;top:12px}
+.snd{position:absolute;right:10px;bottom:10px;z-index:2;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(10,12,15,.72);color:#f4f4f2;box-shadow:0 0 0 1px rgba(255,255,255,.22) inset;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .5s var(--spring)}
+.snd:hover{transform:scale(1.08)}
+.snd:active{transform:scale(.94)}
+.snd:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.snd svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.snd .w{opacity:0}.snd[aria-pressed=true] .w{opacity:1}.snd[aria-pressed=true] .x{opacity:0}
 </style>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/delphi*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
@@ -677,7 +686,7 @@ footer nav a:active{transform:none}
         <a class="btn b-text" href="#what">What we handle</a>
       </div>
     </div>
-    <div class="reelwall" aria-hidden="true"><img src="assets/reel-grid.jpg?v=2" srcset="assets/reel-grid-1000.webp 1000w, assets/reel-grid.jpg?v=2 1600w" sizes="(max-width:700px) 440px, 900px" alt="" width="1600" height="1110"></div>
+    <div class="reel-pl"><video muted loop playsinline preload="none" poster="assets/reels/aristotle-delphi.webp" data-src="assets/reels/aristotle-delphi.mp4" aria-label="Ask Aristotle a Question reel"></video><span class="wp">Steve Jobs · Ask Aristotle</span><button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 20 20"><path d="M3 7.800v4.400h2.800L9.500 15.500v-11L5.800 7.800z"/><path class="w" d="M12.500 7.300a3.800 3.800 0 010 5.400M14.800 5a7 7 0 010 10"/><path class="x" d="M12.800 8l4 4M16.800 8l-4 4"/></svg></button></div>
   </div></div>
 </header>
 
@@ -1256,12 +1265,19 @@ footer nav a:active{transform:none}
     if(e.metaKey||e.ctrlKey||e.shiftKey)return; e.preventDefault();
     const film=a.dataset.film;
     who.textContent=a.querySelector('small').textContent; ttl.textContent=a.querySelector('b').textContent; ig.hidden=!!film; if(!film)ig.href=a.href; from=e.detail>0?a:null;
-    v.src=film?'assets/films/'+film+'.mp4':'assets/reels/'+a.dataset.reel+'.mp4'; d.showModal(); v.focus({preventScroll:true}); v.play().catch(()=>{});
+    v.src=film?'assets/films/'+film+'.mp4':'assets/reels/'+a.dataset.reel+'.mp4'; document.querySelectorAll('.snd[aria-pressed=true]').forEach(b=>b.click()); d.showModal(); v.focus({preventScroll:true}); v.play().catch(()=>{});
   }));
   d.querySelector('.rx').addEventListener('click',()=>d.close());
   d.addEventListener('click',e=>{if(e.target===d)d.close()});
   d.addEventListener('close',shut);
 })();
+</script>
+<script>
+// sound button on the showreel
+document.querySelectorAll('.snd').forEach(b=>{const v=b.parentElement.querySelector('video'); b.addEventListener('click',()=>{
+  if(!v.src&&v.dataset.src)v.src=v.dataset.src; v.muted=!v.muted; if(!v.muted)v.play().catch(()=>{});
+  b.setAttribute('aria-pressed',String(!v.muted)); b.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off');
+})});
 </script>
 </body>
 </html>

@@ -518,13 +518,14 @@ footer nav a:active{transform:none}
 .film:active{transform:translateY(-1px)}
 .film:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .film .fp{position:relative;display:block;aspect-ratio:16/9;border-radius:11px;overflow:hidden;background:#0b0d10}
-.film .fp img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--spring)}
-.film:hover .fp img{transform:scale(1.04)}
-.film .fp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,5,6,0) 68%,rgba(3,5,6,.26));pointer-events:none}
+.film .fp img,.film .fp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--spring)}
+.film:hover .fp img,.film:hover .fp video{transform:scale(1.03)}
+.film .fp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,5,6,0) 80%,rgba(3,5,6,.14));pointer-events:none}
 .film .pl{position:absolute;left:50%;top:50%;z-index:1;display:grid;place-items:center;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(10,12,15,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(255,255,255,.28) inset,0 14px 28px -10px rgba(0,0,0,.7);transition:transform .7s var(--spring)}
 .film .pl svg{width:18px;height:18px;fill:#f4f4f2}
 .film:hover .pl{transform:scale(1.1)}
-.film .fp em{position:absolute;right:10px;bottom:10px;z-index:1;padding:5px 8px;border-radius:99px;background:rgba(10,12,15,.7);font:500 10.5px/1 var(--mono);font-style:normal;letter-spacing:.04em;color:#f4f4f2}
+.film .fp em{position:absolute;right:10px;bottom:10px;z-index:1;padding:5px 8px;border-radius:99px;background:rgba(10,12,15,.7);font:500 10.5px/1 var(--mono);font-style:normal;letter-spacing:.04em;color:#f4f4f2;display:inline-flex;align-items:center;gap:6px}
+.film .fp em svg{width:9px;height:9px;fill:currentColor}
 .film .fm{display:block;padding:14px 8px 0}
 .film small{display:block;font:400 12px/1.3 var(--body);color:var(--snow-50)}
 .film b{display:block;margin-top:6px;font:500 18px/1.2 var(--display);letter-spacing:-.025em;text-wrap:balance}
@@ -534,7 +535,7 @@ footer nav a:active{transform:none}
 .film.feat:hover .go svg{transform:translateX(3px)}
 .film.feat b{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.035em}
 @media (min-width:900px){
-  .films{grid-template-columns:repeat(3,1fr);gap:20px;margin:60px 44px 0}
+  .films{grid-template-columns:repeat(2,1fr);gap:22px;margin:60px 44px 0}
   .films.one{grid-template-columns:1fr;max-width:1040px;margin-left:auto;margin-right:auto}
   .film.feat{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:36px;padding:12px 36px 12px 12px}
   .film.feat .fm{padding:0}
@@ -656,19 +657,23 @@ footer nav a:active{transform:none}
   <div class="rail">
     <span class="label rv">Our work</span>
     <h2 class="rv">Films we’ve made.</h2>
-    <p class="lead rv">Scripted, designed and animated in house.</p>
+    <p class="lead rv">Scripted, designed and animated in house. Click any film to watch it with sound.</p>
     <div class="films">
       <a class="film rv" data-film="lovable" href="assets/films/lovable.mp4">
-        <span class="fp"><img src="assets/films/lovable.webp" alt="" loading="lazy" width="960" height="540"><i class="pl"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.200 4.600v10.800l8.800-5.400z"/></svg></i><em>0:41</em></span>
+        <span class="fp"><video muted loop playsinline preload="none" poster="assets/films/lovable.webp" data-src="assets/films/pv/lovable.mp4" aria-hidden="true"></video><em><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.200 4.600v10.800l8.800-5.400z"/></svg>0:41</em></span>
         <span class="fm"><small>Lovable · Concept film</small><b>There should be an app for that.</b></span>
       </a>
       <a class="film rv" data-film="perplexity" href="assets/films/perplexity.mp4">
-        <span class="fp"><img src="assets/films/perplexity.webp" alt="" loading="lazy" width="960" height="540"><i class="pl"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.200 4.600v10.800l8.800-5.400z"/></svg></i><em>0:46</em></span>
+        <span class="fp"><video muted loop playsinline preload="none" poster="assets/films/perplexity.webp" data-src="assets/films/pv/perplexity.mp4" aria-hidden="true"></video><em><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.200 4.600v10.800l8.800-5.400z"/></svg>0:46</em></span>
         <span class="fm"><small>Perplexity · Concept film</small><b>Makes sense.</b></span>
       </a>
       <a class="film rv" data-film="delphi-before-you-send" href="assets/films/delphi-before-you-send.mp4">
-        <span class="fp"><img src="assets/films/delphi-before-you-send.webp" alt="" loading="lazy" width="960" height="540"><i class="pl"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.200 4.600v10.800l8.800-5.400z"/></svg></i><em>0:57</em></span>
+        <span class="fp"><video muted loop playsinline preload="none" poster="assets/films/delphi-before-you-send.webp" data-src="assets/films/pv/delphi-before-you-send.mp4" aria-hidden="true"></video><em><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.200 4.600v10.800l8.800-5.400z"/></svg>0:57</em></span>
         <span class="fm"><small>Delphi</small><b>Before you hit send</b></span>
+      </a>
+      <a class="film rv" data-film="showreel" href="assets/svc/launch-showreel.mp4?v=3">
+        <span class="fp"><video muted loop playsinline preload="none" poster="assets/films/showreel.webp" data-src="assets/films/pv/showreel.mp4" aria-hidden="true"></video><em><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.200 4.600v10.800l8.800-5.400z"/></svg>1:02</em></span>
+        <span class="fm"><small>ORGN</small><b>Showreel</b></span>
       </a>
     </div>
   </div>
@@ -1031,7 +1036,7 @@ document.querySelectorAll('.snd').forEach(b=>{const v=b.parentElement.querySelec
     if(e.metaKey||e.ctrlKey||e.shiftKey)return; e.preventDefault();
     const film=a.dataset.film;
     who.textContent=a.querySelector('small').textContent; ttl.textContent=a.querySelector('b').textContent; ig.hidden=!!film; if(!film)ig.href=a.href; from=e.detail>0?a:null;
-    v.src=film?'assets/films/'+film+'.mp4':'assets/reels/'+a.dataset.reel+'.mp4'; d.showModal(); v.focus({preventScroll:true}); v.play().catch(()=>{});
+    v.src=film?a.getAttribute('href'):'assets/reels/'+a.dataset.reel+'.mp4'; document.querySelectorAll('.snd[aria-pressed=true]').forEach(b=>b.click()); d.showModal(); v.focus({preventScroll:true}); v.play().catch(()=>{});
   }));
   d.querySelector('.rx').addEventListener('click',()=>d.close());
   d.addEventListener('click',e=>{if(e.target===d)d.close()});

@@ -170,11 +170,15 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 .services .sec-head{margin-bottom:clamp(48px,6vw,80px)}
 .services .sec-head h2{font-size:clamp(36px,4.6vw,58px);margin-top:10px}
 .srow{display:grid;gap:32px;padding:0 12px;align-items:center}
-.srow+.srow{margin-top:clamp(72px,9vw,128px)}
+.srow+.srow{margin-top:clamp(56px,7vw,96px)}
+.ldot{position:relative;flex:none;width:.2em;height:.2em;border-radius:50%;background:#1463c9;box-shadow:0 0 0 .1em rgba(20,99,201,.16),0 0 .5em rgba(20,99,201,.6)}
+.ldot::before,.ldot::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#1463c9;opacity:0;animation:kp 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+.ldot::after{animation-delay:1.2s}
+@media (prefers-reduced-motion:reduce){.ldot::before,.ldot::after{animation:none}}
 .scopy{display:flex;flex-direction:column;align-items:flex-start}
 .spill{display:inline-flex;align-items:center;gap:10px;padding:6px 12px;border-radius:99px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 .spill i{font-style:normal;color:var(--muted)}
-.scopy h3{margin-top:22px;font-size:clamp(30px,3.6vw,46px);letter-spacing:-.045em}
+.scopy h3{display:flex;align-items:center;gap:.36em;margin-top:0;font-size:clamp(30px,3.6vw,46px);letter-spacing:-.045em}
 .scopy p{margin-top:18px;max-width:440px;font-size:16px;line-height:1.65;color:var(--muted)}
 .scopy p+p{margin-top:12px}
 .facts.sv{margin-top:26px;width:100%}
@@ -643,8 +647,7 @@ footer nav a:active{transform:none}
 
     <article class="srow rv" id="work" style="scroll-margin-top:96px">
       <div class="scopy">
-        <span class="spill">Our services <i>01</i></span>
-        <h3>Curated content</h3>
+        <h3><i class="ldot" aria-hidden="true"></i>Curated content</h3>
         <p>Content that gets you discovered. We build distribution systems and IPs for innovators in tech and VC, managed end to end: founder stories, company stories and curated content.</p>
         <dl class="facts sv"><div><dt>Research</dt><dd>Story and structure</dd></div><div><dt>Script</dt><dd>Hook, body, close</dd></div><div><dt>Edit</dt><dd>Cut, captioned, scored</dd></div><div><dt>Distribute</dt><dd>Across platforms</dd></div></dl>
         <div class="sbtns"><a class="btn b-dark" href="curated-content.html" aria-label="Learn more about curated content">Learn more <svg><use href="#chev"/></svg></a><a class="btn b-soft" href="#book">Work with us</a></div>
@@ -657,8 +660,7 @@ footer nav a:active{transform:none}
 
     <article class="srow flip rv">
       <div class="scopy">
-        <span class="spill">Our services <i>02</i></span>
-        <h3>Podcasting</h3>
+        <h3><i class="ldot" aria-hidden="true"></i>Podcasting</h3>
         <p>You record the conversation. We turn it into a show people find. Send us the raw tape and we handle the edit, sound, titles, thumbnails and uploads.</p>
         <dl class="facts sv"><div><dt>Guest research</dt><dd>Before every recording</dd></div><div><dt>Trailers</dt><dd>For the show or an episode</dd></div><div><dt>Clipping</dt><dd>Captioned short clips</dd></div><div><dt>Distribution</dt><dd>Instagram, YouTube, X, LinkedIn</dd></div></dl>
         <div class="sbtns"><a class="btn b-dark" href="podcasting.html" aria-label="Learn more about podcasting">Learn more <svg><use href="#chev"/></svg></a><a class="btn b-soft" href="#book">Work with us</a></div>
@@ -671,8 +673,7 @@ footer nav a:active{transform:none}
 
     <article class="srow rv">
       <div class="scopy">
-        <span class="spill">Our services <i>03</i></span>
-        <h3>Launch videos</h3>
+        <h3><i class="ldot" aria-hidden="true"></i>Launch videos</h3>
         <p>A launch gets one first impression. We tell the announcement as a story, scripted and storyboarded before a single frame is edited.</p>
         <dl class="facts sv"><div><dt>Launch films</dt><dd>Funding, product or company</dd></div><div><dt>Product demos</dt><dd>Understood in under a minute</dd></div><div><dt>Carousels</dt><dd>Instagram and LinkedIn</dd></div><div><dt>Storyboard</dt><dd>Every shot planned first</dd></div></dl>
         <div class="sbtns"><a class="btn b-dark" href="launch-videos.html" aria-label="Learn more about launch videos">Learn more <svg><use href="#chev"/></svg></a><a class="btn b-soft" href="#book">Work with us</a></div>
@@ -1595,7 +1596,7 @@ footer nav a:active{transform:none}
   document.querySelectorAll('a.rcard[data-reel]').forEach(a=>a.addEventListener('click',e=>{
     if(e.metaKey||e.ctrlKey||e.shiftKey)return; e.preventDefault();
     who.textContent=a.querySelector('small').textContent; ttl.textContent=a.querySelector('b').textContent; ig.href=a.href; from=e.detail>0?a:null;
-    v.src='assets/reels/'+a.dataset.reel+'.mp4'; d.showModal(); v.focus({preventScroll:true}); v.play().catch(()=>{});
+    v.src='assets/reels/'+a.dataset.reel+'.mp4'; document.querySelectorAll('.snd[aria-pressed=true]').forEach(b=>b.click()); d.showModal(); v.focus({preventScroll:true}); v.play().catch(()=>{});
   }));
   d.querySelector('.rx').addEventListener('click',()=>d.close());
   d.addEventListener('click',e=>{if(e.target===d)d.close()});
