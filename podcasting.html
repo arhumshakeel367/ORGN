@@ -3,19 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Podcasting | ORGN Media</title>
-<meta name="description" content="ORGN podcasting: guest research, editing, trailers, clipping and distribution for founder and company podcasts.">
+<title>Podcast production for founders, companies and VCs | ORGN Media</title>
+<meta name="description" content="Podcast production by ORGN: guest research, multi-camera editing, trailers, clips and distribution for founder, company and VC podcasts.">
 <link rel="icon" href="assets/favicon-black.png">
 <link rel="canonical" href="https://www.orgnmedia.co/podcasting">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ORGN Media">
-<meta property="og:title" content="Podcasting | ORGN Media">
-<meta property="og:description" content="ORGN podcasting: guest research, editing, trailers, clipping and distribution for founder and company podcasts.">
+<meta property="og:title" content="Podcast production for founders, companies and VCs | ORGN Media">
+<meta property="og:description" content="Podcast production by ORGN: guest research, multi-camera editing, trailers, clips and distribution for founder, company and VC podcasts.">
 <meta property="og:url" content="https://www.orgnmedia.co/podcasting">
 <meta property="og:image" content="https://www.orgnmedia.co/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="ORGN Media">
+<meta name="twitter:title" content="Podcast production for founders, companies and VCs | ORGN Media">
+<meta name="twitter:description" content="Podcast production by ORGN: guest research, multi-camera editing, trailers, clips and distribution for founder, company and VC podcasts.">
+<meta name="twitter:image" content="https://www.orgnmedia.co/assets/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.orgnmedia.co/#org","name":"ORGN Media","url":"https://www.orgnmedia.co/","logo":"https://www.orgnmedia.co/assets/favicon-black.png","sameAs":["https://www.instagram.com/orgn.media/"],"description":"Media partner for tech companies and VCs: curated content, podcasts and launch videos."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ORGN Media","item":"https://www.orgnmedia.co/"},{"@type":"ListItem","position":2,"name":"Podcasting","item":"https://www.orgnmedia.co/podcasting"}]},{"@type":"Service","name":"Podcasting","serviceType":"Podcast production","description":"Podcast production by ORGN: guest research, multi-camera editing, trailers, clips and distribution for founder, company and VC podcasts.","url":"https://www.orgnmedia.co/podcasting","provider":{"@id":"https://www.orgnmedia.co/#org"}}]}</script>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Inter";font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fonts/inter.woff2) format("woff2")}
@@ -485,6 +490,55 @@ footer nav a:active{transform:none}
 ::view-transition-new(root){animation:vt-in .5s cubic-bezier(.2,.8,.2,1) both}
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+
+/* our work */
+.work{position:relative;overflow:hidden;text-align:center;padding-bottom:var(--sec);background:radial-gradient(60% 50% at 50% 0,#10141a,transparent 70%),var(--night)}
+.work .rail{position:relative;padding-top:var(--sec)}
+.work .label{display:inline-block;margin-bottom:18px}
+.work h2{font-size:clamp(32px,4vw,52px);margin:0 auto}
+.work .lead{margin:16px auto 0;max-width:32em;font-size:16px;line-height:1.5;color:var(--snow-50)}
+.films{display:grid;gap:18px;margin:54px 12px 0;text-align:left}
+.film{display:block;border-radius:18px;padding:10px 10px 16px;background:rgba(255,255,255,.045);box-shadow:0 0 0 1px rgba(255,255,255,.09) inset,0 30px 60px -34px rgba(0,0,0,.9);transition:transform .8s var(--spring)}
+.film:hover{transform:translateY(-5px)}
+.film:active{transform:translateY(-1px)}
+.film:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.film .fp{position:relative;display:block;aspect-ratio:16/9;border-radius:11px;overflow:hidden;background:#0b0d10}
+.film .fp img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--spring)}
+.film:hover .fp img{transform:scale(1.04)}
+.film .fp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,5,6,0) 68%,rgba(3,5,6,.26));pointer-events:none}
+.film .pl{position:absolute;left:50%;top:50%;z-index:1;display:grid;place-items:center;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(10,12,15,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(255,255,255,.28) inset,0 14px 28px -10px rgba(0,0,0,.7);transition:transform .7s var(--spring)}
+.film .pl svg{width:18px;height:18px;fill:#f4f4f2}
+.film:hover .pl{transform:scale(1.1)}
+.film .fp em{position:absolute;right:10px;bottom:10px;z-index:1;padding:5px 8px;border-radius:99px;background:rgba(10,12,15,.7);font:500 10.5px/1 var(--mono);font-style:normal;letter-spacing:.04em;color:#f4f4f2}
+.film .fm{display:block;padding:14px 8px 0}
+.film small{display:block;font:400 12px/1.3 var(--body);color:var(--snow-50)}
+.film b{display:block;margin-top:6px;font:500 18px/1.2 var(--display);letter-spacing:-.025em;text-wrap:balance}
+.film.feat p{margin-top:12px;max-width:30em;font-size:15px;line-height:1.6;color:var(--snow-70)}
+.film.feat .go{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:11px 16px 11px 18px;border-radius:99px;background:#ececea;color:#0a0a0a;font:500 14px/1 var(--body)}
+.film.feat .go svg{width:12px;height:12px;transition:transform .5s var(--spring)}
+.film.feat:hover .go svg{transform:translateX(3px)}
+.film.feat b{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.035em}
+@media (min-width:900px){
+  .films{grid-template-columns:repeat(3,1fr);gap:20px;margin:60px 44px 0}
+  .films.one{grid-template-columns:1fr;max-width:1040px;margin-left:auto;margin-right:auto}
+  .film.feat{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:36px;padding:12px 36px 12px 12px}
+  .film.feat .fm{padding:0}
+}
+.rdlg .rm .btn[hidden]{display:none}
+.rdlg{width:min(94vw,980px);max-height:94vh;margin:auto;padding:0;border:0;border-radius:18px;overflow:hidden;background:#0a0c0f;color:var(--snow);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 60px 120px -40px rgba(0,0,0,.9)}
+.rdlg[open]{animation:rd-in .5s var(--spring) both}
+.rdlg::backdrop{background:rgba(1,2,3,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.rdlg video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(94vh - 76px);background:#000}
+.rdlg .rm{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px 14px 20px}
+.rdlg .rm small{display:block;font:400 12px/1.2 var(--body);color:var(--snow-50)}
+.rdlg .rm b{display:block;margin-top:4px;font:500 17px/1.15 var(--display);letter-spacing:-.025em}
+.rdlg .rm .btn{flex:none;font-size:13px}
+.rdlg .rx{position:absolute;right:10px;top:10px;z-index:2;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(10,12,15,.72);color:#f4f4f2;box-shadow:0 0 0 1px rgba(255,255,255,.22) inset;transition:transform .5s var(--spring)}
+.rdlg .rx:hover{transform:scale(1.08) rotate(90deg)}
+.rdlg .rx:active{transform:scale(.92)}
+.rdlg .rx svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+@keyframes rd-in{from{opacity:0;transform:translateY(18px) scale(.97)}}
+@media (max-width:639px){.rdlg .rm{flex-direction:column;align-items:flex-start;gap:12px}}
 </style>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/delphi*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
@@ -517,14 +571,14 @@ footer nav a:active{transform:none}
 </svg>
 
 <div class="pill" id="pill">
-  <a class="brand" href="/" aria-label="ORGN home"><img src="assets/orgn-black.png" alt="ORGN"></a>
+  <a class="brand" href="/" aria-label="ORGN home"><img src="assets/orgn-black.webp" alt="ORGN"></a>
   <nav class="links" aria-label="Sections"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#case-studies">Case studies</a><a href="/#faq">FAQ</a></nav>
   <a class="btn b-dark" href="#book">Book a call <svg><use href="#chev"/></svg></a>
   <button class="mbtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
 </div>
 
 <div class="mnav" id="mnav" aria-hidden="true">
-  <div class="mnav-top"><img src="assets/orgn-white.png" alt="ORGN"><button class="mbtn" type="button" aria-label="Close menu"><i></i><i></i></button></div>
+  <div class="mnav-top"><img src="assets/orgn-white.webp" alt="ORGN"><button class="mbtn" type="button" aria-label="Close menu"><i></i><i></i></button></div>
   <nav aria-label="Menu"><a href="/#services">Services<svg><use href="#chev"/></svg></a><a href="/#work">Work<svg><use href="#chev"/></svg></a><a href="/#case-studies">Case studies<svg><use href="#chev"/></svg></a><a href="/#faq">FAQ<svg><use href="#chev"/></svg></a></nav>
   <span class="sub">Pages</span>
   <nav aria-label="Pages"><a href="curated-content.html">Curated content<svg><use href="#chev"/></svg></a><a href="podcasting.html">Podcasting<svg><use href="#chev"/></svg></a><a href="launch-videos.html">Launch videos<svg><use href="#chev"/></svg></a><a href="case-studies.html">Case studies in detail<svg><use href="#chev"/></svg></a></nav>
@@ -532,11 +586,11 @@ footer nav a:active{transform:none}
 </div>
 
 <header class="hero sub-hero dark" id="top">
-  <div class="bp" aria-hidden="true"><div class="bp-move"><div class="bp-art"><img class="bp-base" src="assets/hero-blueprint.jpg" alt="" width="1672" height="941" fetchpriority="high"><img class="gear g1" src="assets/gear-1.webp" alt="" width="604" height="604"><img class="gear g2" src="assets/gear-2.webp" alt="" width="518" height="518"><div class="bp-spot"></div></div></div></div>
+  <div class="bp" aria-hidden="true"><div class="bp-move"><div class="bp-art"><img class="bp-base" src="assets/hero-blueprint.webp" alt="" width="1672" height="941" fetchpriority="high"><img class="gear g1" src="assets/gear-1.webp" srcset="assets/gear-1-s.webp 320w, assets/gear-1.webp 604w" sizes="(max-width:700px) 300px, 36vw" alt="" width="604" height="604"><img class="gear g2" src="assets/gear-2.webp" srcset="assets/gear-2-s.webp 280w, assets/gear-2.webp 518w" sizes="(max-width:700px) 260px, 31vw" alt="" width="518" height="518"><div class="bp-spot"></div></div></div></div>
   <div class="shade"></div><div class="grain"></div>
 
   <div class="nav"><div class="rail"><div class="nav-in" style="padding:0 12px">
-    <a class="brand" href="/" aria-label="ORGN home"><img src="assets/orgn-white.png" alt="ORGN"></a>
+    <a class="brand" href="/" aria-label="ORGN home"><img src="assets/orgn-white.webp" alt="ORGN"></a>
     <nav class="links" aria-label="Primary"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#case-studies">Case studies</a><a href="/#faq">FAQ</a></nav>
     <a class="btn b-light" href="#book">Book a call <svg><use href="#chev"/></svg></a>
     <button class="mbtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
@@ -552,7 +606,7 @@ footer nav a:active{transform:none}
         <a class="btn b-text" href="#what">What we handle</a>
       </div>
     </div>
-    <div class="plan" aria-hidden="true"><img src="assets/podcast-bg.jpg" alt="" width="1010" height="920"></div>
+    <div class="plan" aria-hidden="true"><img src="assets/podcast-bg.webp" srcset="assets/podcast-bg-720.webp 720w, assets/podcast-bg.webp 1010w" sizes="(max-width:700px) 92vw, 440px" alt="" width="1010" height="920"></div>
   </div></div>
 </header>
 
@@ -583,11 +637,24 @@ footer nav a:active{transform:none}
   </div>
 </section>
 
+<section class="work dark" id="work">
+  <div class="rail">
+    <span class="label rv">Our work</span>
+    <h2 class="rv">Shows we’ve produced.</h2>
+    <div class="films one">
+      <a class="film feat rv" data-film="new-order-trailer" href="assets/films/new-order-trailer.mp4">
+        <span class="fp"><img src="assets/films/new-order-trailer.webp" alt="" loading="lazy" width="960" height="540"><i class="pl"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.200 4.600v10.800l8.800-5.400z"/></svg></i><em>1:21</em></span>
+        <span class="fm"><small>New Order India · Episode trailer</small><b>AI Policy Roundtable</b><p>A roundtable on AI policy in India with voices from OpenAI, Google and MediaNama. We edited the full three-camera episode and cut its trailers.</p><span class="go">Watch the trailer <svg><use href="#chev"/></svg></span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="cta dark" id="book">
   <div class="rail">
     <div class="cta-card has-cal rv">
       <canvas class="code" aria-hidden="true"></canvas>
-      <img class="chrome" src="assets/orgn-white.png" alt="ORGN">
+      <img class="chrome" src="assets/orgn-white.webp" alt="ORGN">
       <h2>Work With Us</h2>
       <div class="cal" id="my-cal-inline-30min"><span class="cal-wait">Loading the calendar…</span></div>
     </div>
@@ -595,7 +662,7 @@ footer nav a:active{transform:none}
     <footer>
       <div class="cols">
         <div>
-          <a class="brand" href="/" aria-label="ORGN home"><img src="assets/orgn-white.png" alt="ORGN"></a>
+          <a class="brand" href="/" aria-label="ORGN home"><img src="assets/orgn-white.webp" alt="ORGN"></a>
           <p class="blurb">Media partners for tech companies and VCs.<br><a href="mailto:arhum@orgnmedia.co">arhum@orgnmedia.co</a></p>
         </div>
         <nav aria-label="Footer">
@@ -913,6 +980,30 @@ footer nav a:active{transform:none}
   m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
   addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
   matchMedia('(min-width:720px)').addEventListener('change',e=>{if(e.matches)set(false)});
+})();
+</script>
+
+<dialog class="rdlg" id="rdlg" aria-label="Video player">
+  <button class="rx" type="button" aria-label="Close"><svg viewBox="0 0 12 12"><path d="M1.5 1.5l9 9M10.500 1.500l-9 9"/></svg></button>
+  <video controls playsinline preload="none"></video>
+  <div class="rm"><div><small></small><b></b></div><a class="btn b-light" target="_blank" rel="noopener">Watch on Instagram <svg><use href="#chev"/></svg></a></div>
+</dialog>
+<script>
+// work cards open a player on the page; nothing loads until one is clicked
+(()=>{
+  const d=document.getElementById('rdlg'); if(!d||!d.showModal)return;
+  const v=d.querySelector('video'), ig=d.querySelector('a'), who=d.querySelector('small'), ttl=d.querySelector('b');
+  let from=null;
+  const shut=()=>{v.pause(); v.removeAttribute('src'); v.load(); const f=from; from=null; if(f)requestAnimationFrame(()=>f.blur())};
+  document.querySelectorAll('a[data-reel],a[data-film]').forEach(a=>a.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey)return; e.preventDefault();
+    const film=a.dataset.film;
+    who.textContent=a.querySelector('small').textContent; ttl.textContent=a.querySelector('b').textContent; ig.hidden=!!film; if(!film)ig.href=a.href; from=e.detail>0?a:null;
+    v.src=film?'assets/films/'+film+'.mp4':'assets/reels/'+a.dataset.reel+'.mp4'; d.showModal(); v.focus({preventScroll:true}); v.play().catch(()=>{});
+  }));
+  d.querySelector('.rx').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+  d.addEventListener('close',shut);
 })();
 </script>
 </body>
