@@ -1257,6 +1257,38 @@ footer nav a:active{transform:none}
     const ptr={x:0,y:0,t:-1e9,has:false}, auto={x:0,y:0,init:false};
     const isHero=host.classList.contains('hero'), tabs=isHero?[...host.querySelectorAll('.bgx button')]:[];
     let intro=isHero&&!still?{t0:0}:null;
+    // depth (hero only): whole lines float at different distances from a camera that drifts forward and leans with the pointer.
+    // s is the scale of a plane (1 = the lit page itself); planes nearer than PIV slide against the pointer, farther ones with it
+    const NEAR=.27, FAR=2.5, PIV=.8, cam={x:0,y:0,sy:0,z:0}, sprites=[]; let lines=[], gsx=0, gsy=0, quick=isHero&&innerWidth>=700, slow=0;
+    const shx=s=>-cam.x*(s-PIV), shy=s=>-(cam.y+cam.sy)*(s-PIV);
+    const sprite=(k,n)=>{ // each line is drawn once, sharp and out of focus, then reused as a picture
+      const set=sprites[k]||(sprites[k]={src:[...new Set(PAGES[k].map(l=>l.trim()).filter(l=>l.length>7))],im:[]}), j=n%set.src.length;
+      if(set.im[j])return set.im[j];
+      const Q=2, pad=12, w=set.src[j].length*CW+pad*2, h=CH+pad*2, mk=blur=>{
+        const c=document.createElement('canvas'), g=c.getContext('2d'); c.width=Math.ceil(w*Q); c.height=Math.ceil(h*Q);
+        g.scale(Q,Q); g.font=FS+'px '+mono; g.textBaseline='middle'; g.fillStyle=fg;
+        if(blur){g.shadowColor=fg; g.shadowBlur=blur*Q; g.shadowOffsetX=4000*Q; g.fillText(set.src[j],pad-4000,h/2)} else g.fillText(set.src[j],pad,h/2);
+        return c};
+      return set.im[j]={w,h,a:mk(0),b:mk(3.2)};
+    };
+    const float=(k,wt,front)=>{
+      if(wt<=0)return;
+      const live=performance.now()-ptr.t<2600, px=live?ptr.x:auto.x, py=live?ptr.y:auto.y;
+      for(let n=0;n<lines.length;n++){
+        const L=lines[n], q=L.z-cam.z, lap=Math.floor(q), u=q-lap, z=NEAR+(FAR-NEAR)*Math.pow(u,2.3), s=1/z;
+        if((s>1.12)!==front)continue;
+        const im=sprite(k,n*7+k*3-lap*5), wx=((L.x-lap*.7548777)%1+1)%1-.5, wy=((L.y-lap*.5698403)%1+1)%1-.5;
+        const w=im.w*s, h=im.h*s, x=W/2+wx*W*2.3*s+shx(s)-w/2, y=H/2+wy*H*2.3*s+shy(s)-h/2;
+        if(x>W||y>H||x+w<0||y+h<0)continue;
+        const inn=Math.min(1,(1-u)/.16), out=Math.min(1,u/.16), soft=Math.max(0,Math.min(1,(s-1.7)/.7));
+        // the lit page passes in front of the lines behind it, and the band the headline sits in stays quiet
+        const dx=Math.max(x-px,0,px-x-w), my=y+h/2, lit=Math.max(0,1-Math.hypot(dx,my-py)/230), mid=Math.max(0,1-Math.pow(Math.abs(my-H/2)/(H*.2),4));
+        const a=inn*out*wt*(.12+.32*Math.min(1.2,s))*(1-.8*lit)*(1-.72*mid);
+        if(soft<1){ctx.globalAlpha=a*(1-soft); ctx.drawImage(im.a,x,y,w,h)}
+        if(soft>0){ctx.globalAlpha=a*soft; ctx.drawImage(im.b,x,y,w,h)}
+      }
+      ctx.globalAlpha=1;
+    };
     const resize=()=>{
       const dpr=Math.min(devicePixelRatio||1,2), r=cv.getBoundingClientRect(); W=r.width; H=r.height;
       cv.width=Math.max(1,Math.round(W*dpr)); cv.height=Math.max(1,Math.round(H*dpr));
@@ -1267,7 +1299,8 @@ footer nav a:active{transform:none}
       pages=PAGES.map(SRC=>{const a=new Array(n); for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){
         const c=Math.floor(gx/COLW), line=SRC[(gy+c*19)%SRC.length]; a[gy*cols+gx]=line[gx%COLW]||' ';
       } return a});
-      chars=pages[page]; to=-1; held=0;
+      chars=pages[page]; to=-1; held=0; sprites.length=0;
+      lines=isHero?Array.from({length:W<700?28:52},(_,n)=>({x:(n*.7548777+.31)%1,y:(n*.5698403+.17)%1,z:(n*.6180340)%1})):[];
       // each cell's place in the wave that carries one page into the next: a soft diagonal front with a little scatter
       ord=new Float32Array(n); jit=new Float32Array(n); const jr=prng(0x51ed27^n); for(let i=0;i<n;i++)jit[i]=jr(); typ=null;
       // faint ground state: a few whole fragments of lines, so the page reads as code at rest
@@ -1275,7 +1308,7 @@ footer nav a:active{transform:none}
       for(let gy=0;gy<rows;gy++){
         let gx=0;
         while(gx<cols){
-          if(rand()<.04){const len=4+Math.floor(rand()*14), a=.17+rand()*.16; for(let k=0;k<len&&gx<cols;k++,gx++)amb[gy*cols+gx]=a}
+          if(rand()<.04){const len=4+Math.floor(rand()*14), a=(.17+rand()*.16)*(isHero?.42:1); for(let k=0;k<len&&gx<cols;k++,gx++)amb[gy*cols+gx]=a}
           else gx++;
         }
       }
@@ -1296,35 +1329,54 @@ footer nav a:active{transform:none}
         const cx=W*(.6+.25*Math.sin(now*.00011)), cy=H*(.42+.2*Math.cos(now*.00009)), g=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*.62);
         g.addColorStop(0,'rgba(64,104,196,.17)'); g.addColorStop(1,'rgba(64,104,196,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
         ctx.strokeStyle=fg; ctx.fillStyle=fg; ctx.lineWidth=1;
-        for(let gy=3,k=0;gy<rows;gy+=6,k++){
-          const y=Math.round(gy*CH)+.5;
-          ctx.globalAlpha=.07*wq; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
-          ctx.globalAlpha=.16*wq; for(let x=90+(k*137)%230;x<W;x+=310) ctx.strokeRect(Math.round(x)-7.5,y-8,15,15);
-          const span=W+260, hx=((now*(.05+(k%3)*.022)+k*417)%span)-130, pg=ctx.createLinearGradient(hx-90,0,hx,0);
-          pg.addColorStop(0,'rgba(244,244,242,0)'); pg.addColorStop(1,'rgba(244,244,242,.55)');
-          ctx.globalAlpha=wq; ctx.strokeStyle=pg; ctx.beginPath(); ctx.moveTo(hx-90,y); ctx.lineTo(hx,y); ctx.stroke(); ctx.strokeStyle=fg;
-          ctx.globalAlpha=.7*wq; ctx.beginPath(); ctx.arc(hx,y,1.6,0,6.283); ctx.fill();
+        const N=Math.max(7,Math.round(H/95)), Z=[1.9,1.15,.72,1.5,.95], wire=k=>{const s=1/Z[k%5]; return{s,y:H/2+((k+.5)/N-.5)*H*1.25*(.55+.45*s)+shy(s)}}, GAP=330;
+        const bx=(k,j,s)=>W/2+((j+.5)*GAP+((k*137)%230)-115)*s+shx(s);
+        for(const deep of [1.9,1.5,1.15,.95,.72])for(let k=0;k<N;k++){
+          if(Z[k%5]!==deep)continue;
+          const {s,y}=wire(k), sz=15*s, f=Math.min(1.25,.35+.6*s), M=Math.ceil(W/2/GAP/s)+1;
+          ctx.lineWidth=Math.max(.6,s); ctx.globalAlpha=.09*f*wq; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
+          for(let j=-M;j<M;j++){
+            const x=bx(k,j,s); if(x<-40||x>W+40)continue;
+            ctx.globalAlpha=.2*f*wq; ctx.strokeRect(x-sz/2,y-sz/2,sz,sz);
+            if((j+k)%2===0&&k+1<N){const o=wire(k+1), x2=W/2+(x-W/2-shx(s))/s*o.s+shx(o.s); // a gate reaching to a wire at another depth
+              ctx.globalAlpha=.1*f*wq; ctx.beginPath(); ctx.moveTo(x,y+sz/2); ctx.lineTo(x2,o.y); ctx.stroke(); ctx.globalAlpha=.4*f*wq; ctx.beginPath(); ctx.arc(x2,o.y,2.4*o.s,0,6.283); ctx.fill()}
+          }
+          const span=W+360, hx=((now*(.05+(k%3)*.022)*s+k*417)%span)-130, tl=110*s, pg=ctx.createLinearGradient(hx-tl,0,hx,0);
+          pg.addColorStop(0,'rgba(244,244,242,0)'); pg.addColorStop(1,'rgba(244,244,242,.6)');
+          ctx.globalAlpha=Math.min(1,f)*wq; ctx.strokeStyle=pg; ctx.beginPath(); ctx.moveTo(hx-tl,y); ctx.lineTo(hx,y); ctx.stroke(); ctx.strokeStyle=fg;
+          ctx.globalAlpha=.75*Math.min(1,f)*wq; ctx.beginPath(); ctx.arc(hx,y,1.7*s,0,6.283); ctx.fill();
         }
+        ctx.lineWidth=1;
         rips=rips.filter(r=>now-r.t<1500);
         for(const r of rips){const a=(now-r.t)/1500; ctx.globalAlpha=(1-a)*(1-a)*.26*wq; ctx.beginPath(); ctx.arc(r.x,r.y,18+a*230,0,6.283); ctx.stroke()}
       }
       if(wc>0){ // computation: graphite ground, a dotted grid that wakes near the pointer, one curve drawing itself
         ctx.globalAlpha=wc; ctx.fillStyle='rgb(36,38,42)'; ctx.fillRect(0,0,W,H);
-        ctx.fillStyle=fg; const G=CH*2;
-        for(let y=G/2;y<H;y+=G)for(let x=G/2;x<W;x+=G){
-          const d=Math.hypot(x-px,y-py), near=d<190?(1-d/190):0;
-          ctx.globalAlpha=(.1+.5*near)*wc; const sz=1.2+near*1.4; ctx.fillRect(x-sz/2,y-sz/2,sz,sz);
+        ctx.fillStyle=fg; // a field of points running back to a horizon, rolling slowly and rising under the pointer
+        const HZ=H*.3+shy(.3), G=W<700?58:74, ZF=5.2, DZ=.2, off=(now*.00016)%DZ, base=Math.floor(now*.00016/DZ);
+        for(let j=Math.ceil((ZF-.8)/DZ);j>=0;j--){
+          const z=.8+j*DZ-off, s=1/z; if(z<.8)continue;
+          const id=j+base, M=Math.ceil(W/2/G*z)+2, fz=Math.min(1,(ZF-z)/1.6)*(.25+.75*Math.min(1,s));
+          for(let i=-M;i<=M;i++){
+            const x=W/2+i*G*s+shx(s); if(x<0||x>W)continue;
+            const hgt=34*Math.sin(i*.42+id*.23+now*.00035)+26*Math.sin(id*.5-i*.17); let y=HZ+(H*.62-hgt)*s; if(y>H+30)continue;
+            const d=Math.hypot(x-px,y-py), near=d<210?(1-d/210):0; y-=near*near*34*s;
+            const sz=(1.9+near*1.8)*Math.max(.6,s*1.3); ctx.globalAlpha=Math.min(1,.62*fz+.4*near)*wc; ctx.fillRect(x-sz/2,y-sz/2,sz,sz);
+          }
         }
         const cyc=(now%9500)/9500, prog=Math.min(1,cyc/.68), fade=cyc>.82?1-(cyc-.82)/.18:1, f=x=>H*(.8-.56/(1+Math.exp(-(x/W-.5)*9)));
-        ctx.strokeStyle=fg; ctx.lineWidth=1.25; ctx.globalAlpha=.2*wc*fade; ctx.beginPath(); ctx.moveTo(0,f(0));
-        const ex=prog*W; for(let x=12;x<ex;x+=12)ctx.lineTo(x,f(x)); ctx.lineTo(ex,f(ex)); ctx.stroke();
-        ctx.globalAlpha=.6*wc*fade; ctx.beginPath(); ctx.arc(ex,f(ex),2.4,0,6.283); ctx.fill();
+        const ex=prog*W; ctx.strokeStyle=fg;
+        for(const s of [.5,.64,.8,1]){ // the same curve on four planes, one behind the other
+          const X=x=>W/2+(x-W/2)*(.55+.45*s)+shx(s), Y=x=>H*.42+(f(x)-H*.42)*s+shy(s), v=s*s;
+          ctx.lineWidth=1.3*s; ctx.globalAlpha=.24*v*wc*fade; ctx.beginPath(); ctx.moveTo(X(0),Y(0)); for(let x=12;x<ex;x+=12)ctx.lineTo(X(x),Y(x)); ctx.lineTo(X(ex),Y(ex)); ctx.stroke();
+          ctx.globalAlpha=.65*v*wc*fade; ctx.beginPath(); ctx.arc(X(ex),Y(ex),2.6*s,0,6.283); ctx.fill();
+        }
       }
       if(ws>0){ // story: a lit stage, one hook line read out word by word
         ctx.globalAlpha=ws; ctx.fillStyle='rgb(7,7,8)'; ctx.fillRect(0,0,W,H);
         const sx=W*.5+(px-W*.5)*.3, g=ctx.createRadialGradient(sx,-H*.2,0,sx,-H*.2,H*1.3);
         g.addColorStop(0,'rgba(255,255,255,.2)'); g.addColorStop(.55,'rgba(255,255,255,.05)'); g.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-        if(say&&ws===1){const k=Math.min(say.w.length,Math.floor((now-say.t0)/240)+1), e=say.w[k-1][1]; ctx.fillStyle=fg; ctx.globalAlpha=.6; ctx.fillRect(say.gx0*CW,say.gy*CH+CH-2,(e-say.gx0)*CW,1)}
+        if(say&&ws===1){const k=Math.min(say.w.length,Math.floor((now-say.t0)/240)+1), e=say.w[k-1][1]; ctx.fillStyle=fg; ctx.globalAlpha=.6; ctx.fillRect(say.gx0*CW+gsx,say.gy*CH+CH-2+gsy,(e-say.gx0)*CW,1)}
       }
       ctx.globalAlpha=1;
     };
@@ -1332,7 +1384,10 @@ footer nav a:active{transform:none}
       ctx.clearRect(0,0,W,H);
       const mor=to>=0, p=mor?Math.min(1,(now-t0)/MORPH):0, nx=mor?pages[to]:null, tick=Math.floor(now/80);
       const wt=k=>mor?(k===page?1-p:k===to?p:0):(k===page?1:0), wq=wt(1), wc=wt(2), ws=wt(3), iq=intro?(now-intro.t0)/1300:9;
-      under(now,wq,wc,ws); ctx.fillStyle=fg;
+      const wf=Math.max(0,Math.min(1,iq/1.2)), W4=[0,1,2,3].map(k=>(mor?Math.max(0,wt(k)*2-1):wt(k))*wf); // one page's lines clear before the next page's arrive
+      gsx=isHero?shx(1):0; gsy=isHero?shy(1):0;
+      under(now,wq,wc,ws); if(isHero)W4.forEach((a,k)=>float(k,a,false));
+      ctx.save(); ctx.translate(gsx,gsy); ctx.fillStyle=fg;
       if(typ&&page===0&&!mor){ // code: a cursor types a line out
         const n=Math.min(typ.len,Math.floor((now-typ.t0)/55));
         if(Math.floor(now/420)%2===0||n<typ.len){ctx.globalAlpha=.8; ctx.fillRect((typ.gx0+n)*CW+1,typ.gy*CH+3,CW-1,CH-6)}
@@ -1356,9 +1411,11 @@ footer nav a:active{transform:none}
           ctx.globalAlpha=Math.min(.92,lum*.98); ctx.fillText(ch,gx*CW,y);
         }
       }
+      ctx.restore(); if(isHero)W4.forEach((a,k)=>float(k,a,true));
       ctx.globalAlpha=1;
     };
     const stamp=(px,py,rad,decay,gain)=>{
+      px-=gsx; py-=gsy;
       const x0=Math.max(0,Math.floor((px-rad)/CW)), x1=Math.min(cols-1,Math.ceil((px+rad)/CW)), y0=Math.max(0,Math.floor((py-rad)/CH)), y1=Math.min(rows-1,Math.ceil((py+rad)/CH));
       for(let gy=y0;gy<=y1;gy++)for(let gx=x0;gx<=x1;gx++){
         const d=Math.hypot((gx+.5)*CW-px,(gy+.5)*CH-py); if(d>rad)continue;
@@ -1379,9 +1436,10 @@ footer nav a:active{transform:none}
     };
     const loop=now=>{
       raf=0; if(!vis)return;
-      if(last&&now-last<30){raf=requestAnimationFrame(loop);return}
+      if(last&&now-last<(quick?12:30)){raf=requestAnimationFrame(loop);return}
       const dt=last?Math.min(64,now-last)/1000:1/60; last=now;
       for(let i=0;i<heat.length;i++) if(heat[i]>0){heat[i]-=rate[i]*dt; if(heat[i]<0)heat[i]=0}
+      if(quick&&(slow=Math.max(0,slow+(dt>.024?1:-.5)))>60)quick=false; // a machine that can't keep up drops to half the frames
       // with no pointer around (phones, idle screens) a slow light roams the page by itself
       if(now-ptr.t>2600){
         const tx=W*(.5+.36*Math.sin(now*.00017)), ty=H*(.5+.32*Math.sin(now*.00023+1.3));
@@ -1389,6 +1447,11 @@ footer nav a:active{transform:none}
         auto.x+=(tx-auto.x)*.04; auto.y+=(ty-auto.y)*.04;
         stamp(auto.x,auto.y,Math.min(220,W*.44),.45,.95);
       } else auto.init=false;
+      if(isHero){ // the camera leans toward the pointer (or sways by itself) and keeps moving forward, faster while one page flies into the next
+        const on=now-ptr.t<2600, e=1-Math.exp(-dt*3.2), tx=on?(ptr.x/W-.5)*190:70*Math.sin(now*.00031), ty=on?(ptr.y/H-.5)*110:36*Math.sin(now*.00023+1);
+        cam.x+=(tx-cam.x)*e; cam.y+=(ty-cam.y)*e; cam.sy=Math.min(scrollY,H)*.35;
+        cam.z+=dt*(.017+(to>=0?.17*Math.sin(Math.PI*Math.min(1,(now-t0)/MORPH)):0));
+      }
       // pages take turns: hold, then the wave carries the next one in
       held+=dt*1000;
       if(intro){if(!intro.t0)intro.t0=now; else if(now-intro.t0>1700)intro=null}
