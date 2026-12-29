@@ -124,17 +124,6 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 .hero .left>*:nth-child(2){animation-delay:.55s}
 .hero .sub{animation:rise 1s .65s var(--spring) both}
 .hero>canvas.code{animation:none;will-change:transform,opacity}
-.bgx{position:absolute;right:2px;bottom:112px;z-index:3;display:flex;animation:rise 1s 1s var(--spring) both}
-.bgx button{position:relative;display:flex;align-items:center;gap:7px;padding:10px 10px 13px;font:500 10.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#f4f4f2;opacity:.42;transition:opacity .4s ease,transform .5s var(--spring)}
-.bgx button:hover{opacity:.8}
-.bgx button:active{transform:scale(.95)}
-.bgx button[aria-pressed=true]{opacity:1}
-.bgx i{font-style:normal;opacity:.55}
-.bgx button::after{content:"";position:absolute;left:10px;right:10px;bottom:5px;height:1px;background:rgba(244,244,242,.3)}
-.bgx u{position:absolute;left:10px;right:10px;bottom:5px;z-index:1;height:1px;background:#f4f4f2;transform:scaleX(var(--p,0));transform-origin:0 50%;opacity:0}
-.bgx button[aria-pressed=true] u{opacity:1}
-@media (max-width:782px){.bgx{left:2px;right:auto;bottom:104px}.bgx button:not([aria-pressed=true]) span{display:none}}
-@media (prefers-reduced-motion:reduce){.bgx{display:none}}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .strip{position:absolute;left:0;right:0;bottom:32px;z-index:2}
 .marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
@@ -405,9 +394,17 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 .testi-head{text-align:center;margin-bottom:44px}
 .testi-head .label{display:block;margin-bottom:10px}
 .testi-head h2{font-size:clamp(28px,3.4vw,40px)}
-.tmarq{overflow:hidden;padding:8px 0 56px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.tmarq{overflow:hidden;padding:8px 0 44px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .tmarq-t{display:flex;width:max-content;animation:mq 48s linear infinite;will-change:transform}
 .tmarq:hover .tmarq-t,.tmarq:focus-within .tmarq-t{animation-play-state:paused}
+.cl{display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 0 20px}
+.cl-l{font:500 12px/1.4 var(--body);color:var(--muted)}
+.cl-m{width:100%;max-width:760px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.cl-t{display:flex;align-items:center;width:max-content;animation:mq 40s linear infinite;will-change:transform}
+.cl-t img{display:block;flex:none;width:auto;margin-right:72px;opacity:.74}
+.cl-t .no{height:22px}.cl-t .dl{height:26px}.cl-t .jh{height:46px}
+@media (prefers-reduced-motion:reduce){.cl-t{animation:none}}
+@media (max-width:639px){.cl{gap:18px;padding-bottom:12px}.cl-t img{margin-right:52px}.cl-t .no{height:18px}.cl-t .dl{height:22px}.cl-t .jh{height:38px}}
 .tcard{flex:none;width:min(78vw,340px);margin:0 14px 0 0;display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-card)}
 .tcard .q{width:18px;height:18px;color:var(--ink);opacity:.22}
 .tcard blockquote{margin:0;flex:1;min-height:4.8em;font:400 14px/1.6 var(--body);color:var(--ink)}
@@ -619,7 +616,6 @@ footer nav a:active{transform:none}
       </div>
     </div>
     <p class="sub">Curated content, podcasts and launch videos that put your company in front of investors, talent and customers.</p>
-    <div class="bgx" role="group" aria-label="Hero background"><button type="button" aria-pressed="true"><i>01</i><span>Code</span><u></u></button><button type="button" aria-pressed="false"><i>02</i><span>Quantum</span><u></u></button><button type="button" aria-pressed="false"><i>03</i><span>Computation</span><u></u></button><button type="button" aria-pressed="false"><i>04</i><span>Story</span><u></u></button></div>
   </div></div>
   <div class="bk"><div class="rail"><div class="bk-in">
     <span class="bk-l">Clients backed by</span>
@@ -980,6 +976,10 @@ footer nav a:active{transform:none}
           <figcaption><img src="assets/clients/waqas-majeed.jpg" alt="" loading="lazy" width="160" height="160"><span><b>Waqas Majeed</b><small>Founder, Waqademy</small></span></figcaption>
         </figure>
       </div>
+    </div>
+    <div class="cl rv">
+      <span class="cl-l">Clients we work with</span>
+      <div class="cl-m"><div class="cl-t"><img class="jh" src="assets/clients/logos/james-hempton-show.png" alt="The James Hempton Show" width="379" height="180" loading="lazy"><img class="dl" src="assets/clients/logos/delphi.svg" alt="Delphi" width="1170" height="360" loading="lazy"><img class="no" src="assets/clients/logos/new-order.svg" alt="New Order India" width="1288" height="284" loading="lazy"><img class="jh" src="assets/clients/logos/james-hempton-show.png" alt="" width="379" height="180" loading="lazy"><img class="dl" src="assets/clients/logos/delphi.svg" alt="" width="1170" height="360" loading="lazy"><img class="no" src="assets/clients/logos/new-order.svg" alt="" width="1288" height="284" loading="lazy"><img class="jh" src="assets/clients/logos/james-hempton-show.png" alt="" width="379" height="180" loading="lazy"><img class="dl" src="assets/clients/logos/delphi.svg" alt="" width="1170" height="360" loading="lazy"><img class="no" src="assets/clients/logos/new-order.svg" alt="" width="1288" height="284" loading="lazy"><img class="jh" src="assets/clients/logos/james-hempton-show.png" alt="" width="379" height="180" loading="lazy"><img class="dl" src="assets/clients/logos/delphi.svg" alt="" width="1170" height="360" loading="lazy"><img class="no" src="assets/clients/logos/new-order.svg" alt="" width="1288" height="284" loading="lazy"><img class="jh" src="assets/clients/logos/james-hempton-show.png" alt="" width="379" height="180" loading="lazy"><img class="dl" src="assets/clients/logos/delphi.svg" alt="" width="1170" height="360" loading="lazy"><img class="no" src="assets/clients/logos/new-order.svg" alt="" width="1288" height="284" loading="lazy"><img class="jh" src="assets/clients/logos/james-hempton-show.png" alt="" width="379" height="180" loading="lazy"><img class="dl" src="assets/clients/logos/delphi.svg" alt="" width="1170" height="360" loading="lazy"><img class="no" src="assets/clients/logos/new-order.svg" alt="" width="1288" height="284" loading="lazy"></div></div>
     </div>
   </div>
 </section>
