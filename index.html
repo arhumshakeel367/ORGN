@@ -179,7 +179,9 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 .spill{display:inline-flex;align-items:center;gap:10px;padding:6px 12px;border-radius:99px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 .spill i{font-style:normal;color:var(--muted)}
 .scopy h3{display:flex;align-items:center;gap:.36em;margin-top:0;font-size:clamp(30px,3.6vw,46px);letter-spacing:-.045em}
-.scopy p{margin-top:14px;max-width:440px;text-wrap:balance;font-size:16px;line-height:1.65;color:var(--muted)}
+.scopy,.case>div:first-child{container-type:inline-size}
+@container (max-width:440px){.xl{display:none}}
+.scopy p{margin-top:14px;max-width:460px;font-size:16px;line-height:1.65;color:var(--muted)}
 .scopy p+p{margin-top:12px}
 .facts.sv{margin-top:22px;width:100%}
 .facts.sv dt{margin-bottom:7px;font:600 16px/1.2 var(--display);letter-spacing:-.02em;color:var(--ink)}
@@ -320,7 +322,7 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 @keyframes kp{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(3.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){.kicker i::before,.kicker i::after{animation:none}}
 .case h3{font-size:clamp(22px,2.2vw,27px);max-width:17em;text-wrap:balance}
-.case p{margin:12px 0 18px;max-width:460px;text-wrap:balance;font-size:14px;line-height:1.65;color:var(--muted)}
+.case p{margin:12px 0 18px;max-width:460px;font-size:14px;line-height:1.65;color:var(--muted)}
 .facts{display:grid;grid-template-columns:1fr 1fr;margin-top:32px;max-width:460px;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:var(--sh-card)}
 .facts div{padding:16px}
 .facts div:nth-child(odd){border-right:1px solid var(--line)}
@@ -647,7 +649,7 @@ footer nav a:active{transform:none}
     <article class="srow rv" id="work" style="scroll-margin-top:96px">
       <div class="scopy">
         <h3><i class="ldot" aria-hidden="true"></i>Curated content</h3>
-        <p>Founder and company stories that get you discovered, managed end to end.</p>
+        <p>Founder and company stories that get you discovered, managed end to end<span class="xl">, from the first idea to the feed</span>.</p>
         <dl class="facts sv"><div><dt>Research</dt><dd>Story and structure</dd></div><div><dt>Script</dt><dd>Hook, body, close</dd></div><div><dt>Edit</dt><dd>Cut, captioned, scored</dd></div><div><dt>Distribute</dt><dd>Across platforms</dd></div></dl>
         <div class="sbtns"><a class="btn b-dark" href="curated-content.html" aria-label="Learn more about curated content">Learn more <svg><use href="#chev"/></svg></a><a class="btn b-soft" href="#book">Work with us</a></div>
       </div>
@@ -660,7 +662,7 @@ footer nav a:active{transform:none}
     <article class="srow flip rv">
       <div class="scopy">
         <h3><i class="ldot" aria-hidden="true"></i>Podcasting</h3>
-        <p>You record the conversation. We turn it into a show people find.</p>
+        <p>You record the conversation. We turn it into a show people find<span class="xl">, with the edit, titles and uploads handled</span>.</p>
         <dl class="facts sv"><div><dt>Guest research</dt><dd>Before every recording</dd></div><div><dt>Trailers</dt><dd>For the show or an episode</dd></div><div><dt>Clipping</dt><dd>Captioned short clips</dd></div><div><dt>Distribution</dt><dd>Instagram, YouTube, X, LinkedIn</dd></div></dl>
         <div class="sbtns"><a class="btn b-dark" href="podcasting.html" aria-label="Learn more about podcasting">Learn more <svg><use href="#chev"/></svg></a><a class="btn b-soft" href="#book">Work with us</a></div>
       </div>
@@ -673,7 +675,7 @@ footer nav a:active{transform:none}
     <article class="srow rv">
       <div class="scopy">
         <h3><i class="ldot" aria-hidden="true"></i>Launch videos</h3>
-        <p>Your announcement told as a story, storyboarded before a frame is edited.</p>
+        <p>Your announcement told as a story<span class="xl"> people want to watch</span>, <span class="xl">scripted and </span>storyboarded before a frame is edited.</p>
         <dl class="facts sv"><div><dt>Launch films</dt><dd>Funding, product or company</dd></div><div><dt>Product demos</dt><dd>Understood in under a minute</dd></div><div><dt>Carousels</dt><dd>Instagram and LinkedIn</dd></div><div><dt>Storyboard</dt><dd>Every shot planned first</dd></div></dl>
         <div class="sbtns"><a class="btn b-dark" href="launch-videos.html" aria-label="Learn more about launch videos">Learn more <svg><use href="#chev"/></svg></a><a class="btn b-soft" href="#book">Work with us</a></div>
       </div>
@@ -870,7 +872,7 @@ footer nav a:active{transform:none}
       <div>
         <span class="kicker"><i></i>Our own page</span>
         <h3>How we grew ORGN’s page from 789 to 13K followers in 49 days</h3>
-        <p>We run our page the way we run a client’s: founder stories, published on a steady cadence.</p>
+        <p>We run our page the way we run a client’s: founder stories, <span class="xl">published </span>on a steady cadence<span class="xl">, each one building on the last</span>.</p>
         <dl class="facts">
           <div><dt>Followers</dt><dd>789 → 13K</dd></div>
           <div><dt>Followers added</dt><dd>+12K</dd></div>
@@ -902,7 +904,7 @@ footer nav a:active{transform:none}
       <div>
         <span class="kicker"><i></i>Podcast growth</span>
         <h3>How The James Hempton Show went from 323 to 1.03K subscribers in 2.5 months</h3>
-        <p>We took over its short-form: clips chosen for the hook, openings rewritten, a steady schedule.</p>
+        <p>We took over its short-form<span class="xl"> and channel growth</span>: clips chosen for the hook, opening<span class="xl"> line</span>s rewritten<span class="xl">, a steady publishing schedule</span>.</p>
         <dl class="facts">
           <div><dt>YouTube subscribers</dt><dd>323 → 1.03K</dd></div>
           <div><dt>Average Shorts views</dt><dd>5x higher</dd></div>
@@ -933,7 +935,7 @@ footer nav a:active{transform:none}
       <div>
         <span class="kicker"><i></i>Ed tech</span>
         <h3>How Waqademy got 570 signups from 4 videos in 29 days</h3>
-        <p>Four videos for an ed tech platform teaching business, economics and entrepreneurship.</p>
+        <p>Four videos for an ed tech platform teaching <span class="xl">students </span>business, economics and entrepreneurship<span class="xl">, all in its first month of uploads</span>.</p>
         <dl class="facts">
           <div><dt>Signups</dt><dd>570</dd></div>
           <div><dt>Videos published</dt><dd>4</dd></div>
