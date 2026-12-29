@@ -305,7 +305,11 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 .cases{padding:var(--sec) 0 calc(var(--sec)*.5)}
 .case{display:grid;gap:36px;align-items:start;padding:0 12px;margin-bottom:calc(var(--sec)*.7)}
 .kicker{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 var(--body);color:#1463c9;margin-bottom:22px}
-.kicker i{width:8px;height:8px;border-radius:99px;background:currentColor;box-shadow:0 0 0 3px rgba(20,99,201,.16)}
+.kicker i{position:relative;width:8px;height:8px;border-radius:99px;background:currentColor;box-shadow:0 0 0 3px rgba(20,99,201,.16),0 0 10px rgba(20,99,201,.55)}
+.kicker i::before,.kicker i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:currentColor;opacity:0;animation:kp 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+.kicker i::after{animation-delay:1.2s}
+@keyframes kp{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(3.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.kicker i::before,.kicker i::after{animation:none}}
 .case h3{font-size:clamp(22px,2.2vw,27px);max-width:17em;text-wrap:balance}
 .case p{margin:16px 0 22px;max-width:460px;font-size:14px;line-height:1.65;color:var(--muted)}
 .facts{display:grid;grid-template-columns:1fr 1fr;margin-top:32px;max-width:460px;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:var(--sh-card)}
@@ -394,18 +398,18 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 .testi-head{text-align:center;margin-bottom:44px}
 .testi-head .label{display:block;margin-bottom:10px}
 .testi-head h2{font-size:clamp(28px,3.4vw,40px)}
-.tmarq{overflow:hidden;padding:8px 0 44px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.tmarq{overflow:hidden;padding:8px 0 84px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .tmarq-t{display:flex;width:max-content;animation:mq 48s linear infinite;will-change:transform}
 .tmarq:hover .tmarq-t,.tmarq:focus-within .tmarq-t{animation-play-state:paused}
-.cl{display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 0 20px}
+.cl{display:flex;flex-direction:column;align-items:center;gap:22px;padding:0}
 .cl-l{font:500 13px/1.4 var(--body);color:var(--muted)}
 .cl-m{width:100%;max-width:900px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 .cl-t{display:flex;align-items:center;width:max-content;animation:mq 40s linear infinite;will-change:transform}
 .cl-t img{display:block;flex:none;width:auto;margin-right:88px}
 .cl-t .no{height:28px}.cl-t .dl{height:33px}.cl-t .jh{height:58px}
-.testi+.faq{padding-top:calc(var(--sec)*.5)}
+.testi+.faq{padding-top:104px}
 @media (prefers-reduced-motion:reduce){.cl-t{animation:none}}
-@media (max-width:639px){.cl{gap:18px;padding-bottom:12px}.cl-t img{margin-right:52px}.cl-t .no{height:22px}.cl-t .dl{height:26px}.cl-t .jh{height:46px}}
+@media (max-width:639px){.cl{gap:18px}.tmarq{padding-bottom:56px}.testi+.faq{padding-top:72px}.cl-t img{margin-right:52px}.cl-t .no{height:22px}.cl-t .dl{height:26px}.cl-t .jh{height:46px}}
 .tcard{flex:none;width:min(78vw,340px);margin:0 14px 0 0;display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-card)}
 .tcard .q{width:18px;height:18px;color:var(--ink);opacity:.22}
 .tcard blockquote{margin:0;flex:1;min-height:4.8em;font:400 14px/1.6 var(--body);color:var(--ink)}
@@ -736,7 +740,7 @@ footer nav a:active{transform:none}
         <span class="cov"><img src="assets/top/garfield.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Sam Altman · Andrew Garfield</small><b>Hollywood Calls One Man</b>
-          <span class="nums"><span><i>Views</i><em>80.9K</em></span><span><i>Likes</i><em>4.9K</em></span></span>
+          <span class="nums"><span><i>Views</i><em>80.9K</em></span><span><i>Likes</i><em>4.9K</em></span><span><i>Shares</i><em>534</em></span></span>
         </span>
         <span class="go">Watch the reel <svg><use href="#chev"/></svg></span>
       </a>
@@ -816,7 +820,7 @@ footer nav a:active{transform:none}
         <span class="cov"><img src="assets/top/garfield.jpg" alt="" loading="lazy" width="360" height="640"></span>
         <span class="body">
           <small>Sam Altman · Andrew Garfield</small><b>Hollywood Calls One Man</b>
-          <span class="nums"><span><i>Views</i><em>80.9K</em></span><span><i>Likes</i><em>4.9K</em></span></span>
+          <span class="nums"><span><i>Views</i><em>80.9K</em></span><span><i>Likes</i><em>4.9K</em></span><span><i>Shares</i><em>534</em></span></span>
         </span>
         <span class="go">Watch the reel <svg><use href="#chev"/></svg></span>
       </a>
