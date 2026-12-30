@@ -82,11 +82,11 @@ void main(){vec2 f=vec2(gl_FragCoord.x,R.y*D-gl_FragCoord.y)/D;float U=max(R.x,9
   float cl=smoothstep(.30,.74,fb(w*2.1+.4)),lane=smoothstep(.40,.62,fb(vec2(w.x*1.5,p.y*2.6)+.77)),rift=exp(-pow((v-.012+.05*(n-.5))/(.024+.018*core),2.));
   float dust=clamp(lane*.62*band+rift*.86*smoothstep(.30,.58,n),0.,.93);
   float g=band*(.16+.95*cl)*(.42+.95*core)*(1.-dust);
-  vec3 col=mix(vec3(.62,.60,.62),vec3(1.,.78,.56),clamp(core*.85+.25*band,0.,1.))*g*.36+vec3(1.,.70,.45)*core*exp(-v*v/.05)*.045;
+  vec3 col=mix(vec3(.50,.53,.58),vec3(.80,.83,.88),clamp(core*.85+.25*band,0.,1.))*g*.21+vec3(.62,.66,.72)*core*exp(-v*v/.05)*.022;
   // the grain of the band itself
   for(int k=0;k<2;k++){float s=k==0?5.5:9.;vec2 q=(f+vec2(T*.35,0.))/s+float(k)*3.3,i=floor(q);float h=h1(i+17.);
-    if(h<(.10+.55*cl)*band*(1.-dust)){float m=h1(i+4.4),d=length(q-i-.5-.7*(vec2(h1(i+1.),h1(i+2.))-.5))*s;col+=mix(vec3(.85,.90,1.),vec3(1.,.84,.66),h1(i+8.))*(.14+.75*m*m*m*m)*exp(-d*d/(k==0?.30:.50));}}
-  col+=sky(f)*(1.-.6*dust);
+    if(h<(.10+.55*cl)*band*(1.-dust)){float m=h1(i+4.4),d=length(q-i-.5-.7*(vec2(h1(i+1.),h1(i+2.))-.5))*s;col+=mix(vec3(.82,.88,1.),vec3(.95,.95,.96),h1(i+8.))*(.10+.62*m*m*m*m)*exp(-d*d/(k==0?.30:.50));}}
+  vec3 st=sky(f);col+=mix(vec3(dot(st,vec3(.3,.59,.11))),st,.3)*(1.-.6*dust); // silver, not gold
   col*=mix(1.,.62,exp(-pow((f.y-B.x)/92.,2.)-pow((f.x-R.x*.5)/330.,2.))); // calm behind the heading
   o=vec4(done(col*smoothstep(0.,1.,L)),1.);}`,
 launch:`void main(){vec2 f=vec2(gl_FragCoord.x,R.y*D-gl_FragCoord.y)/D;vec3 col=sky(f);
