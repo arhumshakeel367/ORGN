@@ -119,7 +119,6 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 @media (max-width:700px){.bp-art{left:auto;right:-4%;transform:translateY(-50%)}.bp-spot{width:600px;height:600px;margin:-300px 0 0 -300px}}
 @media (prefers-reduced-motion:reduce){.bp-move,.bp-art,.gear{animation:none}}
 .hero .sub{position:relative;isolation:isolate}
-.hero .sub::before{content:"";position:absolute;inset:-34px -44px;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.42),rgba(0,0,0,.22) 60%,transparent);pointer-events:none}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,5,6,.55) 0%,rgba(3,5,6,0) 26%,rgba(3,5,6,0) 62%,rgba(3,5,6,.85) 100%),linear-gradient(90deg,rgba(3,5,6,.45),transparent 55%)}
 .hero .grain{position:absolute;inset:0;opacity:.14;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero .rail{height:100%}
@@ -131,7 +130,7 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 .hero .left>*{animation:rise 1s .45s var(--spring) both}
 .hero .left>*:nth-child(2){animation-delay:.55s}
 .hero .sub{animation:rise 1s .65s var(--spring) both}
-.hero>canvas.code{animation:none;will-change:transform,opacity}
+.hero>canvas.hole{position:absolute;inset:0;display:block;width:100%;height:100%;will-change:transform,opacity}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .strip{position:absolute;left:0;right:0;bottom:32px;z-index:2}
 .marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
@@ -615,7 +614,7 @@ footer nav a:active{transform:none}
 </div>
 
 <header class="hero dark" id="top">
-  <canvas class="code" aria-hidden="true"></canvas>
+  <canvas class="hole" aria-hidden="true"></canvas>
   <div class="shade"></div><div class="grain"></div>
 
   <div class="nav"><div class="rail"><div class="nav-in" style="padding:0 12px">
@@ -1060,7 +1059,120 @@ footer nav a:active{transform:none}
 <script>
 (()=>{
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  // code background (hero and closing card): a page of source code that stays dark until the pointer passes over it
+  // hero background: a black hole. Light paths are solved once on load into a small table, then every pixel just looks its path up
+  (()=>{
+    const cv=document.querySelector('canvas.hole'), host=cv&&cv.parentElement; if(!cv)return;
+    const gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'}); if(!gl)return;
+    const VS=`#version 300 es
+in vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+    const FS=`#version 300 es
+precision highp float;precision highp sampler2D;
+uniform vec2 R,C;uniform float S,T,I,Z,L,G,W,D,A;uniform sampler2D U,F,N;out vec4 o;
+const float RC=30.,BC=2.598076,BM=26.,IN=2.7,OUT=9.6;
+float row(float b){float d=b-BC;return .5+.5*sign(d)*pow(abs(d)/(d<0.?BC:BM-BC),.4);}
+float h1(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
+// one crossing of the disc: thin rings of warm gas, sheared by their own rotation
+vec4 disc(float u,vec3 q,float w){
+  float r=1./max(u,.001);if(u<=0.||r<IN*.9||r>OUT)return vec4(0.);
+  float th=atan(q.x,q.z)/6.2831853,om=1.1*pow(IN/r,1.5),x=(r-IN)/(OUT-IN),l=clamp(log2(w*34.+.001),0.,6.);
+  float f=0.;
+  for(int k=0;k<2;k++){float ph=fract(T*.02+float(k)*.5),wt=1.-abs(2.*ph-1.),t=th-om*(ph-.5)*3.;
+    f+=wt*(.62*textureLod(N,vec2(t,r*.10+float(k)*.37),l).r+.38*textureLod(N,vec2(t*2.,r*.27+.2),l).r);}
+  float body=smoothstep(0.,.05,x)*pow(1.-clamp(x,0.,1.),1.7);
+  float g=body*(.2+1.25*smoothstep(.28,.8,f));
+  float lit=smoothstep(0.,.16,L*1.16-abs(th)*2.);
+  vec3 c=mix(vec3(1.,.93,.84),vec3(1.,.66,.40),smoothstep(0.,.75,x));
+  return vec4(c*g*lit*(1.5-.95*x),clamp(g*1.5,0.,.94)*lit);
+}
+void main(){
+  vec2 p=(gl_FragCoord.xy-C)/S;float cz=cos(Z),sz=sin(Z);p=mat2(cz,-sz,sz,cz)*p;
+  vec3 e=vec3(sin(A)*cos(I),sin(I),cos(A)*cos(I)),rt=normalize(vec3(e.z,0.,-e.x)),up=cross(e,rt);
+  vec3 d=normalize(-e*RC+rt*p.x+up*p.y);float c=dot(d,e);vec3 tv=d-c*e;float sn=max(length(tv),1e-6);tv/=sn;
+  float b=RC*sn/sqrt(1.-1./RC),px=1./S;vec3 col=vec3(0.);float tr=1.;
+  if(b<BM){
+    float y=row(b),a=atan(-e.y,tv.y);if(a<0.)a+=3.1415927;
+    float w=0.;
+    for(int k=0;k<2;k++){
+      float ph=a+3.1415927*float(k),u=texture(U,vec2(sqrt(ph/9.4247780),y)).r;vec3 q=cos(ph)*e+sin(ph)*tv;
+      w=min(fwidth(1./max(u,.05)),3.);
+      vec4 s=disc(u,q,w);if(k==1)s.rgb*=.42;else if(tv.y<0.&&ph>1.6)s.rgb*=.42;col+=tr*s.rgb;tr*=1.-s.a;
+    }
+  }
+  float dr=(b-BC)/max(px*1.1,.012);col+=tr*vec3(1.,.9,.78)*.95*exp(-dr*dr)*smoothstep(.35,1.,L);
+  // stars behind, carried along the bent light
+  if(b>BC){
+    float fi=b<BM?texture(F,vec2(row(b),.5)).r:3.1415927-asin(min(1.,b/RC))+2./b;
+    vec3 v=cos(fi)*e+sin(fi)*tv;vec2 g=vec2(atan(v.x,-v.z),asin(clamp(v.y,-1.,1.)))*46.,i=floor(g);float h=h1(vec3(i,7.));
+    if(h<.13){vec2 st=i+.5+.7*(vec2(h1(vec3(i,1.)),h1(vec3(i,2.)))-.5);float m=h1(vec3(i,5.)),k=length(g-st)/46.*RC*S/(D*(.6+.55*m*m));
+      col+=tr*mix(vec3(.8,.88,1.),vec3(1.,.9,.8),h1(vec3(i,4.)))*(.10+.7*m*m*m)*exp(-k*k)*W;}
+  }
+  // the soft veil a real lens lays over a bright source
+  float rr=length(p),rg=abs(rr-2.9),li=length(vec2(p.x*.32,p.y*1.5));
+  float vl=.058*exp(-rg*.8)+.070*exp(-li*.95)+.020*exp(-rr*.16);
+  col+=vec3(1.,.74,.50)*vl*G*smoothstep(0.,1.,L)*(rr<2.75?.10+.90*smoothstep(1.9,2.75,rr):1.);
+  col=1.-exp(-col*G);
+  col+=vec3(.0040,.0047,.0062);
+  col+=(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/200.;
+  o=vec4(col,1.);
+}`;
+    const u={}, build=()=>{
+    const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x}, pr=gl.createProgram();
+    gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS)); gl.bindAttribLocation(pr,0,'p'); gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){return false}
+    gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    'RCSTIZLGWDAUFN'.split('').forEach(k=>u[k]=gl.getUniformLocation(pr,k));
+    // light paths round a mass: u'' = 1.5u^2 - u, with u = 1/r in units of the hole's own radius
+    const NB=384, NP=384, RC=30, BC=2.598076, BM=26, tab=new Float32Array(NB*NP), inf=new Float32Array(NB), K=3, ang=i=>3*Math.PI*Math.pow((i+.5)/NP,2);
+    for(let j=0;j<NB;j++){
+      const x=2*(j+.5)/NB-1, b=Math.max(.02,BC+Math.sign(x)*Math.pow(Math.abs(x),2.5)*(x<0?BC:BM-BC));
+      let ph=0, q=1/RC, v=Math.sqrt(Math.max(0,1/(b*b)-q*q*(1-q))), end=0; inf[j]=0;
+      for(let i=0;i<NP;i++){
+        const h=(ang(i)-ph)/K;
+        for(let k=0;k<K&&!end;k++){
+          const f=z=>1.5*z*z-z, k1=f(q), k2=f(q+h/2*v), k3=f(q+h/2*(v+h/2*k1)), k4=f(q+h*(v+h/2*k2)), q0=q;
+          q+=h*v+h*h/6*(k1+k2+k3); v+=h/6*(k1+2*k2+2*k3+k4);
+          if(q>1.2){q=1.2;end=1} else if(q<=0){inf[j]=ph+(k+q0/(q0-q))*h; q=-.3; end=1}
+        }
+        ph=ang(i); tab[j*NP+i]=q;
+      }
+    }
+    // streaks for the disc: soft noise, long along the orbit and fine across it
+    const NW=256, NH=256, nz=new Uint8Array(NW*NH), lay=(gx,gy)=>{const g=new Float32Array(gx*gy); for(let i=0;i<g.length;i++)g[i]=Math.random();
+      const s=t=>t*t*(3-2*t); return(x,y)=>{const X=x/NW*gx,Y=y/NH*gy,a=X|0,b=Y|0,fx=s(X-a),fy=s(Y-b),a1=(a+1)%gx,b1=(b+1)%gy; return (g[b*gx+a]*(1-fx)+g[b*gx+a1]*fx)*(1-fy)+(g[b1*gx+a]*(1-fx)+g[b1*gx+a1]*fx)*fy}};
+    const L1=lay(4,24), L2=lay(8,64), L3=lay(16,128); for(let y=0;y<NH;y++)for(let x=0;x<NW;x++)nz[y*NW+x]=255*(.42*L1(x,y)+.34*L2(x,y)+.24*L3(x,y));
+    const tex=(n,w,h2,i,f,t,d,wrap,mip)=>{gl.activeTexture(gl.TEXTURE0+n); gl.bindTexture(gl.TEXTURE_2D,gl.createTexture()); gl.pixelStorei(gl.UNPACK_ALIGNMENT,1); gl.texImage2D(gl.TEXTURE_2D,0,i,w,h2,0,f,t,d);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wrap); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wrap); if(mip)gl.generateMipmap(gl.TEXTURE_2D)};
+    tex(0,NP,NB,gl.R16F,gl.RED,gl.FLOAT,tab,gl.CLAMP_TO_EDGE); tex(1,NB,1,gl.R16F,gl.RED,gl.FLOAT,inf,gl.CLAMP_TO_EDGE); tex(2,NW,NH,gl.R8,gl.RED,gl.UNSIGNED_BYTE,nz,gl.REPEAT,true);
+    gl.uniform1i(u.U,0); gl.uniform1i(u.F,1); gl.uniform1i(u.N,2); return true};
+    if(!build())return;
+    let W=0,H=0,dpr=1,q=1,P=null,raf=0,last=0,t0=0,slow=0,vis=true,cx=0,cy=0,tx=0,ty=0;
+    // the paragraph sits in the hole's shadow; where the text stacks, the hole hangs in the space above the headline
+    const sub=host.querySelector('.sub'), h1=host.querySelector('h1'), at=e=>{let x=0,y=0,n=e; while(n&&n!==host){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent} return{x,y,w:e.offsetWidth,h:e.offsetHeight}};
+    const place=()=>{const s=at(sub), t=at(h1); if(s.x>t.x+t.w*.8){const r=s.w*.675; return{x:(s.x+s.w/2)/W,y:(s.y+s.h/2-r*.45)/H,r,i:3.3,z:-7.5}}
+      const top=76, r=Math.min(W*.15,(t.y-top)*.27); return{x:.5,y:(top+(t.y-top)*.5)/H,r,i:4,z:-9}};
+    const size=()=>{const r=host.getBoundingClientRect(); W=r.width; H=r.height; P=place(); dpr=Math.min(devicePixelRatio||1,W<783?1.5:1.6)*q; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); gl.viewport(0,0,cv.width,cv.height); gl.uniform2f(u.R,cv.width,cv.height)};
+    const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,4), io=x=>x<0?0:x>1?1:x*x*(3-2*x);
+    const frame=(now,s)=>{ // s: seconds since the page opened. First a thread of light seen edge on, it runs round the hole, then the view settles
+      const a=ease((s-.9)/2.6), sc=P.r/2.6*(1+.32*(1-a));
+      gl.uniform2f(u.C,P.x*W*dpr,(1-P.y)*H*dpr); gl.uniform1f(u.S,sc*dpr); gl.uniform1f(u.T,now/1000+40); gl.uniform1f(u.D,dpr*1.15);
+      gl.uniform1f(u.I,(P.i*(.12+.88*a)+cy*1.5)*Math.PI/180); gl.uniform1f(u.A,cx*.05); gl.uniform1f(u.Z,(P.z*a+cx*.8)*Math.PI/180);
+      gl.uniform1f(u.L,io((s-.25)/1.9)); gl.uniform1f(u.W,io((s-.1)/1.6)); gl.uniform1f(u.G,(1+.9*Math.exp(-Math.pow((s-1.75)/.55,2)))); gl.drawArrays(gl.TRIANGLES,0,3);
+    };
+    size();
+    addEventListener('resize',()=>{const r=host.getBoundingClientRect(); if(Math.abs(r.width-W)<1&&Math.abs(r.height-H)<1)return; size(); if(still)frame(0,99)},{passive:true});
+    if(still){frame(0,99);return}
+    const loop=now=>{raf=0; if(!vis)return; if(!t0)t0=now; const dt=last?now-last:16; last=now;
+      cx+=(tx-cx)*Math.min(1,dt/420); cy+=(ty-cy)*Math.min(1,dt/420);
+      if(q>.5&&now-t0>1200&&(slow=Math.max(0,slow+(dt>40&&dt<400?1:-.5)))>24){q*=.75;slow=0;size()} // a slow machine gets fewer pixels, not fewer frames
+      frame(now,(now-t0)/1000); raf=requestAnimationFrame(loop)};
+    cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);raf=1}); cv.addEventListener('webglcontextrestored',()=>{raf=0;if(build()){size();last=0;raf=requestAnimationFrame(loop)}});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);
+    host.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return; tx=e.clientX/W*2-1; ty=e.clientY/H*2-1},{passive:true});
+    let sr=0; addEventListener('scroll',()=>{if(sr)return; sr=requestAnimationFrame(()=>{sr=0; const y=Math.min(scrollY,H); cv.style.transform='translate3d(0,'+(y*.24).toFixed(1)+'px,0)'; cv.style.opacity=(1-y/H*.65).toFixed(3)})},{passive:true});
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting; if(vis&&!raf){last=0;raf=requestAnimationFrame(loop)}}).observe(host);
+  })();
+  // code background (closing card): a page of source code that stays dark until the pointer passes over it
   document.querySelectorAll('canvas.code').forEach(cv=>{
     const host=cv.parentElement;
     const ctx=cv.getContext('2d'); if(!ctx)return;
@@ -1119,179 +1231,12 @@ footer nav a:active{transform:none}
       '$ git commit -m "ship it" && git push origin main',
       ''
     ];
-    const QUANTUM=[
-      '|ψ> = α|0> + β|1>',
-      '|α|^2 + |β|^2 = 1',
-      '',
-      'H|0> = (|0> + |1>) / sqrt(2)',
-      'CNOT (H ⊗ I) |00> = (|00> + |11>) / sqrt(2)',
-      '',
-      'q0: |0> --[H]---*-----------[M]--',
-      'q1: |0> --------X----*------[M]--',
-      'q2: |0> -------------X------[M]--',
-      '',
-      'iħ d/dt |ψ(t)> = H |ψ(t)>',
-      'U(θ) = exp(-i θ σ / 2)',
-      'Rz(φ) = diag(e^(-iφ/2), e^(iφ/2))',
-      '',
-      'from qiskit import QuantumCircuit',
-      'qc = QuantumCircuit(3, 3)',
-      'qc.h(0)',
-      'qc.cx(0, 1)',
-      'qc.cx(1, 2)',
-      'qc.measure([0, 1, 2], [0, 1, 2])',
-      'counts = backend.run(qc, shots=1024).result()',
-      '',
-      'ρ = |ψ><ψ|',
-      'S(ρ) = -Tr(ρ log ρ)',
-      '<Z> = <ψ| Z |ψ>',
-      '',
-      'q0: |0> --[X]--[H]--*--[T]--[M]--',
-      'q1: |0> --[H]-------X-------[M]--',
-      '',
-      '|Φ+> = (|00> + |11>) / sqrt(2)',
-      '|Φ-> = (|00> - |11>) / sqrt(2)',
-      '|Ψ+> = (|01> + |10>) / sqrt(2)',
-      '',
-      'def grover(oracle, n):',
-      '    qc = QuantumCircuit(n)',
-      '    qc.h(range(n))',
-      '    for _ in range(int(pi / 4 * sqrt(2 ** n))):',
-      '        qc.append(oracle, range(n))',
-      '        qc.append(diffuser(n), range(n))',
-      '    return qc',
-      '',
-      'search:  O(sqrt(N)) queries',
-      'factor:  O((log N)^3) gates',
-      '[X, P] = iħ',
-      'σx σy = i σz',
-      ''
-    ];
-    const COMPUTE=[
-      'θ <- θ - η ∇L(θ)',
-      'L(θ) = -1/n Σ log p(y_i | x_i; θ)',
-      '',
-      'softmax(z)_i = exp(z_i) / Σ_j exp(z_j)',
-      'Attention(Q, K, V) = softmax(Q K^T / sqrt(d_k)) V',
-      'σ(x) = 1 / (1 + e^(-x))',
-      '',
-      'P(A | B) = P(B | A) P(A) / P(B)',
-      'H(X) = -Σ p(x) log2 p(x)',
-      'KL(P || Q) = Σ P(x) log(P(x) / Q(x))',
-      '',
-      'F(ω) = ∫ f(t) e^(-iωt) dt',
-      'e^(iπ) + 1 = 0',
-      'lim n->∞ (1 + 1/n)^n = e',
-      '',
-      'det(A - λI) = 0',
-      'A = U Σ V^T',
-      '| a b |   | x |   | ax + by |',
-      '| c d | . | y | = | cx + dy |',
-      '',
-      'T(n) = 2 T(n/2) + O(n)',
-      '     = O(n log n)',
-      '',
-      '0x7ffe4a10:  48 8b 45 f8 48 89 c7 e8 3a ff ff ff',
-      '0x7ffe4a1c:  89 45 fc 8b 45 fc 83 c0 01 5d c3 90',
-      '',
-      '1011 0110 XOR 0101 1100 = 1110 1010',
-      '0xFF AND 0x3C = 0x3C',
-      '2^10 = 1024    2^32 = 4294967296',
-      '',
-      'mov   rax, [rbp-8]',
-      'add   rax, rdx',
-      'cmp   rax, 0x40',
-      'jne   .loop',
-      '',
-      'f(x) = Σ_n f^(n)(a) (x - a)^n / n!',
-      'd/dx e^x = e^x',
-      '∂L/∂w = ∂L/∂y . ∂y/∂w',
-      '',
-      'fib(n) = fib(n-1) + fib(n-2)',
-      'gcd(a, b) = gcd(b, a mod b)',
-      'P vs NP',
-      ''
-    ];
-    const STORY=[
-      '01  JENSEN HUANG  /  THE FIRST DGX-1',
-      'HOOK   "By 2016, I had built this computer',
-      '        called the DGX-1."',
-      '       "It cost Nvidia a few billion dollars',
-      '        to make the first one."',
-      '',
-      '02  STEVE JOBS  /  ASK ARISTOTLE A QUESTION',
-      'HOOK   "Do you know who Alexander the Great\'s',
-      '        tutor was for about 14 years?"',
-      '       "You know, Aristotle."',
-      '       "I became immensely jealous."',
-      '',
-      '03  JENSEN HUANG  /  AMPLE DOSES OF PAIN',
-      'HOOK   "One of my great advantages is that',
-      '        I have very low expectations."',
-      '       "I mean that."',
-      '',
-      '04  ALEXANDR WANG  /  WHY NOT US',
-      'HOOK   Mark Zuckerberg paid $14 billion to bring',
-      '       the birthday boy in this photo to Meta.',
-      '',
-      '05  STEVE JOBS  /  NEVER FOR THE MONEY',
-      'HOOK   "I was worth about over a million dollars',
-      '        when I was 23,"',
-      '       "and over 10 million dollars when I was 24,"',
-      '       "and over a hundred million dollars',
-      '        when I was 25."',
-      '',
-      '06  STEVE JOBS  /  A GREAT IDEA ISN\'T ENOUGH',
-      'HOOK   "It\'s the disease of thinking that a really',
-      '        great idea is 90% of the work."',
-      '',
-      'RESEARCH   story and structure',
-      'SCRIPT     hook, body, close',
-      'EDIT       edited, captions, music',
-      'DISTRIBUTE across platforms',
-      ''
-    ];
-    const PAGES=[CODE,QUANTUM,COMPUTE,STORY], HOLD=6000, MORPH=2400, BAND=.24, GLY='01<>/{}[]=+*#%$&|;:';
     const COLW=58, FS=13, CH=21;
     const mono=getComputedStyle(document.documentElement).getPropertyValue('--mono')||'ui-monospace, monospace';
     const fg=getComputedStyle(cv).color;
     const prng=seed=>{let a=seed>>>0;return()=>{a|=0;a=(a+0x6d2b79f5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}};
-    let W=0,H=0,CW=8,cols=0,rows=0,chars=[],pages=[],ord=new Float32Array(0),jit=new Float32Array(0),typ=null,say=null,rips=[],ripT=0,pulses=[],lastAct=-1,page=0,to=-1,t0=0,held=0,heat=new Float32Array(0),rate=new Float32Array(0),amb=new Float32Array(0),raf=0,last=0,vis=true;
+    let W=0,H=0,CW=8,cols=0,rows=0,chars=[],typ=null,pulses=[],heat=new Float32Array(0),rate=new Float32Array(0),amb=new Float32Array(0),raf=0,last=0,vis=true;
     const ptr={x:0,y:0,t:-1e9,has:false}, auto={x:0,y:0,init:false};
-    const isHero=host.classList.contains('hero'), tabs=isHero?[...host.querySelectorAll('.bgx button')]:[];
-    let intro=isHero&&!still?{t0:0}:null;
-    // depth (hero only): whole lines float at different distances from a camera that drifts forward and leans with the pointer.
-    // s is the scale of a plane (1 = the lit page itself); planes nearer than PIV slide against the pointer, farther ones with it
-    const NEAR=.27, FAR=2.5, PIV=.87, cam={x:0,y:0,sy:0,z:0}, sprites=[]; let lines=[], gsx=0, gsy=0, quick=isHero&&innerWidth>=700, slow=0;
-    const shx=s=>-cam.x*(s-PIV), shy=s=>-(cam.y+cam.sy)*(s-PIV);
-    const sprite=(k,n)=>{ // each line is drawn once, sharp and out of focus, then reused as a picture
-      const set=sprites[k]||(sprites[k]={src:[...new Set(PAGES[k].map(l=>l.trim()).filter(l=>l.length>7))],im:[]}), j=n%set.src.length;
-      if(set.im[j])return set.im[j];
-      const Q=2, pad=12, w=set.src[j].length*CW+pad*2, h=CH+pad*2, mk=blur=>{
-        const c=document.createElement('canvas'), g=c.getContext('2d'); c.width=Math.ceil(w*Q); c.height=Math.ceil(h*Q);
-        g.scale(Q,Q); g.font=FS+'px '+mono; g.textBaseline='middle'; g.fillStyle=fg;
-        if(blur){g.shadowColor=fg; g.shadowBlur=blur*Q; g.shadowOffsetX=4000*Q; g.fillText(set.src[j],pad-4000,h/2)} else g.fillText(set.src[j],pad,h/2);
-        return c};
-      return set.im[j]={w,h,a:mk(0),b:mk(3.2)};
-    };
-    const float=(k,wt,front)=>{
-      if(wt<=0)return;
-      const live=performance.now()-ptr.t<2600, px=live?ptr.x:auto.x, py=live?ptr.y:auto.y;
-      for(let n=0;n<lines.length;n++){
-        const L=lines[n], q=L.z-cam.z, lap=Math.floor(q), u=q-lap, z=NEAR+(FAR-NEAR)*Math.pow(u,2.8), s=1/z;
-        if((s>1.12)!==front)continue;
-        const im=sprite(k,n*7+k*3-lap*5), wx=((L.x-lap*.7548777)%1+1)%1-.5, wy=((L.y-lap*.5698403)%1+1)%1-.5;
-        const w=im.w*s, h=im.h*s, x=W/2+wx*W*2.3*s+shx(s)-w/2, y=H/2+wy*H*2.3*s+shy(s)-h/2;
-        if(x>W||y>H||x+w<0||y+h<0)continue;
-        const inn=Math.min(1,(1-u)/.16), out=Math.min(1,u/.16), soft=Math.max(0,Math.min(1,(s-1.7)/.7));
-        // the lit page passes in front of the lines behind it, and the band the headline sits in stays quiet
-        const dx=Math.max(x-px,0,px-x-w), my=y+h/2, lit=Math.max(0,1-Math.hypot(dx,my-py)/230), mid=Math.max(0,1-Math.pow(Math.abs(my-H/2)/(H*.2),4));
-        const a=inn*out*wt*(.12+.37*Math.min(1.25,s))*(1-.8*lit)*(1-.72*mid);
-        if(soft<1){ctx.globalAlpha=a*(1-soft); ctx.drawImage(im.a,x,y,w,h)}
-        if(soft>0){ctx.globalAlpha=a*soft; ctx.drawImage(im.b,x,y,w,h)}
-      }
-      ctx.globalAlpha=1;
-    };
     const resize=()=>{
       const dpr=Math.min(devicePixelRatio||1,2), r=cv.getBoundingClientRect(); W=r.width; H=r.height;
       cv.width=Math.max(1,Math.round(W*dpr)); cv.height=Math.max(1,Math.round(H*dpr));
@@ -1299,126 +1244,37 @@ footer nav a:active{transform:none}
       CW=ctx.measureText('M').width||8;
       cols=Math.max(1,Math.ceil(W/CW)); rows=Math.max(1,Math.ceil(H/CH));
       const n=cols*rows; chars=new Array(n); heat=new Float32Array(n); rate=new Float32Array(n).fill(1.2); amb=new Float32Array(n);
-      pages=PAGES.map(SRC=>{const a=new Array(n); for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){
-        const c=Math.floor(gx/COLW), line=SRC[(gy+c*19)%SRC.length]; a[gy*cols+gx]=line[gx%COLW]||' ';
-      } return a});
-      chars=pages[page]; to=-1; held=0; sprites.length=0;
-      lines=isHero?Array.from({length:W<700?32:60},(_,n)=>({x:(n*.7548777+.31)%1,y:(n*.5698403+.17)%1,z:(n*.6180340)%1})):[];
-      // each cell's place in the wave that carries one page into the next: a soft diagonal front with a little scatter
-      ord=new Float32Array(n); jit=new Float32Array(n); const jr=prng(0x51ed27^n); for(let i=0;i<n;i++)jit[i]=jr(); typ=null;
+      for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){
+        const c=Math.floor(gx/COLW), line=CODE[(gy+c*19)%CODE.length]; chars[gy*cols+gx]=line[gx%COLW]||' ';
+      }
+      typ=null;
       // faint ground state: a few whole fragments of lines, so the page reads as code at rest
       const rand=prng(0xa53f9c1^(cols*71+rows));
       for(let gy=0;gy<rows;gy++){
         let gx=0;
         while(gx<cols){
-          if(rand()<.04){const len=4+Math.floor(rand()*14), a=(.17+rand()*.16)*(isHero?.42:1); for(let k=0;k<len&&gx<cols;k++,gx++)amb[gy*cols+gx]=a}
+          if(rand()<.04){const len=4+Math.floor(rand()*14), a=(.17+rand()*.16); for(let k=0;k<len&&gx<cols;k++,gx++)amb[gy*cols+gx]=a}
           else gx++;
         }
       }
     };
-    // the wave that carries one page into the next comes from a different side each time: diagonal, top down, outward from the pointer
-    const wave=dir=>{
-      const live=performance.now()-ptr.t<2600, ox=live?ptr.x:W/2, oy=live?ptr.y:H/2, md=Math.hypot(Math.max(ox,W-ox),Math.max(oy,H-oy))||1;
-      for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){
-        const i=gy*cols+gx, u=dir===1?gy/rows:dir===2?Math.hypot((gx+.5)*CW-ox,(gy+.5)*CH-oy)/md:gx/cols*.72+gy/rows*.28;
-        ord[i]=(u*.86+jit[i]*.14)*(1-BAND);
-      }
-    };
-    // each page has its own ground and furniture, drawn under the type and cross-faded with the wave
-    const under=(now,wq,wc,ws)=>{
-      const live=now-ptr.t<2600, px=live?ptr.x:auto.x, py=live?ptr.y:auto.y;
-      if(wq>0){ // quantum: blue-black field, a drifting glow, circuit wires with travelling pulses, ripples from the pointer
-        ctx.globalAlpha=wq; ctx.fillStyle='rgb(3,8,21)'; ctx.fillRect(0,0,W,H);
-        const cx=W*(.6+.25*Math.sin(now*.00011)), cy=H*(.42+.2*Math.cos(now*.00009)), g=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*.62);
-        g.addColorStop(0,'rgba(64,104,196,.17)'); g.addColorStop(1,'rgba(64,104,196,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-        ctx.strokeStyle=fg; ctx.fillStyle=fg; ctx.lineWidth=1;
-        const N=Math.max(7,Math.round(H/95)), Z=[1.9,1.15,.72,1.5,.95], wire=k=>{const s=1/Z[k%5]; return{s,y:H/2+((k+.5)/N-.5)*H*1.25*(.55+.45*s)+shy(s)}}, GAP=330;
-        const bx=(k,j,s)=>W/2+((j+.5)*GAP+((k*137)%230)-115)*s+shx(s);
-        for(const deep of [1.9,1.5,1.15,.95,.72])for(let k=0;k<N;k++){
-          if(Z[k%5]!==deep)continue;
-          const {s,y}=wire(k), sz=15*s, f=Math.min(1.25,.35+.6*s), M=Math.ceil(W/2/GAP/s)+1;
-          ctx.lineWidth=Math.max(.6,s); ctx.globalAlpha=.09*f*wq; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
-          for(let j=-M;j<M;j++){
-            const x=bx(k,j,s); if(x<-40||x>W+40)continue;
-            ctx.globalAlpha=.2*f*wq; ctx.strokeRect(x-sz/2,y-sz/2,sz,sz);
-            if((j+k)%2===0&&k+1<N){const o=wire(k+1), x2=W/2+(x-W/2-shx(s))/s*o.s+shx(o.s); // a gate reaching to a wire at another depth
-              ctx.globalAlpha=.1*f*wq; ctx.beginPath(); ctx.moveTo(x,y+sz/2); ctx.lineTo(x2,o.y); ctx.stroke(); ctx.globalAlpha=.4*f*wq; ctx.beginPath(); ctx.arc(x2,o.y,2.4*o.s,0,6.283); ctx.fill()}
-          }
-          const span=W+360, hx=((now*(.05+(k%3)*.022)*s+k*417)%span)-130, tl=110*s, pg=ctx.createLinearGradient(hx-tl,0,hx,0);
-          pg.addColorStop(0,'rgba(244,244,242,0)'); pg.addColorStop(1,'rgba(244,244,242,.6)');
-          ctx.globalAlpha=Math.min(1,f)*wq; ctx.strokeStyle=pg; ctx.beginPath(); ctx.moveTo(hx-tl,y); ctx.lineTo(hx,y); ctx.stroke(); ctx.strokeStyle=fg;
-          ctx.globalAlpha=.75*Math.min(1,f)*wq; ctx.beginPath(); ctx.arc(hx,y,1.7*s,0,6.283); ctx.fill();
-        }
-        ctx.lineWidth=1;
-        rips=rips.filter(r=>now-r.t<1500);
-        for(const r of rips){const a=(now-r.t)/1500; ctx.globalAlpha=(1-a)*(1-a)*.26*wq; ctx.beginPath(); ctx.arc(r.x,r.y,18+a*230,0,6.283); ctx.stroke()}
-      }
-      if(wc>0){ // computation: graphite ground, a dotted grid that wakes near the pointer, one curve drawing itself
-        ctx.globalAlpha=wc; ctx.fillStyle='rgb(36,38,42)'; ctx.fillRect(0,0,W,H);
-        ctx.fillStyle=fg; // a field of points running back to a horizon, rolling slowly and rising under the pointer
-        const HZ=H*.3+shy(.3), G=W<700?58:74, ZF=5.2, DZ=.2, off=(now*.00016)%DZ, base=Math.floor(now*.00016/DZ);
-        for(let j=Math.ceil((ZF-.8)/DZ);j>=0;j--){
-          const z=.8+j*DZ-off, s=1/z; if(z<.8)continue;
-          const id=j+base, M=Math.ceil(W/2/G*z)+2, fz=Math.min(1,(ZF-z)/1.6)*(.25+.75*Math.min(1,s));
-          for(let i=-M;i<=M;i++){
-            const x=W/2+i*G*s+shx(s); if(x<0||x>W)continue;
-            const hgt=46*Math.sin(i*.42+id*.23+now*.00035)+34*Math.sin(id*.5-i*.17); let y=HZ+(H*.62-hgt)*s; if(y>H+30)continue;
-            const d=Math.hypot(x-px,y-py), near=d<210?(1-d/210):0; y-=near*near*48*s;
-            const sz=(1.9+near*1.8)*Math.max(.6,s*1.3); ctx.globalAlpha=Math.min(1,.62*fz+.4*near)*wc; ctx.fillRect(x-sz/2,y-sz/2,sz,sz);
-          }
-        }
-        const cyc=(now%9500)/9500, prog=Math.min(1,cyc/.68), fade=cyc>.82?1-(cyc-.82)/.18:1, f=x=>H*(.8-.56/(1+Math.exp(-(x/W-.5)*9)));
-        const ex=prog*W; ctx.strokeStyle=fg;
-        for(const s of [.5,.64,.8,1]){ // the same curve on four planes, one behind the other
-          const X=x=>W/2+(x-W/2)*(.55+.45*s)+shx(s), Y=x=>H*.42+(f(x)-H*.42)*s+shy(s), v=s*s;
-          ctx.lineWidth=1.3*s; ctx.globalAlpha=.24*v*wc*fade; ctx.beginPath(); ctx.moveTo(X(0),Y(0)); for(let x=12;x<ex;x+=12)ctx.lineTo(X(x),Y(x)); ctx.lineTo(X(ex),Y(ex)); ctx.stroke();
-          ctx.globalAlpha=.65*v*wc*fade; ctx.beginPath(); ctx.arc(X(ex),Y(ex),2.6*s,0,6.283); ctx.fill();
-        }
-      }
-      if(ws>0){ // story: a lit stage, one hook line read out word by word
-        ctx.globalAlpha=ws; ctx.fillStyle='rgb(7,7,8)'; ctx.fillRect(0,0,W,H);
-        const sx=W*.5+(px-W*.5)*.3, g=ctx.createRadialGradient(sx,-H*.2,0,sx,-H*.2,H*1.3);
-        g.addColorStop(0,'rgba(255,255,255,.2)'); g.addColorStop(.55,'rgba(255,255,255,.05)'); g.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-        if(say&&ws===1){const k=Math.min(say.w.length,Math.floor((now-say.t0)/240)+1), e=say.w[k-1][1]; ctx.fillStyle=fg; ctx.globalAlpha=.6; ctx.fillRect(say.gx0*CW+gsx,say.gy*CH+CH-2+gsy,(e-say.gx0)*CW,1)}
-      }
-      ctx.globalAlpha=1;
-    };
     const draw=now=>{
-      ctx.clearRect(0,0,W,H);
-      const mor=to>=0, p=mor?Math.min(1,(now-t0)/MORPH):0, nx=mor?pages[to]:null, tick=Math.floor(now/80);
-      const wt=k=>mor?(k===page?1-p:k===to?p:0):(k===page?1:0), wq=wt(1), wc=wt(2), ws=wt(3), iq=intro?(now-intro.t0)/1300:9;
-      const wf=Math.max(0,Math.min(1,iq/1.2)), W4=[0,1,2,3].map(k=>(mor?Math.max(0,wt(k)*2-1):wt(k))*wf); // one page's lines clear before the next page's arrive
-      gsx=isHero?shx(1):0; gsy=isHero?shy(1):0;
-      under(now,wq,wc,ws); if(isHero)W4.forEach((a,k)=>float(k,a,false));
-      ctx.save(); ctx.translate(gsx,gsy); ctx.fillStyle=fg;
-      if(typ&&page===0&&!mor){ // code: a cursor types a line out
+      ctx.clearRect(0,0,W,H); ctx.fillStyle=fg;
+      if(typ){ // a cursor types a line out
         const n=Math.min(typ.len,Math.floor((now-typ.t0)/55));
         if(Math.floor(now/420)%2===0||n<typ.len){ctx.globalAlpha=.8; ctx.fillRect((typ.gx0+n)*CW+1,typ.gy*CH+3,CW-1,CH-6)}
       }
       for(let gy=0;gy<rows;gy++){
         const y=gy*CH+CH/2;
         for(let gx=0;gx<cols;gx++){
-          const i=gy*cols+gx; let ch=chars[i], lum=Math.max(amb[i],heat[i]);
-          // quantum: a scatter of characters hovers between dim and lit
-          if(iq<1.2){const d=iq-(gy/rows*.62+gx/cols*.38); if(d<0)continue; if(d<.14)lum=Math.max(lum,.62*(1-d/.14))} // first load: the page types itself in
-          if(wq>0&&jit[i]<.035)lum=Math.max(lum,wq*(.2+.18*Math.sin(now*.0021+jit[i]*900)));
-          if(mor){
-            const k=(p-ord[i])/BAND;
-            if(k>=1)ch=nx[i];
-            else if(k>0){
-              if(ch===' '&&nx[i]===' ')continue;
-              ch=GLY[((Math.imul(i+1,2654435761)^Math.imul(tick+1,40503))>>>7)%GLY.length]; lum=Math.max(lum,.07+.2*Math.sin(Math.PI*k));
-            }
-          }
+          const i=gy*cols+gx, ch=chars[i], lum=Math.max(amb[i],heat[i]);
           if(ch===' '||lum<=.03)continue;
           ctx.globalAlpha=Math.min(.92,lum*.98); ctx.fillText(ch,gx*CW,y);
         }
       }
-      ctx.restore(); if(isHero)W4.forEach((a,k)=>float(k,a,true));
       ctx.globalAlpha=1;
     };
     const stamp=(px,py,rad,decay,gain)=>{
-      px-=gsx; py-=gsy;
       const x0=Math.max(0,Math.floor((px-rad)/CW)), x1=Math.min(cols-1,Math.ceil((px+rad)/CW)), y0=Math.max(0,Math.floor((py-rad)/CH)), y1=Math.min(rows-1,Math.ceil((py+rad)/CH));
       for(let gy=y0;gy<=y1;gy++)for(let gx=x0;gx<=x1;gx++){
         const d=Math.hypot((gx+.5)*CW-px,(gy+.5)*CH-py); if(d>rad)continue;
@@ -1435,14 +1291,12 @@ footer nav a:active{transform:none}
         for(let k=1;k<=steps;k++){const t=k/steps;stamp(ptr.x+dx*t,ptr.y+dy*t,rad,decay,1)}
       } else stamp(x,y,120,.6,1);
       ptr.x=x; ptr.y=y; ptr.t=now; ptr.has=true;
-      if(page===1&&to<0&&now-ripT>260&&rips.length<7){rips.push({x,y,t:now});ripT=now}
     };
     const loop=now=>{
       raf=0; if(!vis)return;
-      if(last&&now-last<(quick?12:30)){raf=requestAnimationFrame(loop);return}
+      if(last&&now-last<30){raf=requestAnimationFrame(loop);return}
       const dt=last?Math.min(64,now-last)/1000:1/60; last=now;
       for(let i=0;i<heat.length;i++) if(heat[i]>0){heat[i]-=rate[i]*dt; if(heat[i]<0)heat[i]=0}
-      if(quick&&(slow=Math.max(0,slow+(dt>.024?1:-.5)))>60)quick=false; // a machine that can't keep up drops to half the frames
       // with no pointer around (phones, idle screens) a slow light roams the page by itself
       if(now-ptr.t>2600){
         const tx=W*(.5+.36*Math.sin(now*.00017)), ty=H*(.5+.32*Math.sin(now*.00023+1.3));
@@ -1450,15 +1304,6 @@ footer nav a:active{transform:none}
         auto.x+=(tx-auto.x)*.04; auto.y+=(ty-auto.y)*.04;
         stamp(auto.x,auto.y,Math.min(220,W*.44),.45,.95);
       } else auto.init=false;
-      if(isHero){ // the camera leans toward the pointer (or sways by itself) and keeps moving forward, faster while one page flies into the next
-        const on=now-ptr.t<2600, e=1-Math.exp(-dt*3.2), tx=on?(ptr.x/W-.5)*280:110*Math.sin(now*.00031), ty=on?(ptr.y/H-.5)*160:56*Math.sin(now*.00023+1);
-        cam.x+=(tx-cam.x)*e; cam.y+=(ty-cam.y)*e; cam.sy=Math.min(scrollY,H)*.35;
-        cam.z+=dt*(.024+(to>=0?.21*Math.sin(Math.PI*Math.min(1,(now-t0)/MORPH)):0));
-      }
-      // pages take turns: hold, then the wave carries the next one in
-      held+=dt*1000;
-      if(intro){if(!intro.t0)intro.t0=now; else if(now-intro.t0>1700)intro=null}
-      if(isHero&&to<0&&held>HOLD){to=(page+1)%pages.length;t0=now;wave(to%3)}
       // a click sends one ring of light out through the page
       for(let q=pulses.length-1;q>=0;q--){
         const pu=pulses[q], r=(now-pu.t)*.8, mr=Math.hypot(W,H); if(r>mr){pulses.splice(q,1);continue}
@@ -1466,23 +1311,13 @@ footer nav a:active{transform:none}
         for(let gy=0;gy<rows;gy++){const dy=(gy+.5)*CH-pu.y; if(Math.abs(dy)>r+36)continue;
           for(let gx=0;gx<cols;gx++){const d=Math.abs(Math.hypot((gx+.5)*CW-pu.x,dy)-r); if(d<36){const f=(1-d/36)*fall, i=gy*cols+gx; if(f>heat[i]){heat[i]=f;rate[i]=1.5}}}}
       }
-      if(page===3&&to<0){
-        if(!say||now>say.end+900){
-          const gy=Math.floor(Math.random()*rows), c=Math.floor(Math.random()*Math.ceil(cols/COLW)), line=STORY[(gy+c*19)%STORY.length], w=[], re=/\S+/g; let m;
-          while((m=re.exec(line)))if(c*COLW+m.index+m[0].length<cols)w.push([c*COLW+m.index,c*COLW+m.index+m[0].length]);
-          say=w.length>3?{gy,gx0:w[0][0],w,t0:now,end:now+w.length*240}:null;
-        }
-        if(say){const k=Math.min(say.w.length,Math.floor((now-say.t0)/240)+1); for(let j=0;j<k;j++)for(let x=say.w[j][0];x<say.w[j][1];x++){const i=say.gy*cols+x; if(heat[i]<.95){heat[i]=.95;rate[i]=.3}}}
-      } else say=null;
-      if(tabs.length){const act=to>=0?to:page; if(act!==lastAct){tabs.forEach((b,k)=>b.setAttribute('aria-pressed',k===act));lastAct=act} tabs[act].style.setProperty('--p',to>=0?0:Math.min(1,held/HOLD).toFixed(3))}
-      if(page===0&&to<0){
+      { // type out one line at a time
         if(!typ||now>typ.end+1100){
           const gy=Math.floor(Math.random()*rows), c=Math.floor(Math.random()*Math.ceil(cols/COLW)), line=CODE[(gy+c*19)%CODE.length], ind=line.length-line.trimStart().length, gx0=c*COLW+ind, len=Math.min(line.length-ind,cols-1-gx0);
           typ=len>9?{gy,gx0,len,t0:now,end:now+len*55}:null;
         }
         if(typ){const n=Math.min(typ.len,Math.floor((now-typ.t0)/55)); for(let k=0;k<n;k++){const i=typ.gy*cols+typ.gx0+k; if(heat[i]<.82){heat[i]=.82;rate[i]=.4}}}
-      } else typ=null;
-      if(to>=0&&now-t0>=MORPH){page=to;chars=pages[page];to=-1;held=0}
+      }
       draw(now); raf=requestAnimationFrame(loop);
     };
     resize();
@@ -1491,10 +1326,6 @@ footer nav a:active{transform:none}
     host.addEventListener('pointermove',move,{passive:true});
     host.addEventListener('pointerleave',()=>{ptr.has=false},{passive:true});
     host.addEventListener('pointerdown',e=>{if(e.target.closest('a,button,input,iframe')||pulses.length>2)return; const b=cv.getBoundingClientRect(); pulses.push({x:e.clientX-b.left,y:e.clientY-b.top,t:performance.now()})},{passive:true});
-    tabs.forEach((b,k)=>b.addEventListener('click',()=>{if(to>=0)return; if(k===page){held=0;return} to=k;t0=performance.now();wave(k%3)}));
-    if(isHero){ // the page sinks back and dims as the visitor scrolls on
-      let sr=0; addEventListener('scroll',()=>{if(sr)return; sr=requestAnimationFrame(()=>{sr=0; const y=Math.min(scrollY,H); cv.style.transform='translate3d(0,'+(y*.24).toFixed(1)+'px,0)'; cv.style.opacity=(1-y/H*.65).toFixed(3)})},{passive:true});
-    }
     new IntersectionObserver(es=>{vis=es[0].isIntersecting; if(vis&&!raf){last=0;raf=requestAnimationFrame(loop)}}).observe(host);
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(resize);
   });
