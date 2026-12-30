@@ -15,14 +15,14 @@
 <meta property="og:title" content="Launch videos for tech companies and startups | ORGN Media">
 <meta property="og:description" content="Launch videos by ORGN: scripted and storyboarded launch films, product demos and carousels for tech companies, published on launch day.">
 <meta property="og:url" content="https://www.orgnmedia.co/launch-videos">
-<meta property="og:image" content="https://www.orgnmedia.co/assets/og-launch-videos.jpg">
+<meta property="og:image" content="https://www.orgnmedia.co/assets/og-launch-videos.jpg?2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:alt" content="Launch videos by ORGN Media: a rocket rising over the horizon">
 <meta name="twitter:title" content="Launch videos for tech companies and startups | ORGN Media">
 <meta name="twitter:description" content="Launch videos by ORGN: scripted and storyboarded launch films, product demos and carousels for tech companies, published on launch day.">
-<meta name="twitter:image" content="https://www.orgnmedia.co/assets/og-launch-videos.jpg">
+<meta name="twitter:image" content="https://www.orgnmedia.co/assets/og-launch-videos.jpg?2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.orgnmedia.co/#org","name":"ORGN Media","url":"https://www.orgnmedia.co/","logo":"https://www.orgnmedia.co/assets/favicon-black.png","sameAs":["https://www.instagram.com/orgn.media/"],"description":"Media partner for tech companies and VCs: curated content, podcasts and launch videos."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ORGN Media","item":"https://www.orgnmedia.co/"},{"@type":"ListItem","position":2,"name":"Launch videos","item":"https://www.orgnmedia.co/launch-videos"}]},{"@type":"Service","name":"Launch videos","serviceType":"Launch video production","description":"Launch videos by ORGN: scripted and storyboarded launch films, product demos and carousels for tech companies, published on launch day.","url":"https://www.orgnmedia.co/launch-videos","provider":{"@id":"https://www.orgnmedia.co/#org"}}]}</script>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -566,6 +566,7 @@ footer nav a:active{transform:none}
 .rdlg .rx svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 @keyframes rd-in{from{opacity:0;transform:translateY(18px) scale(.97)}}
 @media (max-width:639px){.rdlg .rm{flex-direction:column;align-items:flex-start;gap:12px}}
+@media (min-width:960px) and (max-width:1180px){.sub-hero .lede{max-width:17em}}
 </style>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/delphi*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
@@ -665,6 +666,7 @@ footer nav a:active{transform:none}
 </section>
 
 <section class="work dark" id="work">
+  <canvas class="sp" data-scene="milky" aria-hidden="true"></canvas>
   <div class="rail">
     <span class="label rv">Our work</span>
     <h2 class="rv">Films we’ve made.</h2>
@@ -719,7 +721,7 @@ footer nav a:active{transform:none}
 </section>
 
 
-<script src="assets/space.js?1" defer></script>
+<script src="assets/space.js?2" defer></script>
 <script>
 (()=>{
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
