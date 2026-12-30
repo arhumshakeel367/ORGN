@@ -393,6 +393,16 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 .prof .fol b{font-size:20px}
 .pgridd{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
 .prof.wide{max-width:none}
+/* our page: three columns of covers, drifting slowly past each other */
+.prof.reels{max-width:440px}
+.covs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;height:clamp(330px,27vw,380px);padding:0 6px;overflow:hidden;border-top:1px solid var(--line)}
+.covs div{animation:covs 54s linear infinite;will-change:transform}
+.covs div:nth-child(2){animation-duration:66s;animation-direction:reverse}
+.covs div:nth-child(3){animation-duration:60s;animation-delay:-14s}
+.covs img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;margin-bottom:6px;border-radius:8px;outline:1px solid rgba(10,14,22,.09);outline-offset:-1px;background:#ddd}
+.covs:hover div{animation-play-state:paused}
+@keyframes covs{to{transform:translate3d(0,-50%,0)}}
+@media (prefers-reduced-motion:reduce){.covs div{animation:none}}
 .stage.even.snug{padding:clamp(14px,2.4vw,28px)}
 .prof .who{min-width:0}
 .pgridd.four{grid-template-columns:repeat(4,1fr)}
@@ -936,19 +946,16 @@ footer nav a:active{transform:none}
         <a class="btn b-soft cs-link" href="case-studies.html#orgn">Read the case study <svg><use href="#chev"/></svg></a>
       </div>
       <div class="stage even">
-        <div class="prof">
+        <div class="prof reels">
           <header>
             <span class="av"><img src="assets/orgn-avatar.jpg" alt="ORGN" width="88" height="88"></span>
             <div class="who"><b>orgn.media</b><small>ORGN Media</small></div>
             <div class="fol"><b>13K</b><small>followers · was 789</small></div>
           </header>
-          <div class="pgridd" aria-hidden="true">
-            <span><video muted loop playsinline preload="none" data-poster="assets/card-aristotle.jpg?v=2" data-src="assets/card-aristotle.mp4"></video></span>
-            <span><img src="assets/grid/1.jpg" alt="" loading="lazy" width="360" height="450"></span>
-            <span><img src="assets/grid/2.jpg" alt="" loading="lazy" width="360" height="450"></span>
-            <span><img src="assets/grid/3.jpg" alt="" loading="lazy" width="360" height="450"></span>
-            <span><img src="assets/grid/4.jpg" alt="" loading="lazy" width="360" height="450"></span>
-            <span><img src="assets/grid/5.jpg" alt="" loading="lazy" width="360" height="450"></span>
+          <div class="covs" aria-hidden="true">
+            <div><img src="assets/covers/fortnite.webp" alt="" loading="lazy" width="324" height="576"><img src="assets/covers/send.webp" alt="" loading="lazy" width="324" height="576"><img src="assets/covers/dgx1.webp" alt="" loading="lazy" width="324" height="576"><img src="assets/covers/fortnite.webp" alt="" loading="lazy" width="324" height="576"><img src="assets/covers/send.webp" alt="" loading="lazy" width="324" height="576"><img src="assets/covers/dgx1.webp" alt="" loading="lazy" width="324" height="576"></div>
+            <div><img src="assets/covers/einstein.webp" alt="" loading="lazy" width="324" height="576"><img src="assets/covers/dell.webp" alt="" loading="lazy" width="324" height="576"><img src="assets/covers/wikipedia.webp" alt="" loading="lazy" width="324" height="576"><img src="assets/covers/einstein.webp" alt="" loading="lazy" width="324" height="576"><img src="assets/covers/dell.webp" alt="" loading="lazy" width="324" height="576"><img src="assets/covers/wikipedia.webp" alt="" loading="lazy" width="324" height="576"></div>
+            <div><img src="assets/covers/doers.webp" alt="" loading="lazy" width="324" height="576"><img src="assets/covers/artificial.webp" alt="" loading="lazy" width="324" height="576"><img src="assets/covers/dots.webp" alt="" loading="lazy" width="324" height="576"><img src="assets/covers/doers.webp" alt="" loading="lazy" width="324" height="576"><img src="assets/covers/artificial.webp" alt="" loading="lazy" width="324" height="576"><img src="assets/covers/dots.webp" alt="" loading="lazy" width="324" height="576"></div>
           </div>
         </div>
       </div>
@@ -1213,7 +1220,7 @@ void main(){if(V>.5){o=vec4(1.);return;}
   o=vec4(pow(1.-exp(-s*1.25),vec3(.86)),1.);}`;
     const SS=HEAD+ROT+`uniform sampler2D X;uniform vec2 K,R;uniform float J,O,B,Q;uniform vec3 Y;
 void main(){vec2 d=gl_FragCoord.xy-K;vec4 s=abs(d.x)<B&&abs(d.y)<B?texture(X,(d+B)*R):vec4(0.);
-  vec3 g=rot(Y)*vec3(0,0,-.99);vec2 w=d/J-g.xy;s.rgb+=vec3(.42,.64,1.)*(.50*exp(-dot(w,w)*110.)+.11*exp(-length(w)*6.5))*Q;
+  vec3 g=rot(Y)*vec3(0,0,-1.);vec2 w=d/J-g.xy;s.rgb+=vec3(.42,.64,1.)*(.50*exp(-dot(w,w)*110.)+.11*exp(-length(w)*6.5))*Q;
   o=s*O;}`;
     // dust close to the lens, drifting past while the camera is with the ship
     const DV=`#version 300 es
@@ -1221,6 +1228,24 @@ uniform vec4 R;uniform float T;out float a;float h(float n){return fract(sin(n*9
 void main(){float i=float(gl_VertexID),z=.25+.75*h(i+.3),x=fract(h(i)-T*(.010+.040*z*z)),y=fract(h(i+.7)+T*.004*z+.03*sin(T*.2+i));
   gl_Position=vec4(x*2.-1.,y*2.-1.,0.,1.);gl_PointSize=(1.6+4.6*z*z*z)*R.z;a=(.10+.30*h(i+.5))*(1.25-z)*R.w*smoothstep(0.,.08,x)*smoothstep(1.,.92,x)*(.6+.4*sin(T*(.4+h(i+.9))+i));}`;
     const DF=HEAD+`in float a;void main(){float r=length(gl_PointCoord-.5)*2.;o=vec4(vec3(1.,.86,.70)*a*smoothstep(1.,.1,r),0.);}`;
+    // the burn: four jets that leave the bells white hot, turn blue and fade out in a long thin haze
+    const PV=`#version 300 es
+uniform vec3 Y;uniform vec2 K,R;uniform float J,D,Q;out vec2 h;flat out float id;
+`+ROT+`vec2 pr(vec3 q){return q.xy*J/(1.-q.z/D);}
+void main(){int v=gl_VertexID%6;vec2 c=vec2(v==1||v==2||v==4?1.:0.,v==2||v==4||v==5?1.:-1.);id=float(gl_VertexID/6);mat3 m=rot(Y);
+  vec3 a;float L,w;if(id<4.){float t=(id+.5)*1.5707963;a=vec3(cos(t)*.078,sin(t)*.078,-.955);L=1.12*Q;w=.17;}else{a=vec3(0,0,-.96);L=1.45*Q;w=.44;}
+  vec2 p0=pr(m*a),p1=pr(m*(a+vec3(0,0,-L))),x=p1-p0;float l=max(length(x),1e-3);x/=l;vec2 n=vec2(-x.y,x.x);
+  vec2 q=mix(p0,p1,c.x)+n*c.y*w*J*mix(1.,1.2,c.x)-x*(1.-c.x)*.03*J;h=c;gl_Position=vec4((K+q)/R*2.-1.,0.,1.);}`;
+    const PF=HEAD+`uniform sampler2D N;uniform float T,Q,O;in vec2 h;flat in float id;
+void main(){float v=h.x,r=abs(h.y);
+  float n=textureLod(N,vec2(h.y*.16+id*.23,v*.32-T*1.15),1.5).r,n2=textureLod(N,vec2(h.y*.30+id*.41,v*.75-T*2.1),1.).r;
+  if(id>3.5){float w=.20+.62*v,b=exp(-pow(r/w,2.)*2.4)*pow(1.-v,2.2)*smoothstep(0.,.05,v)*smoothstep(1.,.75,r);o=vec4(vec3(.20,.34,.86)*b*(.35+.9*n)*.34*Q*O,0.);return;}
+  // it leaves the bell as wide as the bell, pinches a little, then spreads and breaks up
+  float br=(n-.5)*smoothstep(.05,.6,v),w=.24-.06*exp(-pow((v-.10)/.07,2.))+.62*pow(v,1.15)+.34*br,b=exp(-pow(abs(h.y+br*.22)/w,2.)*2.3)*pow(1.-v,2.3)*smoothstep(1.,.72,r)*smoothstep(0.,.03,v);
+  float core=exp(-pow(r/(.12+.12*v),2.)*2.)*pow(1.-v,7.)*smoothstep(0.,.03,v),dm=pow(.5+.5*cos(v*52.-1.2),3.)*exp(-v*7.); // standing shocks just behind the bell
+  float tear=mix(1.,smoothstep(.22,.72,n*.6+n2*.5),smoothstep(.02,.45,v));
+  vec3 c=mix(vec3(.46,.70,1.),vec3(.20,.30,.72),smoothstep(.0,.55,v))*b*tear*1.05+vec3(.84,.94,1.)*core*(.55+1.9*dm);
+  o=vec4((1.-exp(-c*1.5))*Q*O,0.);}`;
     let hull=null;
     const model=()=>{let n0=0; const V=new Float32Array(1200000), PI=Math.PI, sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], X=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], nm=a=>{const l=Math.hypot(...a)||1;return[a[0]/l,a[1]/l,a[2]/l]}, add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
       const ring=n=>Array.from({length:n},(_,i)=>[Math.cos(i/n*2*PI),Math.sin(i/n*2*PI)]), C=ring(22), C1=ring(14), C0=ring(4), box=(c=.22)=>[[1,c-1],[1,1-c],[1-c,1],[c-1,1],[-1,1-c],[-1,c-1],[c-1,-1],[1-c,-1]], BX=box(), SQ=box(.04);
@@ -1264,7 +1289,7 @@ void main(){float i=float(gl_VertexID),z=.25+.75*h(i+.3),x=fract(h(i)-T*(.010+.0
       // antenna
       rod([0,.11,.36],[0,.235,.40],.006,1,0); loft(C,[[0,.004],[.012,.035],[.034,.062],[.030,.061],[.010,.032],[.004,0]],0,0,[0,.235,.40],[0,.45,1],[1,0,0]); rod([0,.235,.40],[0,.262,.46],.003,1,0); rod([.10,-.05,.34],[.16,-.12,.56],.003,1,0);
       return V.slice(0,n0)};
-    let P1,P2,P3,P4,P5,vb,va,sun,nf,targets=[],hdr=false;
+    let P1,P2,P3,P4,P5,P6,vb,va,sun,nf,targets=[],hdr=false;
     const mk=(fs,names,vs=VS,at=['p'])=>{const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x}, pr=gl.createProgram();
       gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs)); at.forEach((k,i)=>gl.bindAttribLocation(pr,i,k)); gl.linkProgram(pr);
       if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null; const u={p:pr}; names.split(' ').forEach(k=>u[k]=gl.getUniformLocation(pr,k)); return u};
@@ -1297,7 +1322,7 @@ void main(){float i=float(gl_VertexID),z=.25+.75*h(i+.3),x=fract(h(i)-T*(.010+.0
     };
     const build=()=>{
       hdr=!!gl.getExtension('EXT_color_buffer_float');
-      P1=mk(FS,'R C S T I Z L G W D A E Q U F N B1 B2'); P2=mk(BS,'X V R'); P3=mk(SS,'X K R J O B Q Y'); P4=mk(MF,'X N H Y J T B D V E F',MV,['p','n','m']); P5=mk(DF,'R T',DV); if(!P1||!P2||!P3||!P4||!P5)return false;
+      P1=mk(FS,'R C S T I Z L G W D A E Q U F N B1 B2'); P2=mk(BS,'X V R'); P3=mk(SS,'X K R J O B Q Y'); P4=mk(MF,'X N H Y J T B D V E F',MV,['p','n','m']); P5=mk(DF,'R T',DV); P6=mk(PF,'N Y K R J D Q T O',PV); if(!P6||!P1||!P2||!P3||!P4||!P5)return false;
       vb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,vb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
       tex(0,NP,NB,gl.R16F,gl.RED,gl.FLOAT,tab,gl.CLAMP_TO_EDGE); tex(1,NB,1,gl.R16F,gl.RED,gl.FLOAT,inf,gl.CLAMP_TO_EDGE); tex(2,NW,NH,gl.R8,gl.RED,gl.UNSIGNED_BYTE,nz,gl.REPEAT,true);
       gl.useProgram(P1.p); ['U','F','N','B1','B2'].forEach((k,i)=>gl.uniform1i(P1[k],i)); targets=[];
@@ -1322,8 +1347,8 @@ void main(){float i=float(gl_VertexID),z=.25+.75*h(i+.3),x=fract(h(i)-T*(.010+.0
       if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE&&hdr){hdr=false;size()} };
     const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,4), io=x=>x<0?0:x>1?1:x*x*(3-2*x), bind=(n,x)=>{gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,x)}, tri=()=>gl.drawArrays(gl.TRIANGLES,0,3);
     // the camera: wide on the hole, then it pushes in until it flies beside the ship, stays a while, and falls back. c: 0 wide, 1 with the ship
-    const LAP=64, DUR=56, GO=9.6, BACK=29, sm=x=>{x=x<0?0:x>1?1:x;return x*x*x*(x*(6*x-15)+10)}, mix=(a,b,k)=>a+(b-a)*k;
-    const lap=s=>{const k=s-1.5; return k<0?-1:k<LAP?k+6:(k-LAP)%LAP}, V={};
+    let lead=9; const LAP=64, DUR=56, GO=9.6, BACK=29, sm=x=>{x=x<0?0:x>1?1:x;return x*x*x*(x*(6*x-15)+10)}, mix=(a,b,k)=>a+(b-a)*k;
+    const lap=s=>{const k=s-1.5; return k<0?-1:k<LAP?k+lead:(k-LAP)%LAP}, V={};
     const cam=s=>{const t=lap(s), c=still?0:sm((t-GO)/5.6)*(1-sm((t-BACK)/6.4)), z=Math.pow(P.n.j/P.k,c), n=(z-1)/(P.n.j/P.k-1), k=c*.45+n*.55, w=Math.max(0,t-GO-4)*c; // things close by shift more the nearer we get
       V.c=c; V.n=n; V.x=mix(P.x,P.n.hx-w*P.r*.018,1-Math.pow(1-k,1.9)); V.y=mix(P.y,P.n.hy,Math.pow(k,1.7)); // round the headline, not across it
       const q=!P.side||c<=0||c>=1?1:1-sm(Math.min(c/.17,(1-c)/.10)); if(q!==V.q){V.q=q; q<1?sub.style.setProperty('opacity',q.toFixed(3),'important'):sub.style.removeProperty('opacity')}; V.r=P.r*mix(1,P.n.g+w*.008,k); V.z=mix(P.z,P.z-5,k)};
@@ -1353,6 +1378,8 @@ void main(){float i=float(gl_VertexID),z=.25+.75*h(i+.3),x=fract(h(i)-T*(.010+.0
       gl.bindFramebuffer(gl.READ_FRAMEBUFFER,nf.m); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,nf.f); gl.blitFramebuffer(0,0,2*b,2*b,0,0,2*b,2*b,gl.COLOR_BUFFER_BIT,gl.NEAREST); gl.bindFramebuffer(gl.FRAMEBUFFER,null);
       const e=Math.ceil(b*1.2); gl.useProgram(P3.p); bind(5,nf.x); gl.uniform1i(P3.X,5); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.SCISSOR_TEST); gl.scissor(kx-e,ky-e,e*2,e*2); gl.viewport(0,0,cv.width,cv.height);
       gl.uniform2f(P3.K,kx,ky); gl.uniform2f(P3.R,1/nf.n,1/nf.n); gl.uniform1f(P3.J,J); gl.uniform1f(P3.O,op); gl.uniform1f(P3.B,b); gl.uniform1f(P3.Q,.85+.15*Math.sin(s*3.1)*Math.sin(s*1.7)); gl.uniform3f(P3.Y,yaw,pit,rol); tri(); gl.disable(gl.SCISSOR_TEST); bind(5,null);
+      const thr=(.62+.38*sm((c-.35)/.6))*(1+.05*Math.sin(s*23)+.04*Math.sin(s*37.7)+.05*Math.sin(s*2.1)); // the burn builds as the camera arrives
+      gl.useProgram(P6.p); gl.blendFunc(gl.ONE,gl.ONE); gl.uniform1i(P6.N,2); gl.uniform3f(P6.Y,yaw,pit,rol); gl.uniform2f(P6.K,x,y); gl.uniform2f(P6.R,cv.width,cv.height); gl.uniform1f(P6.J,J); gl.uniform1f(P6.D,D); gl.uniform1f(P6.Q,thr); gl.uniform1f(P6.T,s%600); gl.uniform1f(P6.O,op); gl.drawArrays(gl.TRIANGLES,0,30);
       if(c>.02){gl.useProgram(P5.p); gl.blendFunc(gl.ONE,gl.ONE); gl.uniform4f(P5.R,cv.width,cv.height,dpr,c*op); gl.uniform1f(P5.T,s); gl.drawArrays(gl.POINTS,0,70)}
       gl.disable(gl.BLEND)};
     size(); T0=40;
@@ -1368,7 +1395,7 @@ void main(){float i=float(gl_VertexID),z=.25+.75*h(i+.3),x=fract(h(i)-T*(.010+.0
     host.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return; tx=e.clientX/W*2-1; ty=e.clientY/H*2-1},{passive:true});
     let sr=0; addEventListener('scroll',()=>{if(sr)return; sr=requestAnimationFrame(()=>{sr=0; const y=Math.min(scrollY,H); cv.style.transform='translate3d(0,'+(y*.24).toFixed(1)+'px,0)'; cv.style.opacity=(1-y/H*.65).toFixed(3)})},{passive:true});
     new IntersectionObserver(es=>{vis=es[0].isIntersecting; if(vis&&!raf){last=0;raf=requestAnimationFrame(loop)}}).observe(host);
-    return{at:()=>P,start:()=>{go=true}};
+    return{at:()=>P,start:()=>{if(go)return; go=true; const n=performance.getEntriesByType('navigation')[0]; lead=Math.max(0,Math.min(9,5.7+(performance.now()-(n&&n.activationStart||0))/1000))}};
   })();
   // opening: a ring of light on a star chart. Eight founders pass through it, it closes into the O of the logo, then travels out to become the ring of the black hole.
   // The chart starts seen from above and keeps tilting until it lies edge on, and that line of light opens into the disc
