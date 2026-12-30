@@ -15,14 +15,14 @@
 <meta property="og:title" content="Launch videos for tech companies and startups | ORGN Media">
 <meta property="og:description" content="Launch videos by ORGN: scripted and storyboarded launch films, product demos and carousels for tech companies, published on launch day.">
 <meta property="og:url" content="https://www.orgnmedia.co/launch-videos">
-<meta property="og:image" content="https://www.orgnmedia.co/assets/og.jpg">
+<meta property="og:image" content="https://www.orgnmedia.co/assets/og-launch-videos.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:image:alt" content="ORGN Media">
+<meta property="og:image:alt" content="Launch videos by ORGN Media: a rocket rising over the horizon">
 <meta name="twitter:title" content="Launch videos for tech companies and startups | ORGN Media">
 <meta name="twitter:description" content="Launch videos by ORGN: scripted and storyboarded launch films, product demos and carousels for tech companies, published on launch day.">
-<meta name="twitter:image" content="https://www.orgnmedia.co/assets/og.jpg">
+<meta name="twitter:image" content="https://www.orgnmedia.co/assets/og-launch-videos.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.orgnmedia.co/#org","name":"ORGN Media","url":"https://www.orgnmedia.co/","logo":"https://www.orgnmedia.co/assets/favicon-black.png","sameAs":["https://www.instagram.com/orgn.media/"],"description":"Media partner for tech companies and VCs: curated content, podcasts and launch videos."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ORGN Media","item":"https://www.orgnmedia.co/"},{"@type":"ListItem","position":2,"name":"Launch videos","item":"https://www.orgnmedia.co/launch-videos"}]},{"@type":"Service","name":"Launch videos","serviceType":"Launch video production","description":"Launch videos by ORGN: scripted and storyboarded launch films, product demos and carousels for tech companies, published on launch day.","url":"https://www.orgnmedia.co/launch-videos","provider":{"@id":"https://www.orgnmedia.co/#org"}}]}</script>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -122,23 +122,10 @@ h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.04em;line-h
 .hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
 .hero video.ready{opacity:1}
-.hero .wake{position:absolute;inset:0;display:block;width:100%;height:100%;color:#f4f4f2}
 .hero{background:radial-gradient(60% 55% at 70% 40%,#11161d,transparent 70%),radial-gradient(45% 50% at 15% 80%,#0c1014,transparent 70%),var(--night)}
-.bp{position:absolute;inset:0;overflow:hidden;background:#000}
-.bp-move{position:absolute;inset:-5%;container-type:size;animation:bpdrift 44s ease-in-out infinite alternate;will-change:transform}
-.bp-art{position:absolute;left:50%;top:50%;width:100%;width:max(100cqw,100cqh*1672/941);aspect-ratio:1672/941;opacity:.55;transform:translate(-50%,-50%);animation:bpin 1.8s ease both}
-.bp-art img{position:absolute;max-width:none;height:auto}
-.bp-base{left:0;top:0;width:100%}
-.gear{animation:gturn 150s linear infinite;will-change:transform}
-.gear.g1{left:-7.416%;top:-16.897%;width:36.124%}
-.gear.g2{left:75.060%;top:66.206%;width:30.981%;animation-duration:219s;animation-direction:reverse}
-.bp-spot{position:absolute;left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(closest-side,#7c7c7c 0,#4a4a4a 35%,#000 100%);mix-blend-mode:color-dodge;opacity:0;transition:opacity 1.6s ease;will-change:transform;pointer-events:none}
-.bp-spot.on{opacity:1}
-@keyframes bpdrift{from{transform:translate3d(-1.4%,-1%,0) scale(1)}to{transform:translate3d(1.4%,1.2%,0) scale(1.06)}}
-@keyframes bpin{from{opacity:0}}
-@keyframes gturn{to{transform:rotate(360deg)}}
-@media (max-width:700px){.bp-art{left:auto;right:-4%;transform:translateY(-50%)}.bp-spot{width:600px;height:600px;margin:-300px 0 0 -300px}}
-@media (prefers-reduced-motion:reduce){.bp-move,.bp-art,.gear{animation:none}}
+.sp{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.1s ease}
+.sp.on{opacity:1}
+.hero.sub-hero .shade{background:linear-gradient(180deg,rgba(3,5,6,.5),rgba(3,5,6,0) 22%)}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,5,6,.55) 0%,rgba(3,5,6,0) 26%,rgba(3,5,6,0) 62%,rgba(3,5,6,.85) 100%),linear-gradient(90deg,rgba(3,5,6,.45),transparent 55%)}
 .hero .grain{position:absolute;inset:0;opacity:.14;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero .rail{height:100%}
@@ -461,6 +448,7 @@ footer nav a:active{transform:none}
 .pl video{width:100%;height:100%;object-fit:cover}
 .sub-hero .reel-pl{position:relative;flex:none;width:min(100%,560px);aspect-ratio:16/9;align-self:center;overflow:hidden;border-radius:16px;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 80px -30px rgba(0,0,0,.9);animation:rise 1s .2s var(--spring) both}
 .sub-hero .reel-pl video{position:static;opacity:1;transition:none;width:100%;height:100%;object-fit:cover}
+@media (min-width:900px){.sub-hero .hero-in{padding-bottom:132px}}
 .reel-pl .wp{position:absolute;left:12px;top:12px}
 .pgrid{display:grid;gap:12px;padding:0 12px}
 .pcard{display:flex;flex-direction:column;min-height:230px;padding:26px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-card);transition:transform .7s var(--spring)}
@@ -625,7 +613,7 @@ footer nav a:active{transform:none}
 </div>
 
 <header class="hero sub-hero dark" id="top">
-  <div class="bp" aria-hidden="true"><div class="bp-move"><div class="bp-art"><img class="bp-base" src="assets/hero-blueprint.webp" alt="" width="1672" height="941" fetchpriority="high"><img class="gear g1" src="assets/gear-1.webp" srcset="assets/gear-1-s.webp 320w, assets/gear-1.webp 604w" sizes="(max-width:700px) 300px, 36vw" alt="" width="604" height="604"><img class="gear g2" src="assets/gear-2.webp" srcset="assets/gear-2-s.webp 280w, assets/gear-2.webp 518w" sizes="(max-width:700px) 260px, 31vw" alt="" width="518" height="518"><div class="bp-spot"></div></div></div></div>
+  <canvas class="sp" data-scene="launch" aria-hidden="true"></canvas>
   <div class="shade"></div><div class="grain"></div>
 
   <div class="nav"><div class="rail"><div class="nav-in" style="padding:0 12px">
@@ -723,7 +711,7 @@ footer nav a:active{transform:none}
           <div><h4>Socials</h4><a href="https://www.instagram.com/orgn.media/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/orgn-media/" target="_blank" rel="noopener">LinkedIn</a></div>
         </nav>
       </div>
-      <div class="legal"><span>© 2026 ORGN Media. All rights reserved.</span>
+      <div class="legal"><span>© <span id="yr">2026</span> ORGN Media. All rights reserved.</span>
         <span class="soc"><a href="https://www.instagram.com/orgn.media/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="14" height="14" rx="4"/><circle cx="9" cy="9" r="3.2"/><circle cx="13" cy="5" r=".6" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/company/orgn-media/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="14" height="14" rx="3"/><path d="M5.800 8v4.700M8.600 12.700V8M8.600 10.200c0-1.300.9-2.200 2-2.200s1.800.8 1.800 2.100v2.600" stroke-linecap="round"/><circle cx="5.800" cy="5.600" r=".6" fill="currentColor"/></svg></a></span>
       </div>
     </footer>
@@ -731,88 +719,11 @@ footer nav a:active{transform:none}
 </section>
 
 
+<script src="assets/space.js?1" defer></script>
 <script>
 (()=>{
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  // hero background: blueprint with turning gears and a roaming light that follows the pointer
-  (()=>{
-    const host=document.querySelector('.hero'), spot=host&&host.querySelector('.bp-spot'); if(!spot)return;
-    const box=spot.parentElement; let W=0,H=0,x=0,y=0,px=0,py=0,pt=-1e9,raf=0,vis=true,init=false;
-    const size=()=>{W=box.offsetWidth; H=box.offsetHeight};
-    const put=()=>{spot.style.transform='translate3d('+x+'px,'+y+'px,0)'};
-    const auto=t=>[W*(.5+.36*Math.sin(t*.00017)), H*(.48+.3*Math.sin(t*.00023+1.3))];
-    const tick=t=>{raf=0; if(!vis)return;
-      let [tx,ty]=auto(t); if(t-pt<2600){tx=px;ty=py}
-      if(!init){x=tx;y=ty;init=true}
-      x+=(tx-x)*.045; y+=(ty-y)*.045; put(); raf=requestAnimationFrame(tick)};
-    host.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return; const r=box.getBoundingClientRect(), k=W/r.width; px=(e.clientX-r.left)*k; py=(e.clientY-r.top)*k; pt=performance.now()},{passive:true});
-    size(); addEventListener('resize',size,{passive:true});
-    if(still){x=W*.68;y=H*.42;put();spot.classList.add('on');return}
-    new IntersectionObserver(es=>{vis=es[0].isIntersecting; if(vis&&!raf)raf=requestAnimationFrame(tick)}).observe(host);
-    spot.classList.add('on');
-  })();
-  // ASCII wake (unused) (ambient glyph scatter, pointer leaves a decaying trail)
-  (()=>{
-    const host=document.querySelector('.hero'), cv=host&&host.querySelector('.wake'); if(!cv)return;
-    const ctx=cv.getContext('2d'); if(!ctx)return;
-    const RAMP=' .:-=+*#%@', CELL=12, fg=getComputedStyle(cv).color;
-    const mono=getComputedStyle(document.documentElement).getPropertyValue('--mono')||'ui-monospace, monospace';
-    const prng=seed=>{let a=seed>>>0;return()=>{a|=0;a=(a+0x6d2b79f5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}};
-    let W=0,H=0,cols=0,rows=0,heat=new Float32Array(0),rate=new Float32Array(0),amb=new Float32Array(0),raf=0,last=0,visible=true;
-    const ptr={x:-1,y:-1,t:0,has:false};
-    const resize=()=>{
-      const dpr=Math.min(devicePixelRatio||1,2), r=cv.getBoundingClientRect(); W=r.width; H=r.height;
-      cv.width=Math.max(1,Math.round(W*dpr)); cv.height=Math.max(1,Math.round(H*dpr));
-      ctx.setTransform(dpr,0,0,dpr,0,0); ctx.font=(CELL*.85)+'px '+mono; ctx.textAlign='center'; ctx.textBaseline='middle';
-      cols=Math.max(1,Math.ceil(W/CELL)); rows=Math.max(1,Math.ceil(H/CELL));
-      const n=cols*rows; heat=new Float32Array(n); rate=new Float32Array(n).fill(1.4); amb=new Float32Array(n);
-      const rand=prng(0xa53f9c1^(cols*71+rows));
-      for(let i=0;i<n;i++) if(rand()<.035) amb[i]=.08+rand()*.14;
-    };
-    const draw=()=>{
-      ctx.clearRect(0,0,W,H); ctx.fillStyle=fg;
-      for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){
-        const i=gy*cols+gx, lum=Math.max(amb[i],heat[i]); if(lum<=.03)continue;
-        const ch=RAMP[Math.min(RAMP.length-1,Math.floor(lum*(RAMP.length-1)))]; if(ch===' ')continue;
-        ctx.globalAlpha=Math.min(1,.15+lum*.85); ctx.fillText(ch,gx*CELL+CELL/2,gy*CELL+CELL/2);
-      }
-      ctx.globalAlpha=1;
-    };
-    const stamp=(px,py,rad,decay)=>{
-      const cx=px/CELL, cy=py/CELL, r=Math.max(.6,rad);
-      const x0=Math.max(0,Math.floor(cx-r)), x1=Math.min(cols-1,Math.ceil(cx+r)), y0=Math.max(0,Math.floor(cy-r)), y1=Math.min(rows-1,Math.ceil(cy+r));
-      for(let gy=y0;gy<=y1;gy++)for(let gx=x0;gx<=x1;gx++){
-        const d=Math.hypot(gx+.5-cx,gy+.5-cy); if(d>r)continue;
-        const f=1-d/r, i=gy*cols+gx; if(f>heat[i]){heat[i]=f;rate[i]=decay;}
-      }
-    };
-    const move=e=>{
-      const b=cv.getBoundingClientRect(), x=e.clientX-b.left, y=e.clientY-b.top, now=performance.now();
-      if(ptr.has){
-        const dx=x-ptr.x, dy=y-ptr.y, dist=Math.hypot(dx,dy), speed=dist/Math.max(1,now-ptr.t);
-        const rad=Math.max(.6,Math.min(2.6,2.4/(1+speed*1.6))), decay=Math.max(.8,Math.min(4.5,1+speed*3.2));
-        const steps=Math.max(1,Math.ceil(dist/(CELL*.5)));
-        for(let k=1;k<=steps;k++){const t=k/steps;stamp(ptr.x+dx*t,ptr.y+dy*t,rad,decay);}
-      } else stamp(x,y,1.4,1.4);
-      ptr.x=x; ptr.y=y; ptr.t=now; ptr.has=true;
-    };
-    const loop=now=>{
-      const dt=last?Math.min(64,now-last)/1000:1/60; last=now;
-      for(let i=0;i<heat.length;i++) if(heat[i]>0){heat[i]-=rate[i]*dt; if(heat[i]<0)heat[i]=0;}
-      draw(); raf=requestAnimationFrame(loop);
-    };
-    resize();
-    if(still) draw();
-    else{
-      // listen on the whole hero: the canvas sits under the headline and buttons
-      host.addEventListener('pointermove',move,{passive:true});
-      host.addEventListener('pointerleave',()=>{ptr.has=false});
-      new IntersectionObserver(([e])=>{visible=e.isIntersecting; cancelAnimationFrame(raf); last=0; if(visible)raf=requestAnimationFrame(loop);}).observe(host);
-    }
-    let rt=0; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{resize();if(still)draw();},150)});
-    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{if(still)draw();});
-  })();
-
+  {const y=document.getElementById('yr'); if(y)y.textContent=Math.max(2026,new Date().getFullYear())}
   // floating nav after the hero
   const pill=document.getElementById('pill'), hero=document.querySelector('.hero');
   new IntersectionObserver(([e])=>pill.classList.toggle('on',!e.isIntersecting),{rootMargin:'-120px 0px 0px 0px'}).observe(hero);
