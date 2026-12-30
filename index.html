@@ -640,17 +640,55 @@ footer nav a:active{transform:none}
   .mos .tri.swipe .t{flex:none;width:66%;scroll-snap-align:start}
 }
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
-::view-transition-old(root){animation:vt-out .26s ease both}
-::view-transition-new(root){animation:vt-in .5s cubic-bezier(.2,.8,.2,1) both}
-@keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+/* between pages: the old page is pulled into the ring of the next one, and the ring passes over us */
+::view-transition{background:#010203}
+::view-transition-old(root),::view-transition-new(root){transform-origin:var(--wx,50%) var(--wy,45%);mix-blend-mode:normal}
+::view-transition-old(root){animation:warp-out .25s cubic-bezier(.45,0,.9,.55) both}
+::view-transition-new(root){animation:warp-in .28s .2s cubic-bezier(.2,.7,.3,1) both}
+::view-transition-group(warp){animation:none}
+::view-transition-old(warp){display:none}
+::view-transition-new(warp){animation:warp-ring .47s cubic-bezier(.5,.05,.75,.6) both}
+@keyframes warp-out{30%{opacity:1}92%{opacity:0}to{opacity:0;transform:scale(1.8)}}
+@keyframes warp-in{from{opacity:0;transform:scale(1.045)}}
+@keyframes warp-ring{0%{opacity:0;transform:scale(.1)}22%{opacity:1}65%{opacity:.85}to{opacity:0;transform:scale(6)}}
+.warp{position:fixed;z-index:99;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:1.5px solid #fff1df;box-shadow:0 0 26px 2px rgba(255,196,146,.55),inset 0 0 26px 2px rgba(255,196,146,.35);pointer-events:none;view-transition-name:warp}
+
+/* where a white section meets space: the lit edge of a world */
+.limb{position:absolute;left:0;bottom:-1px;width:100%;height:var(--limb);display:block;pointer-events:none;color:var(--paper);z-index:1;overflow:hidden}
+.limb.dn{bottom:auto;top:-1px;transform:scaleY(-1)}
+:root{--limb:clamp(64px,8.4vw,132px)}
+.cta{position:relative}
+.cta .limb~.rail{padding-top:calc(var(--limb) + 28px)}
+.cta-card .say{max-width:33em;margin:0 auto 30px;font-size:16px;line-height:1.55;color:var(--snow-70);text-wrap:balance}
+.cta-card.has-cal h2{margin-bottom:12px}
+.cta-card .mail{max-width:none;margin:18px 0 2px;font-size:14px;line-height:1.5;color:var(--snow-50)}
+.cta-card .mail a{color:var(--snow);text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px;border-radius:3px;transition:opacity .25s}
+.cta-card .mail a:hover{opacity:.7}.cta-card .mail a:active{opacity:.5}
+.services{position:relative;padding-top:calc(var(--sec)*.6 + var(--limb))}
+.dawn{position:absolute;left:0;right:0;top:0;height:var(--limb);background:#010203}
+.proof{padding-bottom:calc(var(--sec)*.45 + var(--limb))}
+.proof .rail{padding-top:calc(var(--sec)*.5 + var(--limb))}
 </style>
+<script>
+/* aim the page change at the ring of the page that is opening */
+addEventListener('pagereveal',function(e){var t=e.viewTransition;if(!t)return;var r=document.documentElement,a=document.querySelector('.sub-hero .plan,.sub-hero .reel-pl,.sub-hero .toc'),w=innerWidth,h=innerHeight,x=w/2,y=h*.45,b;
+if(scrollY<80&&!location.hash){if(a){b=a.getBoundingClientRect();if(b.width){x=b.left+b.width/2;y=Math.min(b.top+b.height/2,h*.8)}}else if(!document.querySelector('.sub-hero')){x=w*(w>900?.81:.5);y=h*(w>900?.38:.2)}}
+r.style.setProperty('--wx',x+'px');r.style.setProperty('--wy',y+'px');var i=document.createElement('i');i.className='warp';i.style.left=x+'px';i.style.top=y+'px';r.appendChild(i);
+var end=function(){i.remove()};t.finished.then(end,end)});
+</script>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/delphi*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <div class="open" id="open" aria-hidden="true"><canvas class="o-c"></canvas><svg class="o-s"><defs><linearGradient id="om1" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".38" stop-color="#fafbfc"/><stop offset="1" stop-color="#bbbfc6"/></linearGradient></defs><circle class="o-r" fill="none"/><circle class="o-m" fill="none" stroke="url(#om1)"/></svg><div class="o-p"><i></i></div><svg class="o-l" viewBox="0 0 611 579"><defs><linearGradient id="om2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".38" stop-color="#fafbfc"/><stop offset="1" stop-color="#bbbfc6"/></linearGradient></defs><g id="olg" fill="url(#om2)" fill-rule="evenodd"><path d="M261.9 406A131 131 0 1 0 268.2 438H142.5V480.5H205.6A74.5 78.5 0 1 1 201.2 406Z"/><path d="M288.5 3H379A83 83 0 0 1 404.5 165L477 258.5H405.5L345 167V574.5H288.5ZM345 48.2V121.6H371.2A36.7 36.7 0 0 0 371.2 48.2Z"/><path d="M554.5 4H611V574.5H554.5L467.5 416V574.5H410.5V320H467.5L554.5 476Z"/></g></svg></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lb-w" x1="0" x2="1"><stop offset="0" stop-color="#ffb37a" stop-opacity="0"/><stop offset=".5" stop-color="#ffc492"/><stop offset="1" stop-color="#ffb37a" stop-opacity="0"/></linearGradient>
+    <linearGradient id="lb-l" x1="0" x2="1"><stop offset=".04" stop-color="#ffe6cc" stop-opacity="0"/><stop offset=".5" stop-color="#fffaf2"/><stop offset=".96" stop-color="#ffe6cc" stop-opacity="0"/></linearGradient>
+    <filter id="lb-a" filterUnits="userSpaceOnUse" x="-60" y="-80" width="1560" height="300"><feGaussianBlur stdDeviation="26 15"/></filter>
+    <filter id="lb-b" filterUnits="userSpaceOnUse" x="-60" y="-80" width="1560" height="300"><feGaussianBlur stdDeviation="8 4"/></filter>
+  </defs>
+  <symbol id="limb" viewBox="0 0 1440 120" preserveAspectRatio="none"><g fill="none" stroke="url(#lb-w)"><path d="M-20 118Q720 20 1460 118" stroke-width="34" opacity=".34" filter="url(#lb-a)"/><path d="M-20 118Q720 20 1460 118" stroke-width="9" opacity=".62" filter="url(#lb-b)"/></g><path d="M-20 118Q720 20 1460 118V122H-20Z" fill="currentColor"/><path d="M-20 118Q720 20 1460 118" fill="none" stroke="url(#lb-l)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="chev" viewBox="0 0 12 12"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="eye" viewBox="0 0 16 16"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="currentColor"/></symbol>
   <symbol id="heart" viewBox="0 0 16 16"><path d="M8 13.5S2 10 2 6.2A3.2 3.2 0 0 1 8 4.700a3.200 3.200 0 0 1 6 1.500C14 10 8 13.500 8 13.500Z" fill="currentColor"/></symbol>
@@ -705,6 +743,7 @@ footer nav a:active{transform:none}
 
 <main>
 <section class="services" id="services">
+  <div class="dawn" aria-hidden="true"><svg class="limb " aria-hidden="true"><use href="#limb"/></svg></div>
   <div class="rail">
     <div class="sec-head rv">
       <div><span class="label">What we do</span><h2>Media is the new moat.</h2></div>
@@ -752,6 +791,7 @@ footer nav a:active{transform:none}
 
 <section class="proof dark" id="proof">
   <canvas class="sp" data-scene="milky" aria-hidden="true"></canvas>
+  <svg class="limb dn" aria-hidden="true"><use href="#limb"/></svg><svg class="limb " aria-hidden="true"><use href="#limb"/></svg>
   <div class="rail">
     <span class="label rv">The proof</span>
     <h2 class="rv">Curated Content.</h2>
@@ -1088,12 +1128,15 @@ footer nav a:active{transform:none}
 </main>
 
 <section class="cta dark" id="book">
+  <svg class="limb dn" aria-hidden="true"><use href="#limb"/></svg>
   <div class="rail">
     <div class="cta-card has-cal rv">
       <canvas class="hz" aria-hidden="true"></canvas>
       <img class="chrome" src="assets/orgn-white.webp" alt="ORGN">
       <h2>Work With Us</h2>
+      <p class="say">A 30-minute call to understand your company and your goals. We’ll go through who you need to reach, what you already have, and what we’d make first.</p>
       <div class="cal" id="my-cal-inline-30min"><span class="cal-wait">Loading the calendar…</span></div>
+      <p class="mail">Prefer email? <a href="mailto:arhum@orgnmedia.co">arhum@orgnmedia.co</a></p>
     </div>
 
     <footer>
