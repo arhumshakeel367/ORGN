@@ -96,6 +96,27 @@ h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.04em;line-h
 .pill .links a{padding:9px 11px}
 .pill .links a::before{background:rgba(10,10,10,.06);box-shadow:0 0 0 1px rgba(10,10,10,.12) inset}
 .pill .btn{padding:9px 12px 9px 14px;font-size:13px}
+/* services menu */
+.dd{position:relative}
+.dd>a{display:inline-flex;align-items:center;gap:5px}
+.dd>a svg{width:11px;height:11px;margin-right:-3px;opacity:.65;transform:rotate(90deg);transition:transform .45s var(--spring),opacity .3s}
+.dd.on>a svg{transform:rotate(-90deg);opacity:1}
+.ddm{position:absolute;left:50%;top:100%;z-index:5;padding-top:10px;transform:translate(-50%,-6px) scale(.98);transform-origin:50% 0;opacity:0;visibility:hidden;transition:transform .45s var(--spring),opacity .2s ease,visibility 0s .2s}
+.dd.on .ddm{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .45s var(--spring),opacity .2s ease,visibility 0s}
+.ddp{width:212px;padding:6px;border-radius:16px;background:linear-gradient(180deg,rgba(26,27,30,.97),rgba(14,15,17,.97));box-shadow:0 0 0 1px rgba(255,255,255,.11) inset,0 30px 60px -24px rgba(0,0,0,.85),0 10px 24px -12px rgba(0,0,0,.6);color:#f4f4f2}
+.links .ddp a{display:flex;align-items:center;justify-content:space-between;padding:13px 12px;border-radius:10px;opacity:.86;transition:opacity .25s,transform .35s var(--spring)}
+.links .ddp a::before{background:rgba(255,255,255,.075);box-shadow:none;transition:opacity .2s ease}
+.links .ddp a:hover,.links .ddp a:focus-visible,.links .ddp a[aria-current]{opacity:1;transform:none}
+.links .ddp a:active{transform:scale(.985)}
+.links .ddp svg{width:12px;height:12px;opacity:0;transform:translateX(-5px);transition:opacity .25s,transform .4s var(--spring)}
+.links .ddp a:hover svg,.links .ddp a:focus-visible svg{opacity:.7;transform:none}
+.links .ddp a[aria-current]::after{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
+.links .ddp a[aria-current] svg{display:none}
+.pill .ddm{padding-top:14px}
+.pill .ddp{background:rgba(253,253,252,.985);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 30px 60px -26px rgba(0,0,0,.4),0 8px 20px -10px rgba(0,0,0,.18)}
+.pill .links .ddp a{padding:12px}
+.pill .links .ddp a::before{background:rgba(10,10,10,.055);box-shadow:none}
+@media (prefers-reduced-motion:reduce){.ddm,.dd>a svg,.links .ddp svg{transition:none}}
 
 /* hero */
 .hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden}
@@ -577,7 +598,7 @@ footer nav a:active{transform:none}
 
 <div class="pill" id="pill">
   <a class="brand" href="/" aria-label="ORGN home"><img src="assets/orgn-black.webp" alt="ORGN"></a>
-  <nav class="links" aria-label="Sections"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#case-studies">Case studies</a><a href="/#faq">FAQ</a></nav>
+  <nav class="links" aria-label="Sections"><div class="dd"><a href="/#services" aria-haspopup="true" aria-expanded="false">Services<svg aria-hidden="true"><use href="#chev"/></svg></a><div class="ddm"><div class="ddp"><a href="curated-content.html">Curated content<svg aria-hidden="true"><use href="#chev"/></svg></a><a href="podcasting.html">Podcasting<svg aria-hidden="true"><use href="#chev"/></svg></a><a href="launch-videos.html">Launch videos<svg aria-hidden="true"><use href="#chev"/></svg></a></div></div></div><a href="/#work">Work</a><a href="/#case-studies">Case studies</a><a href="/#faq">FAQ</a></nav>
   <a class="btn b-dark" href="#book">Book a call <svg><use href="#chev"/></svg></a>
   <button class="mbtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
 </div>
@@ -596,7 +617,7 @@ footer nav a:active{transform:none}
 
   <div class="nav"><div class="rail"><div class="nav-in" style="padding:0 12px">
     <a class="brand" href="/" aria-label="ORGN home"><img src="assets/orgn-white.webp" alt="ORGN"></a>
-    <nav class="links" aria-label="Primary"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#case-studies">Case studies</a><a href="/#faq">FAQ</a></nav>
+    <nav class="links" aria-label="Primary"><div class="dd"><a href="/#services" aria-haspopup="true" aria-expanded="false">Services<svg aria-hidden="true"><use href="#chev"/></svg></a><div class="ddm"><div class="ddp"><a href="curated-content.html">Curated content<svg aria-hidden="true"><use href="#chev"/></svg></a><a href="podcasting.html">Podcasting<svg aria-hidden="true"><use href="#chev"/></svg></a><a href="launch-videos.html">Launch videos<svg aria-hidden="true"><use href="#chev"/></svg></a></div></div></div><a href="/#work">Work</a><a href="/#case-studies">Case studies</a><a href="/#faq">FAQ</a></nav>
     <a class="btn b-light" href="#book">Book a call <svg><use href="#chev"/></svg></a>
     <button class="mbtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
   </div></div></div>
@@ -1048,6 +1069,27 @@ footer nav a:active{transform:none}
   if('IntersectionObserver' in window) new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();load()}},{rootMargin:'900px'}).observe(box);
   else load();
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href$="#book"]'); if(a)load()});
+})();
+</script>
+<script>
+(()=>{
+  // services menu: opens on hover, on a tap, or with the arrow keys; Escape closes it
+  document.querySelectorAll('.dd').forEach(d=>{
+    const t=d.querySelector('a'), I=[...d.querySelectorAll('.ddp a')]; let off=0;
+    const set=o=>{clearTimeout(off); d.classList.toggle('on',o); t.setAttribute('aria-expanded',o)};
+    d.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')set(true)});
+    d.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){clearTimeout(off);off=setTimeout(()=>set(false),140)}});
+    let touch=false; t.addEventListener('pointerdown',e=>{touch=e.pointerType!=='mouse'});
+    t.addEventListener('click',e=>{if(touch&&!d.classList.contains('on')){e.preventDefault();set(true)}else set(false); touch=false});
+    d.addEventListener('focusout',e=>{if(!d.contains(e.relatedTarget)&&!d.matches(':hover'))set(false)});
+    d.addEventListener('keydown',e=>{const i=I.indexOf(document.activeElement), k=e.key;
+      if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();e.stopPropagation();const open=d.classList.contains('on');set(true);const n=i<0?(k==='ArrowDown'?0:I.length-1):(i+(k==='ArrowDown'?1:-1)+I.length)%I.length;open?I[n].focus():requestAnimationFrame(()=>I[n].focus())}
+      else if(k==='Escape'&&d.classList.contains('on')){e.preventDefault();t.focus();set(false)}
+      else if((k==='Home'||k==='End')&&i>=0){e.preventDefault();I[k==='Home'?0:I.length-1].focus()}});
+    addEventListener('pointerdown',e=>{if(!d.contains(e.target))set(false)},{passive:true});
+    // the mouse can also be resting on it when the arrow keys are pressed
+    addEventListener('keydown',e=>{if((e.key==='ArrowDown'||e.key==='ArrowUp')&&d.matches(':hover')&&!d.contains(document.activeElement)){e.preventDefault();set(true);I[e.key==='ArrowDown'?0:I.length-1].focus()}});
+  });
 })();
 </script>
 <script>
