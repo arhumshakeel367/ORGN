@@ -10,6 +10,13 @@
 <link rel="icon" href="assets/favicon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://www.orgnmedia.co/">
+<script>
+/* the opening plays on a fresh visit or a reload, not when coming back from another page of the site */
+(function(){var d=document.documentElement,n=(performance.getEntriesByType('navigation')[0]||{}).type,r=document.referrer;d.classList.add('js');
+if(n==='back_forward'||location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches||(n!=='reload'&&r.indexOf(location.origin+'/')===0))return;
+d.classList.add('opening');setTimeout(function(){d.classList.remove('opening');d.classList.add('opened')},9000)})();
+</script>
+<link rel="preload" as="image" href="assets/opening.webp" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ORGN Media">
 <meta property="og:title" content="ORGN Media | Media partners for tech companies and VCs">
@@ -127,9 +134,24 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 @media (min-width:783px){.hero h1{font-size:clamp(36px,4.6vw,58px)}}
 .hero .sub{max-width:320px;text-wrap:balance;font-size:17px;line-height:1.5;color:rgba(244,244,242,.92);text-shadow:0 1px 2px rgba(0,0,0,.6),0 0 24px rgba(0,0,0,.5)}
 .hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px}
-.hero .left>*{animation:rise 1s .45s var(--spring) both}
-.hero .left>*:nth-child(2){animation-delay:.55s}
-.hero .sub{animation:rise 1s .65s var(--spring) both}
+/* the headline sharpens a word at a time, drifting in from the side of the hole */
+.hero h1 .w{display:inline-block}
+.js .hero h1 .w,.js .hero .ctas,.js .hero .sub{opacity:0}
+.opened .hero h1 .w,.opened .hero .ctas,.opened .hero .sub{animation:focus .75s calc(.05s + var(--i,0)*.07s) cubic-bezier(.22,.8,.3,1) both}
+.opened .hero .ctas{--i:8}.opened .hero .sub{--i:10}
+.opening .hero .nav{opacity:0}.opening .hero .bk{animation:none;opacity:0}
+.opened .hero .bk{animation:rise 1s .9s var(--spring) both}
+.hero .nav{transition:opacity .9s ease}
+@keyframes focus{from{opacity:0;filter:blur(12px);transform:translate3d(18px,0,0)}to{opacity:1;filter:none;transform:none}}
+.open{position:fixed;inset:0;z-index:200;pointer-events:none;display:none;transition:opacity .3s ease}
+.opening .open,.opened .open{display:block}
+.open.off{opacity:0}
+.open svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.o-p{position:absolute;left:50%;top:50%;border-radius:50%;overflow:hidden;opacity:0}
+.o-p i{display:block;width:800%;height:100%;background-size:100% 100%}
+.open .o-l{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;-webkit-mask-image:linear-gradient(100deg,#000 calc(var(--m,0%) - 26%),transparent var(--m,0%));mask-image:linear-gradient(100deg,#000 calc(var(--m,0%) - 26%),transparent var(--m,0%))}
+.opening body{background:#010203}
+@media (prefers-reduced-motion:reduce){.js .hero h1 .w,.js .hero .ctas,.js .hero .sub{opacity:1!important;animation:none!important;filter:none}}
 .hero>canvas.hole{position:absolute;inset:0;display:block;width:100%;height:100%;will-change:transform,opacity}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .strip{position:absolute;left:0;right:0;bottom:32px;z-index:2}
@@ -587,6 +609,7 @@ footer nav a:active{transform:none}
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/delphi*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
+<div class="open" id="open" aria-hidden="true"><svg><circle class="o-r" fill="none"/></svg><div class="o-p"><i></i></div><svg class="o-l" viewBox="0 0 611 579"><g fill="#fff" fill-rule="evenodd"><path d="M261.9 406A131 131 0 1 0 268.2 438H142.5V480.5H205.6A74.5 78.5 0 1 1 201.2 406Z"/><path d="M288.5 3H379A83 83 0 0 1 404.5 165L477 258.5H405.5L345 167V574.5H288.5ZM345 48.2V121.6H371.2A36.7 36.7 0 0 0 371.2 48.2Z"/><path d="M554.5 4H611V574.5H554.5L467.5 416V574.5H410.5V320H467.5L554.5 476Z"/></g></svg></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="chev" viewBox="0 0 12 12"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -626,7 +649,7 @@ footer nav a:active{transform:none}
 
   <div class="rail"><div class="hero-in">
     <div class="left">
-      <h1>Media partners for tech companies and VCs</h1>
+      <h1><span class="w" style="--i:0">Media</span> <span class="w" style="--i:1">partners</span> <span class="w" style="--i:2">for</span> <span class="w" style="--i:3">tech</span> <span class="w" style="--i:4">companies</span> <span class="w" style="--i:5">and</span> <span class="w" style="--i:6">VCs</span></h1>
       <div class="ctas">
         <a class="btn b-light" href="#book">Book a call <svg><use href="#chev"/></svg></a>
         <a class="btn b-text" href="#case-studies">View our work</a>
@@ -1060,29 +1083,37 @@ footer nav a:active{transform:none}
 (()=>{
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   // hero background: a black hole. Light paths are solved once on load into a small table, then every pixel just looks its path up
-  (()=>{
-    const cv=document.querySelector('canvas.hole'), host=cv&&cv.parentElement; if(!cv)return;
-    const gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'}); if(!gl)return;
+  const hole=(()=>{
+    const cv=document.querySelector('canvas.hole'), host=cv&&cv.parentElement; if(!cv)return null;
+    const gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'}); if(!gl)return null;
     const VS=`#version 300 es
 in vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
-    const FS=`#version 300 es
-precision highp float;precision highp sampler2D;
-uniform vec2 R,C;uniform float S,T,I,Z,L,G,W,D,A;uniform sampler2D U,F,N;out vec4 o;
-const float RC=30.,BC=2.598076,BM=26.,IN=2.7,OUT=9.6;
+    const HEAD=`#version 300 es
+precision highp float;precision highp sampler2D;out vec4 o;
+`;
+    const FS=HEAD+`uniform vec2 R,C;uniform float S,T,I,Z,L,G,W,D,A,E,Q;uniform sampler2D U,F,N,B1,B2;
+const float RC=30.,BC=2.598076,BM=26.,IN=2.75,OUT=9.4;
 float row(float b){float d=b-BC;return .5+.5*sign(d)*pow(abs(d)/(d<0.?BC:BM-BC),.4);}
 float h1(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
-// one crossing of the disc: thin rings of warm gas, sheared by their own rotation
-vec4 disc(float u,vec3 q,float w){
-  float r=1./max(u,.001);if(u<=0.||r<IN*.9||r>OUT)return vec4(0.);
-  float th=atan(q.x,q.z)/6.2831853,om=1.1*pow(IN/r,1.5),x=(r-IN)/(OUT-IN),l=clamp(log2(w*34.+.001),0.,6.);
-  float f=0.;
-  for(int k=0;k<2;k++){float ph=fract(T*.02+float(k)*.5),wt=1.-abs(2.*ph-1.),t=th-om*(ph-.5)*3.;
-    f+=wt*(.62*textureLod(N,vec2(t,r*.10+float(k)*.37),l).r+.38*textureLod(N,vec2(t*2.,r*.27+.2),l).r);}
-  float body=smoothstep(0.,.05,x)*pow(1.-clamp(x,0.,1.),1.7);
-  float g=body*(.2+1.25*smoothstep(.28,.8,f));
-  float lit=smoothstep(0.,.16,L*1.16-abs(th)*2.);
-  vec3 c=mix(vec3(1.,.93,.84),vec3(1.,.66,.40),smoothstep(0.,.75,x));
-  return vec4(c*g*lit*(1.5-.95*x),clamp(g*1.5,0.,.94)*lit);
+// one crossing of the disc: gas in broken streaks, drawn out by an inside that turns faster than the outside
+vec4 disc(float u,vec3 q,vec3 e,float w){
+  float r=1./max(u,.001);if(u<=0.||r<IN||r>OUT)return vec4(0.);
+  float th=atan(q.x,q.z)/6.2831853,om=pow(IN/r,1.5),l=clamp(log2(w*40.+.001),0.,6.),f=0.,n=0.;
+  for(int k=0;k<2;k++){
+    float ph=fract(T*.055+float(k)*.5),wt=1.-abs(2.*ph-1.),t=th-T*.012-om*(ph-.5)*.85+.13*log(r)+float(k)*.31;
+    f+=wt*textureLod(N,vec2(t,r*.115+float(k)*.43),l).r;
+    n+=wt*textureLod(N,vec2(t*2.+.17,r*.29+float(k)*.21),l+.5).r;}
+  float x=(r-IN)/(OUT-IN),lane=smoothstep(.26,.74,f),fine=smoothstep(.22,.8,n);
+  // heat: a thin disc is brightest a little outside its inner edge, then fades with distance
+  float flux=pow(IN/r,2.1)*(1.-sqrt(IN/r))*13.;
+  float edge=smoothstep(1.02,.45,x+.35*(.5-f))*smoothstep(1.,.86,x);
+  float g=flux*edge*(.10+1.25*lane*(.45+.75*fine));
+  // the side turning toward us is brighter and whiter, the side turning away dimmer and redder
+  vec3 v=vec3(cos(th*6.2831853),0.,-sin(th*6.2831853));float bt=sqrt(.5/(r-1.)),dp=sqrt(1.-1.5/r)/(1.-bt*dot(v,e));
+  float bo=pow(dp*1.22,1.15),tk=clamp(pow(IN/r,.62)*(.55+.45*dp*1.2),0.,1.3);
+  vec3 c=mix(vec3(.95,.34,.12),vec3(1.,.66,.36),smoothstep(.36,.66,tk));c=mix(c,vec3(1.,.91,.79),smoothstep(.62,1.02,tk));
+  float lit=smoothstep(0.,.2,L*1.2-abs(th)*2.);
+  return vec4(mix(vec3(dot(c,vec3(.3,.55,.15))),c,.82)*g*bo*lit*.92,clamp((.25+.9*lane)*edge*smoothstep(0.,.07,x)*1.1,0.,.93)*lit);
 }
 void main(){
   vec2 p=(gl_FragCoord.xy-C)/S;float cz=cos(Z),sz=sin(Z);p=mat2(cz,-sz,sz,cz)*p;
@@ -1091,86 +1122,168 @@ void main(){
   float b=RC*sn/sqrt(1.-1./RC),px=1./S;vec3 col=vec3(0.);float tr=1.;
   if(b<BM){
     float y=row(b),a=atan(-e.y,tv.y);if(a<0.)a+=3.1415927;
-    float w=0.;
     for(int k=0;k<2;k++){
       float ph=a+3.1415927*float(k),u=texture(U,vec2(sqrt(ph/9.4247780),y)).r;vec3 q=cos(ph)*e+sin(ph)*tv;
-      w=min(fwidth(1./max(u,.05)),3.);
-      vec4 s=disc(u,q,w);if(k==1)s.rgb*=.42;else if(tv.y<0.&&ph>1.6)s.rgb*=.42;col+=tr*s.rgb;tr*=1.-s.a;
+      float w=min(fwidth(1./max(u,.05)),3.);
+      vec4 s=disc(u,q,e,w);if(k==1)s.rgb*=.5;else if(tv.y<0.&&ph>1.6)s.rgb*=.5;
+      col+=tr*s.rgb;tr*=1.-s.a;
     }
   }
-  float dr=(b-BC)/max(px*1.1,.012);col+=tr*vec3(1.,.9,.78)*.95*exp(-dr*dr)*smoothstep(.35,1.,L);
+  float dr=(b-BC)/max(px*1.,.010);col+=tr*vec3(1.,.88,.74)*E*(.62-.22*p.x/BC)*exp(-dr*dr);
+  if(Q>.5){o=vec4(col,1.);return;}
   // stars behind, carried along the bent light
   if(b>BC){
     float fi=b<BM?texture(F,vec2(row(b),.5)).r:3.1415927-asin(min(1.,b/RC))+2./b;
-    vec3 v=cos(fi)*e+sin(fi)*tv;vec2 g=vec2(atan(v.x,-v.z),asin(clamp(v.y,-1.,1.)))*46.,i=floor(g);float h=h1(vec3(i,7.));
-    if(h<.13){vec2 st=i+.5+.7*(vec2(h1(vec3(i,1.)),h1(vec3(i,2.)))-.5);float m=h1(vec3(i,5.)),k=length(g-st)/46.*RC*S/(D*(.6+.55*m*m));
-      col+=tr*mix(vec3(.8,.88,1.),vec3(1.,.9,.8),h1(vec3(i,4.)))*(.10+.7*m*m*m)*exp(-k*k)*W;}
+    vec3 v=cos(fi)*e+sin(fi)*tv;vec2 sp=vec2(atan(v.x,-v.z),asin(clamp(v.y,-1.,1.)));
+    for(int k=0;k<2;k++){float cs=k==0?34.:88.;vec2 g=sp*cs+float(k)*17.3,i=floor(g);float h=h1(vec3(i,7.+float(k)));
+      if(h<(k==0?.16:.22)){vec2 st=i+.5+.7*(vec2(h1(vec3(i,1.)),h1(vec3(i,2.)))-.5);float m=pow(h1(vec3(i,5.)),k==0?3.5:2.),kk=length(g-st)/cs*RC*S/(D*(k==0?.62+.5*m:.55));
+        col+=tr*mix(vec3(.74,.84,1.),vec3(1.,.86,.72),h1(vec3(i,4.)))*(k==0?.10+1.*m:.05+.10*m)*exp(-kk*kk)*W;}}
+    // the faintest band of far dust, bent round the hole like everything else
+    float ds=textureLod(N,sp*vec2(.55,.8)+.2,3.).r*textureLod(N,sp.yx*vec2(1.7,.9),2.).r,bd=exp(-pow((sp.y-.32*sp.x-.05)*4.2,2.));
+    col+=tr*W*bd*ds*vec3(.020,.022,.030);
   }
-  // the soft veil a real lens lays over a bright source
-  float rr=length(p),rg=abs(rr-2.9),li=length(vec2(p.x*.32,p.y*1.5));
-  float vl=.058*exp(-rg*.8)+.070*exp(-li*.95)+.020*exp(-rr*.16);
-  col+=vec3(1.,.74,.50)*vl*G*smoothstep(0.,1.,L)*(rr<2.75?.10+.90*smoothstep(1.9,2.75,rr):1.);
-  col=1.-exp(-col*G);
-  col+=vec3(.0040,.0047,.0062);
-  col+=(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/200.;
+  vec2 uv=gl_FragCoord.xy/R;
+  // light spilling in the lens, taken from the picture itself
+  col+=texture(B1,uv).rgb*.24+texture(B2,uv).rgb*.30;
+  col=1.-exp(-col*G*1.12);
+  col+=vec3(.0036,.0042,.0056);
+  col+=(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/190.;
   o=vec4(col,1.);
 }`;
-    const u={}, build=()=>{
-    const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x}, pr=gl.createProgram();
-    gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS)); gl.bindAttribLocation(pr,0,'p'); gl.linkProgram(pr);
-    if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){return false}
-    gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-    'RCSTIZLGWDAUFN'.split('').forEach(k=>u[k]=gl.getUniformLocation(pr,k));
-    // light paths round a mass: u'' = 1.5u^2 - u, with u = 1/r in units of the hole's own radius
-    const NB=384, NP=384, RC=30, BC=2.598076, BM=26, tab=new Float32Array(NB*NP), inf=new Float32Array(NB), K=3, ang=i=>3*Math.PI*Math.pow((i+.5)/NP,2);
-    for(let j=0;j<NB;j++){
-      const x=2*(j+.5)/NB-1, b=Math.max(.02,BC+Math.sign(x)*Math.pow(Math.abs(x),2.5)*(x<0?BC:BM-BC));
-      let ph=0, q=1/RC, v=Math.sqrt(Math.max(0,1/(b*b)-q*q*(1-q))), end=0; inf[j]=0;
-      for(let i=0;i<NP;i++){
-        const h=(ang(i)-ph)/K;
-        for(let k=0;k<K&&!end;k++){
-          const f=z=>1.5*z*z-z, k1=f(q), k2=f(q+h/2*v), k3=f(q+h/2*(v+h/2*k1)), k4=f(q+h*(v+h/2*k2)), q0=q;
-          q+=h*v+h*h/6*(k1+k2+k3); v+=h/6*(k1+2*k2+2*k3+k4);
-          if(q>1.2){q=1.2;end=1} else if(q<=0){inf[j]=ph+(k+q0/(q0-q))*h; q=-.3; end=1}
+    const BS=HEAD+`uniform sampler2D X;uniform vec2 V;uniform vec2 R;void main(){vec2 u=gl_FragCoord.xy/R;vec3 c=vec3(0.);float s=0.;for(int i=-8;i<=8;i++){float w=exp(-float(i*i)/26.);c+=w*texture(X,u+V*float(i)).rgb;s+=w;}o=vec4(c/s,1.);}`;
+    // a small ship: a turning wheel of modules on a spine, lit by the disc it is falling toward
+    const SS=HEAD+`uniform vec2 K;uniform float J,T,O;uniform vec3 Y,H;
+float bx(vec3 p,vec3 b){p=abs(p)-b;return length(max(p,0.))+min(max(p.x,max(p.y,p.z)),0.);}
+float cy(vec3 p,float r,float h){vec2 d=vec2(length(p.xy)-r,abs(p.z)-h);return min(max(d.x,d.y),0.)+length(max(d,0.));}
+float map(vec3 p){
+  float d=min(cy(p-vec3(0,0,.05),.085,.34),cy(p-vec3(0,0,-.36),.125,.07));d=min(d,cy(p-vec3(0,0,.46),.045,.12));
+  float s=sin(T*.35),c=cos(T*.35);p.xy=mat2(c,-s,s,c)*p.xy;
+  float a=atan(p.y,p.x),n=6.2831853/12.,k=(floor(a/n)+.5)*n;vec3 q=p;q.xy=mat2(cos(k),-sin(k),sin(k),cos(k))*p.xy;
+  d=min(d,bx(q-vec3(.72,0,0),vec3(.062,.135,.085)));
+  d=min(d,length(vec2(length(p.xy)-.72,p.z))-.034);
+  d=min(d,min(bx(p,vec3(.7,.024,.024)),bx(p,vec3(.024,.7,.024))));return d;}
+mat3 rot(){float a=Y.x,b=Y.y,c=Y.z;return mat3(cos(c),sin(c),0,-sin(c),cos(c),0,0,0,1)*mat3(1,0,0,0,cos(b),sin(b),0,-sin(b),cos(b))*mat3(cos(a),0,-sin(a),0,1,0,sin(a),0,cos(a));}
+void main(){mat3 m=rot();vec4 s=vec4(0.);
+  for(int j=0;j<9;j++){vec2 u=((gl_FragCoord.xy+vec2(float(j%3),float(j/3))/3.-.33-K)/J);
+    vec3 a=vec3(u,2.)*m,d=vec3(0,0,-1)*m;float t=0.;bool h=false;
+    for(int i=0;i<44;i++){float x=map(a+d*t);if(x<.004){h=true;break;}t+=x*.9;if(t>4.)break;}
+    if(h){vec3 q=a+d*t;vec2 f=vec2(.004,0);vec3 n=normalize(vec3(map(q+f.xyy)-map(q-f.xyy),map(q+f.yxy)-map(q-f.yxy),map(q+f.yyx)-map(q-f.yyx)));
+      vec3 l=normalize(H)*m;float k=max(dot(n,l),0.);s+=vec4(vec3(1.,.80,.58)*(k*.95+.25*pow(max(dot(n,normalize(l-d)),0.),24.))+vec3(.30,.36,.48)*(.10+.14*max(dot(n,-d),0.)),1.);}}
+  s/=9.;vec3 g=m*vec3(0,0,-.46);vec2 w=(gl_FragCoord.xy-K)/J-g.xy;
+  s.rgb+=vec3(.55,.74,1.)*(.55*exp(-dot(w,w)*120.)+.10*exp(-length(w)*7.));
+  vec3 tp=m*vec3(0,0,.58);w=(gl_FragCoord.xy-K)/J-tp.xy;s.rgb+=vec3(1.,.32,.25)*exp(-dot(w,w)*240.)*smoothstep(.93,1.,sin(T*2.4));
+  o=vec4(pow(s.rgb,vec3(.85)),s.a)*O;}`;
+    let P1,P2,P3,vb,targets=[],hdr=false;
+    const mk=(fs,names)=>{const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x}, pr=gl.createProgram();
+      gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs)); gl.bindAttribLocation(pr,0,'p'); gl.linkProgram(pr);
+      if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null; const u={p:pr}; names.split(' ').forEach(k=>u[k]=gl.getUniformLocation(pr,k)); return u};
+    const tex=(n,w,h,i,f,t,d,wrap,mip)=>{const x=gl.createTexture(); gl.activeTexture(gl.TEXTURE0+n); gl.bindTexture(gl.TEXTURE_2D,x); gl.pixelStorei(gl.UNPACK_ALIGNMENT,1); gl.texImage2D(gl.TEXTURE_2D,0,i,w,h,0,f,t,d);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wrap); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wrap); if(mip)gl.generateMipmap(gl.TEXTURE_2D); return x};
+    let tab,inf,nz; const NB=384, NP=384, NW=512, NH=512;
+    const solve=()=>{ // light paths round a mass: u'' = 1.5u^2 - u, with u = 1/r in units of the hole's own radius
+      const RC=30, BC=2.598076, BM=26, K=3, ang=i=>3*Math.PI*Math.pow((i+.5)/NP,2); tab=new Float32Array(NB*NP); inf=new Float32Array(NB);
+      for(let j=0;j<NB;j++){
+        const x=2*(j+.5)/NB-1, b=Math.max(.02,BC+Math.sign(x)*Math.pow(Math.abs(x),2.5)*(x<0?BC:BM-BC));
+        let ph=0, q=1/RC, v=Math.sqrt(Math.max(0,1/(b*b)-q*q*(1-q))), end=0;
+        for(let i=0;i<NP;i++){
+          const h=(ang(i)-ph)/K;
+          for(let k=0;k<K&&!end;k++){
+            const f=z=>1.5*z*z-z, k1=f(q), k2=f(q+h/2*v), k3=f(q+h/2*(v+h/2*k1)), k4=f(q+h*(v+h/2*k2)), q0=q;
+            q+=h*v+h*h/6*(k1+k2+k3); v+=h/6*(k1+2*k2+2*k3+k4);
+            if(q>1.2){q=1.2;end=1} else if(q<=0){inf[j]=ph+(k+q0/(q0-q))*h; q=-.3; end=1}
+          }
+          ph=ang(i); tab[j*NP+i]=q;
         }
-        ph=ang(i); tab[j*NP+i]=q;
       }
-    }
-    // streaks for the disc: soft noise, long along the orbit and fine across it
-    const NW=256, NH=256, nz=new Uint8Array(NW*NH), lay=(gx,gy)=>{const g=new Float32Array(gx*gy); for(let i=0;i<g.length;i++)g[i]=Math.random();
-      const s=t=>t*t*(3-2*t); return(x,y)=>{const X=x/NW*gx,Y=y/NH*gy,a=X|0,b=Y|0,fx=s(X-a),fy=s(Y-b),a1=(a+1)%gx,b1=(b+1)%gy; return (g[b*gx+a]*(1-fx)+g[b*gx+a1]*fx)*(1-fy)+(g[b1*gx+a]*(1-fx)+g[b1*gx+a1]*fx)*fy}};
-    const L1=lay(4,24), L2=lay(8,64), L3=lay(16,128); for(let y=0;y<NH;y++)for(let x=0;x<NW;x++)nz[y*NW+x]=255*(.42*L1(x,y)+.34*L2(x,y)+.24*L3(x,y));
-    const tex=(n,w,h2,i,f,t,d,wrap,mip)=>{gl.activeTexture(gl.TEXTURE0+n); gl.bindTexture(gl.TEXTURE_2D,gl.createTexture()); gl.pixelStorei(gl.UNPACK_ALIGNMENT,1); gl.texImage2D(gl.TEXTURE_2D,0,i,w,h2,0,f,t,d);
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wrap); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wrap); if(mip)gl.generateMipmap(gl.TEXTURE_2D)};
-    tex(0,NP,NB,gl.R16F,gl.RED,gl.FLOAT,tab,gl.CLAMP_TO_EDGE); tex(1,NB,1,gl.R16F,gl.RED,gl.FLOAT,inf,gl.CLAMP_TO_EDGE); tex(2,NW,NH,gl.R8,gl.RED,gl.UNSIGNED_BYTE,nz,gl.REPEAT,true);
-    gl.uniform1i(u.U,0); gl.uniform1i(u.F,1); gl.uniform1i(u.N,2); return true};
-    if(!build())return;
-    let W=0,H=0,dpr=1,q=1,P=null,raf=0,last=0,t0=0,slow=0,vis=true,cx=0,cy=0,tx=0,ty=0;
+      // turbulence for the gas: longer along the orbit than across it, at several sizes
+      nz=new Uint8Array(NW*NH); const acc=new Float32Array(NW*NH);
+      for(const [gx,gy,am] of [[5,14,.34],[9,30,.28],[17,62,.20],[34,128,.12],[64,200,.06]]){
+        const g=new Float32Array(gx*gy).map(()=>Math.random()), s=t=>t*t*(3-2*t);
+        for(let y=0;y<NH;y++){const Y=y/NH*gy, b=Y|0, fy=s(Y-b), b1=(b+1)%gy; for(let x=0;x<NW;x++){const X=x/NW*gx, a=X|0, fx=s(X-a), a1=(a+1)%gx; acc[y*NW+x]+=am*((g[b*gx+a]*(1-fx)+g[b*gx+a1]*fx)*(1-fy)+(g[b1*gx+a]*(1-fx)+g[b1*gx+a1]*fx)*fy)}}
+      }
+      for(let i=0;i<acc.length;i++)nz[i]=255*Math.max(0,Math.min(1,.5+(acc[i]-.5)*1.7));
+    };
+    const build=()=>{
+      hdr=!!gl.getExtension('EXT_color_buffer_float');
+      P1=mk(FS,'R C S T I Z L G W D A E Q U F N B1 B2'); P2=mk(BS,'X V R'); P3=mk(SS,'K J T O Y H'); if(!P1||!P2||!P3)return false;
+      vb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,vb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+      tex(0,NP,NB,gl.R16F,gl.RED,gl.FLOAT,tab,gl.CLAMP_TO_EDGE); tex(1,NB,1,gl.R16F,gl.RED,gl.FLOAT,inf,gl.CLAMP_TO_EDGE); tex(2,NW,NH,gl.R8,gl.RED,gl.UNSIGNED_BYTE,nz,gl.REPEAT,true);
+      gl.useProgram(P1.p); ['U','F','N','B1','B2'].forEach((k,i)=>gl.uniform1i(P1[k],i)); targets=[]; return true};
+    solve(); if(!build())return null;
+    let W=0,H=0,dpr=1,q=1,P=null,raf=0,last=0,t0=0,slow=0,vis=true,cx=0,cy=0,tx=0,ty=0,T0=0;
     // the paragraph sits in the hole's shadow; where the text stacks, the hole hangs in the space above the headline
     const sub=host.querySelector('.sub'), h1=host.querySelector('h1'), at=e=>{let x=0,y=0,n=e; while(n&&n!==host){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent} return{x,y,w:e.offsetWidth,h:e.offsetHeight}};
-    const place=()=>{const s=at(sub), t=at(h1); if(s.x>t.x+t.w*.8){const r=s.w*.675; return{x:(s.x+s.w/2)/W,y:(s.y+s.h/2-r*.45)/H,r,i:3.3,z:-7.5}}
-      const top=76, r=Math.min(W*.15,(t.y-top)*.27); return{x:.5,y:(top+(t.y-top)*.5)/H,r,i:4,z:-9}};
-    const size=()=>{const r=host.getBoundingClientRect(); W=r.width; H=r.height; P=place(); dpr=Math.min(devicePixelRatio||1,W<783?1.5:1.6)*q; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); gl.viewport(0,0,cv.width,cv.height); gl.uniform2f(u.R,cv.width,cv.height)};
-    const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,4), io=x=>x<0?0:x>1?1:x*x*(3-2*x);
-    const frame=(now,s)=>{ // s: seconds since the page opened. First a thread of light seen edge on, it runs round the hole, then the view settles
-      const a=ease((s-.9)/2.6), sc=P.r/2.6*(1+.32*(1-a));
-      gl.uniform2f(u.C,P.x*W*dpr,(1-P.y)*H*dpr); gl.uniform1f(u.S,sc*dpr); gl.uniform1f(u.T,now/1000+40); gl.uniform1f(u.D,dpr*1.15);
-      gl.uniform1f(u.I,(P.i*(.12+.88*a)+cy*1.5)*Math.PI/180); gl.uniform1f(u.A,cx*.05); gl.uniform1f(u.Z,(P.z*a+cx*.8)*Math.PI/180);
-      gl.uniform1f(u.L,io((s-.25)/1.9)); gl.uniform1f(u.W,io((s-.1)/1.6)); gl.uniform1f(u.G,(1+.9*Math.exp(-Math.pow((s-1.75)/.55,2)))); gl.drawArrays(gl.TRIANGLES,0,3);
-    };
-    size();
-    addEventListener('resize',()=>{const r=host.getBoundingClientRect(); if(Math.abs(r.width-W)<1&&Math.abs(r.height-H)<1)return; size(); if(still)frame(0,99)},{passive:true});
-    if(still){frame(0,99);return}
-    const loop=now=>{raf=0; if(!vis)return; if(!t0)t0=now; const dt=last?now-last:16; last=now;
+    const place=()=>{const s=at(sub), t=at(h1); if(s.x>t.x+t.w*.8){const r=s.w*.725; return{x:s.x+s.w/2,y:s.y+s.h/2-r*.5,r,i:3.3,z:-4.7,k:27}}
+      const top=76, r=Math.min(W*.15,(t.y-top)*.27); return{x:W/2,y:top+(t.y-top)*.5,r,i:4.2,z:-9,k:15}};
+    const size=()=>{const r=host.getBoundingClientRect(); W=r.width; H=r.height; P=place(); dpr=Math.min(devicePixelRatio||1,W<783?1.5:1.6)*q; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+      targets.forEach(t=>{gl.deleteTexture(t.x);gl.deleteFramebuffer(t.f)}); targets=[4,8,8,20,20].map(d=>{const w=Math.max(2,Math.round(cv.width/d)), h=Math.max(2,Math.round(cv.height/d)), x=tex(5,w,h,hdr?gl.RGBA16F:gl.RGBA8,gl.RGBA,hdr?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null,gl.CLAMP_TO_EDGE), f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,x,0); return{x,f,w,h}});
+      if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE&&hdr){hdr=false;size()} };
+    const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,4), io=x=>x<0?0:x>1?1:x*x*(3-2*x), bind=(n,x)=>{gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,x)}, tri=()=>gl.drawArrays(gl.TRIANGLES,0,3);
+    const scene=(now,s,w,h,k,half)=>{
+      const a=ease((s-.38)/2.5); gl.viewport(0,0,w,h); gl.useProgram(P1.p); const u=P1;
+      gl.uniform2f(u.R,w,h); gl.uniform2f(u.C,P.x*k,(H-P.y)*k); gl.uniform1f(u.S,P.r/2.598*k); gl.uniform1f(u.T,T0+s*(1+1.6*Math.exp(-s*.9))); gl.uniform1f(u.D,k*1.1); gl.uniform1f(u.Q,half?1:0);
+      gl.uniform1f(u.I,(P.i*(.04+.96*a)+cy*1.4)*Math.PI/180); gl.uniform1f(u.A,cx*.05); gl.uniform1f(u.Z,(P.z*a+cx*.8)*Math.PI/180); gl.uniform1f(u.E,io(s/.5));
+      gl.uniform1f(u.L,io((s-.02)/1.3)); gl.uniform1f(u.W,io((s+.2)/1.8)); gl.uniform1f(u.G,1+.75*Math.exp(-Math.pow((s-1.15)/.55,2))); tri()};
+    const blur=(src,dst,vx,vy)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,dst.f); gl.viewport(0,0,dst.w,dst.h); gl.uniform2f(P2.R,dst.w,dst.h); bind(5,src.x); gl.uniform2f(P2.V,vx/dst.w,vy/dst.h); tri()};
+    const frame=(now,s)=>{ // s: seconds since the ring arrived. First a thread of light seen edge on, it runs round the hole, then the view tilts and opens
+      const [a,b,c,d,f]=targets; bind(3,null); bind(4,null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,a.f); scene(now,s,a.w,a.h,a.w/W,true);
+      gl.useProgram(P2.p); gl.uniform1i(P2.X,5); blur(a,b,.8,0); blur(b,c,0,.8); blur(c,d,1,0); blur(d,f,0,1);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,null); bind(5,null); bind(3,c.x); bind(4,f.x); scene(now,s,cv.width,cv.height,dpr,false);
+      ship(s)};
+    // the ship drifts in from the left, crosses the glow and dwindles into the dark, then after a while another pass
+    const ship=s=>{
+      const LAP=64, DUR=56, l=(s-1.5+LAP*4)%LAP, u=(l+(s<LAP*.8?6:0))/DUR; if(s<1.5||u>=1)return;
+      const up=(k,m)=>Math.max(m,P.y-P.r*k), z=[[-.05*W-20,up(.52,112)],[P.x-P.r*3.0-(W>783?W*.08:0),up(1.35,86)],[P.x-P.r*1.5,up(1.5,86)],[P.x-P.r*.12,up(.42,120)]], v=1-u, B=[v*v*v,3*v*v*u,3*v*u*u,u*u*u], X=B.reduce((n,w,i)=>n+w*z[i][0],0), Y=B.reduce((n,w,i)=>n+w*z[i][1],0);
+      const dx=3*v*v*(z[1][0]-z[0][0])+6*v*u*(z[2][0]-z[1][0])+3*u*u*(z[3][0]-z[2][0]), dy=3*v*v*(z[1][1]-z[0][1])+6*v*u*(z[2][1]-z[1][1])+3*u*u*(z[3][1]-z[2][1]);
+      const J=P.k*(1-.72*Math.pow(u,1.5))*dpr, x=(X-cx*6)*dpr, y=(H-Y+cy*4)*dpr, bx=Math.ceil(J*1.7), op=io((s-1.5)/1.6)*io((1-u)/.09); if(op<=0)return;
+      gl.useProgram(P3.p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.floor(x-bx),Math.floor(y-bx),bx*2,bx*2); gl.viewport(0,0,cv.width,cv.height);
+      gl.uniform2f(P3.K,x,y); gl.uniform1f(P3.J,J); gl.uniform1f(P3.T,s); gl.uniform1f(P3.O,op); gl.uniform3f(P3.Y,2.02+.12*Math.sin(s*.11),.34+.08*Math.sin(s*.17),-Math.atan2(dy,dx)*.8); gl.uniform3f(P3.H,P.x-X,-(P.y-Y)+P.r*.5,P.r*.55); tri(); gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND)};
+    size(); T0=40;
+    addEventListener('resize',()=>{const r=host.getBoundingClientRect(); if(Math.abs(r.width-W)<1&&Math.abs(r.height-H)<1)return; size(); if(still)frame(0,30)},{passive:true});
+    if(still){frame(0,30); return{at:()=>P,start(){}}}
+    let go=false;
+    const loop=now=>{raf=0; if(!vis)return; if(go&&!t0)t0=now; const dt=last?now-last:16; last=now;
       cx+=(tx-cx)*Math.min(1,dt/420); cy+=(ty-cy)*Math.min(1,dt/420);
-      if(q>.5&&now-t0>1200&&(slow=Math.max(0,slow+(dt>40&&dt<400?1:-.5)))>24){q*=.75;slow=0;size()} // a slow machine gets fewer pixels, not fewer frames
-      frame(now,(now-t0)/1000); raf=requestAnimationFrame(loop)};
+      if(t0&&q>.5&&now-t0>1500&&(slow=Math.max(0,slow+(dt>40&&dt<400?1:-.5)))>24){q*=.75;slow=0;size()} // a slow machine gets fewer pixels, not fewer frames
+      frame(now,t0?(now-t0)/1000:-1); raf=requestAnimationFrame(loop)};
     cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);raf=1}); cv.addEventListener('webglcontextrestored',()=>{raf=0;if(build()){size();last=0;raf=requestAnimationFrame(loop)}});
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);
     host.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return; tx=e.clientX/W*2-1; ty=e.clientY/H*2-1},{passive:true});
     let sr=0; addEventListener('scroll',()=>{if(sr)return; sr=requestAnimationFrame(()=>{sr=0; const y=Math.min(scrollY,H); cv.style.transform='translate3d(0,'+(y*.24).toFixed(1)+'px,0)'; cv.style.opacity=(1-y/H*.65).toFixed(3)})},{passive:true});
     new IntersectionObserver(es=>{vis=es[0].isIntersecting; if(vis&&!raf){last=0;raf=requestAnimationFrame(loop)}}).observe(host);
+    return{at:()=>P,start:()=>{go=true}};
+  })();
+  // opening: a ring of light draws itself, our stories pass through it and fall in, it closes into the O of the logo, then opens out as the ring of the black hole
+  (()=>{
+    const root=document.documentElement, el=document.getElementById('open'), start=()=>{root.classList.remove('opening');root.classList.add('opened')};
+    if(!root.classList.contains('opening')||!el){if(el)el.remove(); if(hole)hole.start(); start(); return}
+    const ring=el.querySelector('.o-r'), pics=el.querySelector('.o-p'), strip=pics.firstElementChild, logo=el.querySelector('.o-l'), N=8;
+    const cl=x=>x<0?0:x>1?1:x, io=x=>{x=cl(x);return x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2}, out=x=>1-Math.pow(1-cl(x),4), inn=x=>{x=cl(x);return x*x*x}, mix=(a,b,k)=>a+(b-a)*k;
+    let W,H,R,LW,k,ox,oy,cx,cy,t0=0,shot=-1,lit=false,text=false,done=false,ready=false,lost=false,wait=0,jump=0;
+    const fit=()=>{W=innerWidth;H=el.offsetHeight;cx=W/2;cy=H/2;R=Math.max(84,Math.min(132,Math.min(W,H)*.14));LW=Math.max(96,Math.min(132,W*.085));k=LW/611;ox=cx-LW/2+131.6*k;oy=cy-579*k/2+130.6*k;
+      el.firstElementChild.setAttribute('viewBox','0 0 '+W+' '+H); logo.style.cssText='width:'+LW+'px;height:'+579*k+'px'; pics.style.width=pics.style.height=2*R+'px'};
+    fit(); addEventListener('resize',fit,{passive:true});
+    const im=new Image(); im.onload=()=>{strip.style.backgroundImage='url('+im.src+')';ready=true}; im.onerror=()=>{lost=true}; im.src='assets/opening.webp';
+    const end=()=>{if(done)return; done=true; removeEventListener('resize',fit); el.remove()};
+    const light=()=>{if(!lit){lit=true;if(hole)hole.start()}}, words=()=>{if(!text){text=true;start()}};
+    const skip=()=>{light();words();el.classList.add('off');setTimeout(end,320)};
+    ['wheel','touchmove','keydown','pointerdown'].forEach(n=>addEventListener(n,()=>{if(!done)skip()},{passive:true,once:true}));
+    const A=.42, CUT=.115, B=A+CUT*N, C=B+.30, D=C+.6, E=D+.36, F=E+.86; // pictures, the fall, the logo, the hold, the glide
+    const tick=now=>{
+      if(done)return; if(!text&&!root.classList.contains('opening')){light();text=true;return end()} if(!t0)t0=now; let s=(now-t0)/1000;
+      if(s>A&&!ready&&!jump){if(!wait)wait=now; if(now-wait<600&&!lost){t0+=now-(tick.p||now);s=A} else jump=C-A} tick.p=now; s+=s>=A?jump:0; // slow connection: wait a moment, then go straight to the logo
+      const p=hole?hole.at():{x:cx,y:cy,r:Math.max(W,H)}, close=io((s-B-.12)/.62), glide=io((s-E)/.86), w=2*Math.PI*102.9*k;
+      const Ro=102.9*k, So=56.2*k, r=mix(mix(R,Ro,close),p.r,glide), sw=mix(mix(1.4,So,Math.pow(close,2.2)),1.3,1-Math.pow(1-glide,3)), x=mix(mix(cx,ox,close),p.x,glide), y=mix(mix(cy,oy,close),p.y,glide), L=2*Math.PI*r;
+      ring.setAttribute('cx',x); ring.setAttribute('cy',y); ring.setAttribute('r',r); ring.setAttribute('stroke-width',sw);
+      const dr=out((s-.05)/.62); ring.setAttribute('stroke-dasharray',dr<1?(L*dr)+' '+L:'none'); ring.setAttribute('transform','rotate('+(-90-60*(1-dr))+' '+x+' '+y+')');
+      ring.style.stroke='rgb('+[mix(255,232,glide),mix(255,206,glide),mix(255,176,glide)].map(Math.round)+')'; ring.style.opacity=1-cl((s-F+.02)/.4);
+      const n=Math.min(N-1,Math.floor((s-A)/CUT)); if(n!==shot&&s>=A){shot=n;strip.style.transform='translate3d('+(-n*100/N)+'%,0,0)'}
+      const fall=inn((s-B+.06)/.42); pics.style.opacity=s<A||jump?0:out((s-A)/.12)*(1-fall*.85); pics.style.transform='translate(-50%,-50%) scale('+(mix(.965,.99,cl((s-A)/(B-A)))*(1-fall)).toFixed(4)+') rotate('+(fall*38).toFixed(2)+'deg)';
+      const rv=(s-C-.02)/.55, go=cl((s-E+.02)/.34); logo.style.setProperty('--m',(cl(rv)*150-25).toFixed(1)+'%'); logo.style.opacity=rv<=0?0:1-go; logo.style.filter=go>0?'blur('+(go*9).toFixed(1)+'px)':'none';
+      if(s>=E+.34)words(); if(s>=F-.34)light(); if(s>F+.45)return end();
+      requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);
   })();
   // code background (closing card): a page of source code that stays dark until the pointer passes over it
   document.querySelectorAll('canvas.code').forEach(cv=>{
