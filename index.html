@@ -16,7 +16,7 @@
 if(n==='back_forward'||location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches||(n!=='reload'&&r.indexOf(location.origin+'/')===0))return;
 d.classList.add('opening');setTimeout(function(){d.classList.remove('opening');d.classList.add('opened')},9000)})();
 </script>
-<link rel="preload" as="image" href="assets/opening.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/opening.webp?2" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ORGN Media">
 <meta property="og:title" content="ORGN Media | Media partners for tech companies and VCs">
@@ -147,6 +147,7 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 .opening .open,.opened .open{display:block}
 .open.off{opacity:0}
 .open svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.o-c{position:absolute;inset:0;width:100%;height:100%}
 .o-p{position:absolute;left:50%;top:50%;border-radius:50%;overflow:hidden;opacity:0}
 .o-p i{display:block;width:800%;height:100%;background-size:100% 100%}
 .open .o-l{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;-webkit-mask-image:linear-gradient(100deg,#000 calc(var(--m,0%) - 26%),transparent var(--m,0%));mask-image:linear-gradient(100deg,#000 calc(var(--m,0%) - 26%),transparent var(--m,0%))}
@@ -525,6 +526,7 @@ footer nav a:active{transform:none}
   footer nav{grid-template-columns:repeat(3,auto);justify-content:end;gap:64px}
 }
 @media (min-width:960px){
+  .hero .sub{text-align:center;font-size:16px;line-height:1.55;max-width:300px}
   .hero-in{flex-direction:row;align-items:center;justify-content:space-between;padding-bottom:88px}
   .sec-head{flex-direction:row;align-items:flex-end;justify-content:space-between}
   .case{grid-template-columns:1fr 1.05fr;gap:64px;padding:0 44px}
@@ -609,7 +611,7 @@ footer nav a:active{transform:none}
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/delphi*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
-<div class="open" id="open" aria-hidden="true"><svg><circle class="o-r" fill="none"/></svg><div class="o-p"><i></i></div><svg class="o-l" viewBox="0 0 611 579"><g fill="#fff" fill-rule="evenodd"><path d="M261.9 406A131 131 0 1 0 268.2 438H142.5V480.5H205.6A74.5 78.5 0 1 1 201.2 406Z"/><path d="M288.5 3H379A83 83 0 0 1 404.5 165L477 258.5H405.5L345 167V574.5H288.5ZM345 48.2V121.6H371.2A36.7 36.7 0 0 0 371.2 48.2Z"/><path d="M554.5 4H611V574.5H554.5L467.5 416V574.5H410.5V320H467.5L554.5 476Z"/></g></svg></div>
+<div class="open" id="open" aria-hidden="true"><canvas class="o-c"></canvas><svg class="o-s"><circle class="o-r" fill="none"/></svg><div class="o-p"><i></i></div><svg class="o-l" viewBox="0 0 611 579"><g fill="#fff" fill-rule="evenodd"><path d="M261.9 406A131 131 0 1 0 268.2 438H142.5V480.5H205.6A74.5 78.5 0 1 1 201.2 406Z"/><path d="M288.5 3H379A83 83 0 0 1 404.5 165L477 258.5H405.5L345 167V574.5H288.5ZM345 48.2V121.6H371.2A36.7 36.7 0 0 0 371.2 48.2Z"/><path d="M554.5 4H611V574.5H554.5L467.5 416V574.5H410.5V320H467.5L554.5 476Z"/></g></svg></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="chev" viewBox="0 0 12 12"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -1092,7 +1094,7 @@ in vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 precision highp float;precision highp sampler2D;out vec4 o;
 `;
     const FS=HEAD+`uniform vec2 R,C;uniform float S,T,I,Z,L,G,W,D,A,E,Q;uniform sampler2D U,F,N,B1,B2;
-const float RC=30.,BC=2.598076,BM=26.,IN=2.75,OUT=9.4;
+const float RC=30.,BC=2.598076,BM=26.,IN=2.75,OUT=7.9;
 float row(float b){float d=b-BC;return .5+.5*sign(d)*pow(abs(d)/(d<0.?BC:BM-BC),.4);}
 float h1(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
 // one crossing of the disc: gas in broken streaks, drawn out by an inside that turns faster than the outside
@@ -1111,9 +1113,9 @@ vec4 disc(float u,vec3 q,vec3 e,float w){
   // the side turning toward us is brighter and whiter, the side turning away dimmer and redder
   vec3 v=vec3(cos(th*6.2831853),0.,-sin(th*6.2831853));float bt=sqrt(.5/(r-1.)),dp=sqrt(1.-1.5/r)/(1.-bt*dot(v,e));
   float bo=pow(dp*1.22,1.15),tk=clamp(pow(IN/r,.62)*(.55+.45*dp*1.2),0.,1.3);
-  vec3 c=mix(vec3(.95,.34,.12),vec3(1.,.66,.36),smoothstep(.36,.66,tk));c=mix(c,vec3(1.,.91,.79),smoothstep(.62,1.02,tk));
+  vec3 c=mix(vec3(.90,.47,.25),vec3(1.,.76,.52),smoothstep(.36,.66,tk));c=mix(c,vec3(1.,.95,.88),smoothstep(.62,1.02,tk));
   float lit=smoothstep(0.,.2,L*1.2-abs(th)*2.);
-  return vec4(mix(vec3(dot(c,vec3(.3,.55,.15))),c,.82)*g*bo*lit*.92,clamp((.25+.9*lane)*edge*smoothstep(0.,.07,x)*1.1,0.,.93)*lit);
+  return vec4(mix(vec3(dot(c,vec3(.3,.55,.15))),c,.92)*g*bo*lit*1.16,clamp((.25+.9*lane)*edge*smoothstep(0.,.07,x)*1.1,0.,.93)*lit);
 }
 void main(){
   vec2 p=(gl_FragCoord.xy-C)/S;float cz=cos(Z),sz=sin(Z);p=mat2(cz,-sz,sz,cz)*p;
@@ -1213,7 +1215,7 @@ void main(){mat3 m=rot();vec4 s=vec4(0.);
     let W=0,H=0,dpr=1,q=1,P=null,raf=0,last=0,t0=0,slow=0,vis=true,cx=0,cy=0,tx=0,ty=0,T0=0;
     // the paragraph sits in the hole's shadow; where the text stacks, the hole hangs in the space above the headline
     const sub=host.querySelector('.sub'), h1=host.querySelector('h1'), at=e=>{let x=0,y=0,n=e; while(n&&n!==host){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent} return{x,y,w:e.offsetWidth,h:e.offsetHeight}};
-    const place=()=>{const s=at(sub), t=at(h1); if(s.x>t.x+t.w*.8){const r=s.w*.725; return{x:s.x+s.w/2,y:s.y+s.h/2-r*.5,r,i:3.3,z:-4.7,k:27}}
+    const place=()=>{const s=at(sub), t=at(h1); if(s.x>t.x+t.w*.8){const r=s.w*.67; return{x:s.x+s.w/2,y:s.y+s.h/2-r*.5,r,i:3.3,z:-4.7,k:27}}
       const top=76, r=Math.min(W*.15,(t.y-top)*.27); return{x:W/2,y:top+(t.y-top)*.5,r,i:4.2,z:-9,k:15}};
     const size=()=>{const r=host.getBoundingClientRect(); W=r.width; H=r.height; P=place(); dpr=Math.min(devicePixelRatio||1,W<783?1.5:1.6)*q; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
       targets.forEach(t=>{gl.deleteTexture(t.x);gl.deleteFramebuffer(t.f)}); targets=[4,8,8,20,20].map(d=>{const w=Math.max(2,Math.round(cv.width/d)), h=Math.max(2,Math.round(cv.height/d)), x=tex(5,w,h,hdr?gl.RGBA16F:gl.RGBA8,gl.RGBA,hdr?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null,gl.CLAMP_TO_EDGE), f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,x,0); return{x,f,w,h}});
@@ -1254,33 +1256,62 @@ void main(){mat3 m=rot();vec4 s=vec4(0.);
     new IntersectionObserver(es=>{vis=es[0].isIntersecting; if(vis&&!raf){last=0;raf=requestAnimationFrame(loop)}}).observe(host);
     return{at:()=>P,start:()=>{go=true}};
   })();
-  // opening: a ring of light draws itself, our stories pass through it and fall in, it closes into the O of the logo, then opens out as the ring of the black hole
+  // opening: a ring of light on a star chart. Eight founders pass through it, it closes into the O of the logo, then travels out to become the ring of the black hole.
+  // The chart starts seen from above and keeps tilting until it lies edge on, and that line of light opens into the disc
   (()=>{
     const root=document.documentElement, el=document.getElementById('open'), start=()=>{root.classList.remove('opening');root.classList.add('opened')};
     if(!root.classList.contains('opening')||!el){if(el)el.remove(); if(hole)hole.start(); start(); return}
-    const ring=el.querySelector('.o-r'), pics=el.querySelector('.o-p'), strip=pics.firstElementChild, logo=el.querySelector('.o-l'), N=8;
-    const cl=x=>x<0?0:x>1?1:x, io=x=>{x=cl(x);return x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2}, out=x=>1-Math.pow(1-cl(x),4), inn=x=>{x=cl(x);return x*x*x}, mix=(a,b,k)=>a+(b-a)*k;
-    let W,H,R,LW,k,ox,oy,cx,cy,t0=0,shot=-1,lit=false,text=false,done=false,ready=false,lost=false,wait=0,jump=0;
-    const fit=()=>{W=innerWidth;H=el.offsetHeight;cx=W/2;cy=H/2;R=Math.max(84,Math.min(132,Math.min(W,H)*.14));LW=Math.max(96,Math.min(132,W*.085));k=LW/611;ox=cx-LW/2+131.6*k;oy=cy-579*k/2+130.6*k;
-      el.firstElementChild.setAttribute('viewBox','0 0 '+W+' '+H); logo.style.cssText='width:'+LW+'px;height:'+579*k+'px'; pics.style.width=pics.style.height=2*R+'px'};
+    const ring=el.querySelector('.o-r'), pics=el.querySelector('.o-p'), strip=pics.firstElementChild, logo=el.querySelector('.o-l'), sky=el.querySelector('.o-c'), g=sky.getContext('2d'), N=8, PI=Math.PI;
+    const cl=x=>x<0?0:x>1?1:x, io=x=>{x=cl(x);return x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2}, soft=x=>{x=cl(x);return x*x*(3-2*x)}, out=x=>1-Math.pow(1-cl(x),4), inn=x=>{x=cl(x);return x*x*x}, mix=(a,b,k)=>a+(b-a)*k;
+    let W,H,R,LW,k,ox,oy,cx,cy,q,t0=0,shot=-1,lit=false,text=false,done=false,ready=false,lost=false,wait=0,jump=0;
+    const fit=()=>{W=innerWidth;H=el.offsetHeight;cx=W/2;cy=H/2;R=Math.max(92,Math.min(150,Math.min(W,H)*.155));LW=Math.max(96,Math.min(132,W*.085));k=LW/611;ox=cx-LW/2+131.6*k;oy=cy-579*k/2+130.6*k;q=Math.min(devicePixelRatio||1,2);sky.width=W*q;sky.height=H*q;
+      el.querySelector('.o-s').setAttribute('viewBox','0 0 '+W+' '+H); logo.style.cssText='width:'+LW+'px;height:'+579*k+'px'; pics.style.width=pics.style.height=2*R+'px'};
     fit(); addEventListener('resize',fit,{passive:true});
-    const im=new Image(); im.onload=()=>{strip.style.backgroundImage='url('+im.src+')';ready=true}; im.onerror=()=>{lost=true}; im.src='assets/opening.webp';
+    const im=new Image(); im.onload=()=>{strip.style.backgroundImage='url('+im.src+')';ready=true}; im.onerror=()=>{lost=true}; im.src='assets/opening.webp?2';
     const end=()=>{if(done)return; done=true; removeEventListener('resize',fit); el.remove()};
     const light=()=>{if(!lit){lit=true;if(hole)hole.start()}}, words=()=>{if(!text){text=true;start()}};
     const skip=()=>{light();words();el.classList.add('off');setTimeout(end,320)};
     ['wheel','touchmove','keydown','pointerdown'].forEach(n=>addEventListener(n,()=>{if(!done)skip()},{passive:true,once:true}));
-    const A=.42, CUT=.115, B=A+CUT*N, C=B+.30, D=C+.6, E=D+.36, F=E+.86; // pictures, the fall, the logo, the hold, the glide
+    const A=.46, CUT=.13, B=A+CUT*N, C=B+.30, D=C+.6, E=D+.40, F=E+.90; // pictures, the fall, the logo, the hold, the glide
+    // orbits: size (in rings), where the body starts, how fast it goes, body size, dashes
+    const ORB=[[1.62,.4,1.15,1.7],[2.25,2.7,.8,2.4],[3.05,4.5,.58,1.5,1],[4.1,1.15,.42,3],[5.5,3.55,.3,1.8],[7.4,5.6,.22,2.2,1]];
+    let sd=7; const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647, ST=Array.from({length:130},()=>[Math.pow(rnd(),.6)*1.1+.12,rnd()*2*PI,.35+rnd()*.75,.12+.5*Math.pow(rnd(),2)]);
+    const chart=(s,X,Y,u,flat,turn,fall,gone)=>{ // X,Y centre, u length of one ring, flat 1 = from above, 0 = edge on
+      g.setTransform(q,0,0,q,0,0); g.clearRect(0,0,W,H); const a=1-gone; if(a<=0)return; const on=out((s-.1)/.9), M=Math.hypot(W,H)/2;
+      // far stars, drawn in a little as the pictures fall
+      for(const [d,t,z,o] of ST){const r=d*M*(1-.10*fall)-s*3*d, th=t+s*.012, l=1+10*fall*(1-fall)*4*d; g.globalAlpha=a*o*on; g.strokeStyle='#e9eefc'; g.lineWidth=z; g.beginPath(); g.moveTo(cx+Math.cos(th)*r,cy+Math.sin(th)*r); g.lineTo(cx+Math.cos(th)*(r+l),cy+Math.sin(th)*(r+l)); g.stroke()}
+      g.save(); g.translate(X,Y); g.rotate(turn);
+      const hush=g.createRadialGradient(0,0,u*1.2,0,0,Math.max(u*7.6,1)); hush.addColorStop(0,'rgba(236,232,224,1)'); hush.addColorStop(.45,'rgba(236,232,224,.62)'); hush.addColorStop(1,'rgba(236,232,224,.12)');
+      // the axis of the chart, and short marks where it meets each orbit
+      g.strokeStyle=hush; g.lineWidth=1; const ax=out((s-.12)/.8), L=u*8.6*ax; g.globalAlpha=a*.20; g.beginPath(); g.moveTo(u*1.3,0); g.lineTo(Math.max(u*1.3,L),0); g.moveTo(-u*1.3,0); g.lineTo(-Math.max(u*1.3,L),0); g.stroke();
+      g.globalAlpha=a*.20*flat; g.beginPath(); g.moveTo(0,-u*1.3*flat); g.lineTo(0,-Math.max(u*1.3,L)*flat); g.moveTo(0,u*1.3*flat); g.lineTo(0,Math.max(u*1.3,L)*flat); g.stroke();
+      ORB.forEach(([r,p,v,z,dash],i)=>{const rr=r*u, go=out((s-.1-i*.07)/.85); if(go<=0)return; const th=p+s*v+fall*.5, st=p-1.1;
+        g.setLineDash(dash?[2,6]:[]); g.globalAlpha=a*(dash?.42:.30); g.strokeStyle=hush; g.lineWidth=1; g.beginPath(); g.ellipse(0,0,rr,Math.max(.01,rr*flat),0,st,st+2*PI*go*.9999); g.stroke(); g.setLineDash([]);
+        if(i===1||i===3){const n=i===1?48:72; g.globalAlpha=a*.30*go*cl(flat*3); g.beginPath(); for(let j=0;j<n*go;j++){const t=st+j/n*2*PI, e=j%6?.02:.05, c=Math.cos(t), y=Math.sin(t)*flat; g.moveTo(c*rr,y*rr); g.lineTo(c*rr*(1+e),y*rr*(1+e))} g.stroke()}
+        for(const m of [0,PI]){const x=Math.cos(m)*rr; g.globalAlpha=a*.5*ax; g.beginPath(); g.moveTo(x,-3); g.lineTo(x,3); g.stroke()}
+        // the body and the light it leaves behind
+        const o=a*soft((s-.35-i*.05)/.4)*(1-.55*i/6); if(o>0){const T=16; for(let j=0;j<T;j++){const t1=th-j*.035, t2=t1-.036; g.globalAlpha=o*.75*Math.pow(1-j/T,1.6); g.strokeStyle='#e8ceb0'; g.lineWidth=1.2; g.beginPath(); g.moveTo(Math.cos(t1)*rr,Math.sin(t1)*rr*flat); g.lineTo(Math.cos(t2)*rr,Math.sin(t2)*rr*flat); g.stroke()}
+          g.globalAlpha=o; g.fillStyle='#fff4e6'; g.beginPath(); g.arc(Math.cos(th)*rr,Math.sin(th)*rr*flat,z*(1+.18*Math.sin(th)),0,2*PI); g.fill()}});
+      g.restore();
+      // a quiet pocket round the logo, so no line runs through the letters
+      const po=soft((s-C+.25)/.4)*(1-soft((s-E)/.35)); if(po>0){const pr=LW*1.35, pg=g.createRadialGradient(cx,cy,LW*.62,cx,cy,pr); pg.addColorStop(0,'rgba(0,0,0,1)'); pg.addColorStop(1,'rgba(0,0,0,0)'); g.globalCompositeOperation='destination-out'; g.globalAlpha=po; g.fillStyle=pg; g.fillRect(cx-pr,cy-pr,2*pr,2*pr); g.globalCompositeOperation='source-over'}
+      // the dial round the ring: one mark lights for each founder, and it turns a notch with every cut
+      const di=a*out((s-.2)/.6)*(1-soft((s-C+.1)/.4)); if(di>0){const n=Math.max(0,Math.min(N-1,Math.floor((s-A)/CUT))), f=(s-A)/CUT-n, no=s<A?0:n+out(f*1.6)-1, r1=R*1.13*mix(1,.62,io((s-B-.12)/.62)), T=96;
+        for(let j=0;j<T;j++){const big=j%12===0, t=-PI/2+(j/T-no/T)*2*PI, w=big?.085:.04, hot=big&&s>=A&&j/12<=n; g.globalAlpha=di*(hot?.95:big?.5:.26)*cl((out((s-.2)/.7)*T-j)/6); g.strokeStyle=hot?'#ffe3c2':'#ece8e0'; g.lineWidth=hot?1.4:1; g.beginPath(); g.moveTo(cx+Math.cos(t)*r1,cy+Math.sin(t)*r1); g.lineTo(cx+Math.cos(t)*r1*(1+w),cy+Math.sin(t)*r1*(1+w)); g.stroke()}}
+      g.globalAlpha=1};
     const tick=now=>{
-      if(done)return; if(!text&&!root.classList.contains('opening')){light();text=true;return end()} if(!t0)t0=now; let s=(now-t0)/1000;
+      if(done)return; if(!text&&!root.classList.contains('opening')){light();text=true;return end()} if(!t0)t0=now; if(tick.p&&now-tick.p>90)t0+=now-tick.p-34; let s=(now-t0)/1000;
       if(s>A&&!ready&&!jump){if(!wait)wait=now; if(now-wait<600&&!lost){t0+=now-(tick.p||now);s=A} else jump=C-A} tick.p=now; s+=s>=A?jump:0; // slow connection: wait a moment, then go straight to the logo
-      const p=hole?hole.at():{x:cx,y:cy,r:Math.max(W,H)}, close=io((s-B-.12)/.62), glide=io((s-E)/.86), w=2*Math.PI*102.9*k;
-      const Ro=102.9*k, So=56.2*k, r=mix(mix(R,Ro,close),p.r,glide), sw=mix(mix(1.4,So,Math.pow(close,2.2)),1.3,1-Math.pow(1-glide,3)), x=mix(mix(cx,ox,close),p.x,glide), y=mix(mix(cy,oy,close),p.y,glide), L=2*Math.PI*r;
+      const p=hole?hole.at():{x:cx,y:cy,r:Math.max(W,H)}, close=io((s-B-.12)/.62), glide=io((s-E)/.90), w=2*PI*102.9*k;
+      const Ro=102.9*k, So=56.2*k, r=mix(mix(R,Ro,close),p.r,glide), sw=mix(mix(1.4,So,Math.pow(close,2.2)),1.3,1-Math.pow(1-glide,3)), x=mix(mix(cx,ox,close),p.x,glide), y=mix(mix(cy,oy,close),p.y,glide), L=2*PI*r;
       ring.setAttribute('cx',x); ring.setAttribute('cy',y); ring.setAttribute('r',r); ring.setAttribute('stroke-width',sw);
       const dr=out((s-.05)/.62); ring.setAttribute('stroke-dasharray',dr<1?(L*dr)+' '+L:'none'); ring.setAttribute('transform','rotate('+(-90-60*(1-dr))+' '+x+' '+y+')');
       ring.style.stroke='rgb('+[mix(255,232,glide),mix(255,206,glide),mix(255,176,glide)].map(Math.round)+')'; ring.style.opacity=1-cl((s-F+.02)/.4);
       const n=Math.min(N-1,Math.floor((s-A)/CUT)); if(n!==shot&&s>=A){shot=n;strip.style.transform='translate3d('+(-n*100/N)+'%,0,0)'}
-      const fall=inn((s-B+.06)/.42); pics.style.opacity=s<A||jump?0:out((s-A)/.12)*(1-fall*.85); pics.style.transform='translate(-50%,-50%) scale('+(mix(.965,.99,cl((s-A)/(B-A)))*(1-fall)).toFixed(4)+') rotate('+(fall*38).toFixed(2)+'deg)';
+      const fall=inn((s-B+.06)/.42); pics.style.opacity=s<A||jump?0:out((s-A)/.12)*(1-fall*.85); pics.style.transform='translate(-50%,-50%) scale('+(.985*(1-fall)).toFixed(4)+') rotate('+(fall*38).toFixed(2)+'deg)';
       const rv=(s-C-.02)/.55, go=cl((s-E+.02)/.34); logo.style.setProperty('--m',(cl(rv)*150-25).toFixed(1)+'%'); logo.style.opacity=rv<=0?0:1-go; logo.style.filter=go>0?'blur('+(go*9).toFixed(1)+'px)':'none';
+      const tilt=soft((s-.2)/(E-.2)), flat=mix(mix(.94,.30,tilt),0,Math.pow(cl((s-E)/.98),1.3)); // from above, to edge on
+      chart(s,mix(cx,p.x,glide),mix(cy,p.y,glide),mix(R*mix(1,.86,close),p.r*.62,glide),flat,mix(mix(-.62,-.22,tilt),0,glide),soft((s-B)/.7),soft((s-F+.22)/.5));
       if(s>=E+.34)words(); if(s>=F-.34)light(); if(s>F+.45)return end();
       requestAnimationFrame(tick)};
     requestAnimationFrame(tick);
