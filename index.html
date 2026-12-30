@@ -243,6 +243,10 @@ canvas.code{position:absolute;inset:0;display:block;width:100%;height:100%;color
 .mos .t video{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--spring)}
 .mos .t:hover video{transform:scale(1.035)}
 .mos .t::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(3,5,6,.28),transparent 42%);box-shadow:0 0 0 1px rgba(10,10,10,.08) inset;border-radius:inherit}
+/* a light film: no shading over it, sound button clear of the name line */
+.mos .t.lite{background:#f6f4ee}
+.mos .t.lite::after{background:none}
+.mos .t.lite .snd{top:10px;bottom:auto}
 .mos .t em{position:absolute;z-index:1;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:rgba(3,5,6,.62);color:var(--snow);font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.02em}
 .mos .t em svg{width:13px;height:13px}
 @media (min-width:860px){
@@ -728,7 +732,7 @@ footer nav a:active{transform:none}
         <div class="sbtns"><a class="btn b-dark" href="launch-videos.html" aria-label="Learn more about launch videos">Learn more <svg><use href="#chev"/></svg></a><a class="btn b-soft" href="#book">Work with us</a></div>
       </div>
       <div class="mos">
-        <span class="t wide"><video muted loop playsinline preload="none" data-poster="assets/svc/launch-showreel.jpg?v=2" data-src="assets/svc/launch-showreel.mp4?v=3" aria-label="ORGN showreel"></video><button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 20 20"><path d="M3 7.800v4.400h2.800L9.500 15.500v-11L5.800 7.800z"/><path class="w" d="M12.500 7.300a3.800 3.800 0 010 5.400M14.800 5a7 7 0 010 10"/><path class="x" d="M12.800 8l4 4M16.800 8l-4 4"/></svg></button></span>
+        <span class="t wide lite"><video muted loop playsinline preload="none" data-poster="assets/svc/launch-perplexity.webp" data-src="assets/films/perplexity.mp4" aria-label="Makes sense, a concept film for Perplexity"></video><button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 20 20"><path d="M3 7.800v4.400h2.800L9.500 15.500v-11L5.800 7.800z"/><path class="w" d="M12.500 7.300a3.800 3.800 0 010 5.400M14.800 5a7 7 0 010 10"/><path class="x" d="M12.800 8l4 4M16.800 8l-4 4"/></svg></button></span>
       </div>
     </article>
   </div>
