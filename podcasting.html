@@ -886,11 +886,18 @@ var end=function(){i.remove()};t.finished.then(end,end)});
 (()=>{
   const d=document.getElementById('vdlg'); if(!d||!d.showModal)return;
   const v=d.querySelector('video'); let from=null;
-  document.querySelectorAll('a[data-clip]').forEach(a=>a.addEventListener('click',e=>{
+  // the first frame shows at once; the clip starts loading when the mouse rests on its cover, never before that
+  const ready=a=>{const f=a.getAttribute('href'); if(d.open||v.getAttribute('src')===f)return; v.poster=f.replace('.mp4','-first.webp'); v.preload='auto'; v.src=f};
+  let rest=0;
+  document.querySelectorAll('a[data-clip]').forEach(a=>{
+    a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){clearTimeout(rest);rest=setTimeout(ready,140,a)}});
+    a.addEventListener('pointerleave',()=>clearTimeout(rest));
+    a.addEventListener('click',e=>{
     if(e.metaKey||e.ctrlKey||e.shiftKey)return; e.preventDefault();
     for(const t of ['small','b'])d.querySelector(t).textContent=a.querySelector(t).textContent;
-    from=e.detail>0?a:null; v.src=a.getAttribute('href'); d.showModal(); v.focus({preventScroll:true}); v.play().catch(()=>{});
-  }));
+    from=e.detail>0?a:null; clearTimeout(rest); ready(a); d.showModal(); v.focus({preventScroll:true}); v.play().catch(()=>{});
+    });
+  });
   d.querySelector('.rx').addEventListener('click',()=>d.close());
   d.addEventListener('click',e=>{if(e.target===d)d.close()});
   d.addEventListener('close',()=>{v.pause(); v.removeAttribute('src'); v.load(); const f=from; from=null; if(f)requestAnimationFrame(()=>f.blur())});
