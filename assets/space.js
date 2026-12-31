@@ -3,13 +3,36 @@
 //   reels   curated content: our real reels orbit the one that is playing, in two rings, and a rocket swings round it
 //   launch  launch videos: a rocket follows its planned path over the horizon
 //   stars   case studies: one star per follower of our own page, 789 growing to 13,000
-//   milky   the dark sections further down: the Milky Way behind our work
+//   milky   the dark sections further down: the Milky Way behind our work. data-rocket sends a rocket up behind the sliders
 (()=>{
  const start=cv=>{
   const host=cv.parentElement,scene=cv.dataset.scene,anchor=scene==='milky'?host:host.querySelector('.plan,.reel-pl,.toc');
   const gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'});if(!gl||!anchor)return;
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const VS='#version 300 es\nin vec4 p;void main(){gl_Position=vec4(p.xy,0.,1.);}';
+  const RK=`// the rocket itself. q from its tail, ax the way it points, back and d along and off its path, W the colour of its light, fo how solid
+void rocket(inout vec3 col,vec2 q,vec2 ax,float len,float back,float d,vec3 W,float fo){vec2 sd2=vec2(-ax.y,ax.x);float t=dot(q,ax)/len,n=dot(q,sd2)/len,an=abs(n),pw=1./(len*D);
+    if(t>-1.9&&t<1.3&&an<1.){
+      // the flame and the light it throws around it
+      float fk=.86+.14*sin(T*41.)*sin(T*27.),ft=max(back/len-.02,0.),nf=d/len,fw=.050*(1.-ft/.78)+.004;
+      col+=fo*step(t,.0)*step(ft,.78)*fk*(vec3(1.,.97,.92)*2.3*exp(-nf*nf/(fw*fw*.35))*smoothstep(.42,.0,ft)+W*1.1*exp(-nf*nf/(fw*fw))*smoothstep(.78,.0,ft));
+      col+=fo*W*1.08*fk*(.46*exp(-length(vec2(t+.05,n))*8.)+.10*exp(-length(vec2(t+.05,n))*2.4));
+      // light from the upper left, and the warm glow of the horizon from below
+      vec2 LT=vec2(-.56,-.62);float ld=dot(sd2,LT),lw=sd2.y,ro=T*.22;
+      float w=.080*(t<.64?smoothstep(-.10,.07,t)*.22+.78:pow(max(1.-pow((t-.64)/.36,2.),0.),.70));if(t<0.||t>1.)w=0.;
+      float sp=clamp((.28-t)/.21,0.,1.)*.118,c1=max(abs(cos(ro)),abs(sin(ro))),fin=smoothstep(pw,-pw,an-.076-sp*c1)*smoothstep(-pw,pw,t+.05-.32*max(an-.08,0.))*step(t,.28),sg=n<0.?-1.:1.;
+      col=mix(col,vec3(.60,.62,.66)*(.42+.50*max(sg*ld,0.)+.12)+W*(.24*smoothstep(.12,-.04,t)+.10*max(sg*lw,0.)),fin*fo);
+      float bell=smoothstep(pw,-pw,an-(.040-.35*t*.5))*step(-.05,t)*step(t,.0);col=mix(col,vec3(.24,.20,.17),bell*fo);
+      if(w>0.){float x=clamp(n/w,-1.,1.),z=sqrt(1.-x*x),df=.13+1.12*pow(clamp(x*ld+.55*z,0.,1.),1.1);
+
+#define BD(a,b) smoothstep(-pw,pw,t-a)*smoothstep(pw,-pw,t-b)
+        vec3 b=vec3(1.,1.,1.02)*df;
+        b*=1.-.82*(BD(.055,.080));b*=1.-.86*(BD(.585,.622));b*=1.-.45*(BD(.340,.346));b*=1.-.45*(BD(.200,.205));b*=1.-.30*(BD(.470,.474));
+        b=mix(b,vec3(.05,.06,.08)+vec3(.5,.58,.7)*pow(z,6.)*.35,smoothstep(.026,.026-pw*1.6,length(vec2(t-.70,n)))); // window
+        b+=vec3(1.,1.,1.)*.55*pow(clamp(x*ld*1.1+.72*z,0.,1.),14.);
+        b+=W*1.05*(.42*pow(max(x*lw,0.),2.)+.22*smoothstep(.24,0.,t)*z);
+        col=mix(col,b,smoothstep(pw,-pw,an-w)*fo);}}}
+`;
   const HEAD=`#version 300 es
 precision highp float;precision highp sampler2D;out vec4 o;
 uniform vec2 R,A,B,M;uniform float T,L,D,F,P;uniform sampler2D N,K;
@@ -48,7 +71,7 @@ voice:`void main(){vec2 f=vec2(gl_FragCoord.x,R.y*D-gl_FragCoord.y)/D;vec3 col=s
   if(r<1.)col*=smoothstep(.98,1.,r);
   col*=smoothstep(0.,.16,L*1.16-abs(th)*2.*step(.9,r)*step(r,2.1));
   o=vec4(done(col),1.);}`,
-reels:`uniform float Q;uniform vec4 C[14],E;uniform vec3 Z;
+reels:RK+`uniform float Q;uniform vec4 C[14],E;uniform vec3 Z;
 float ov(vec2 q){q=pow(abs(q)+1e-4,vec2(2.2));return pow(q.x+q.y,1./2.2);} // a hair squarer than an ellipse, so no reel slips behind the film
 void main(){vec2 f=vec2(gl_FragCoord.x,R.y*D-gl_FragCoord.y)/D;vec3 col=sky(f);
   vec2 e=(f-A-vec2(0.,Z.x))/E.xy,e2=(f-A-vec2(0.,Z.y))/E.zw;float H=E.y;float r=ov(e),th=atan(e.x,-e.y)/TAU,px=1./(H*D);
@@ -84,30 +107,10 @@ void main(){vec2 f=vec2(gl_FragCoord.x,R.y*D-gl_FragCoord.y)/D;vec3 col=sky(f);
     float back=hd-s;if(back>-2.&&abs(d)<70.){float n=textureLod(N,vec2(s*.0016,T*.010),0.).r,n2=textureLod(N,vec2(s*.009,d*.010+T*.02),0.).r,w=2.2+back*.013*(.5+n),dd=d+(n-.5)*back*.045,fd=exp(-back/(all*.17))*smoothstep(-2.,6.,back)*here*after;
       col+=mix(vec3(1.,.93,.84),vec3(.95,.68,.46),smoothstep(0.,all*.2,back))*fd*(.80*exp(-dd*dd/(w*w))*(.6+.7*n2)+.13*exp(-abs(dd)/(w*3.2)));}
     vec2 ax,P0;if(hd<SL){ax=u;P0=C0-vec2(u.y,-u.x)*r+u*(hd-SL);}else if(hd<SL+SA){float g=al+(hd-SL)/r;ax=vec2(cos(g),-sin(g));P0=C0+r*vec2(sin(g),cos(g));}else{ax=vec2(0.,-1.);P0=C0+vec2(r,-(hd-SL-SA));}
-    len*=mix(1.,.86,clamp(hd/all,0.,1.));q=f-P0;vec2 sd2=vec2(-ax.y,ax.x);float t=dot(q,ax)/len,n=dot(q,sd2)/len,an=abs(n),pw=1./(len*D);
-    if(hd<all+len*2.&&t>-1.9&&t<1.3&&an<1.){float fo=gone;
-      // the flame and the light it throws around it
-      float fk=.86+.14*sin(T*41.)*sin(T*27.),ft=max(back/len-.02,0.),nf=d/len,fw=.050*(1.-ft/.78)+.004;
-      col+=fo*step(t,.0)*step(ft,.78)*fk*(vec3(1.,.97,.92)*2.3*exp(-nf*nf/(fw*fw*.35))*smoothstep(.42,.0,ft)+vec3(1.,.66,.36)*1.1*exp(-nf*nf/(fw*fw))*smoothstep(.78,.0,ft));
-      col+=fo*vec3(1.,.70,.44)*fk*(.46*exp(-length(vec2(t+.05,n))*8.)+.10*exp(-length(vec2(t+.05,n))*2.4));
-      // light from the upper left, and the warm glow of the horizon from below
-      vec2 LT=vec2(-.56,-.62);float ld=dot(sd2,LT),lw=sd2.y,ro=T*.22;
-      float w=.080*(t<.64?smoothstep(-.10,.07,t)*.22+.78:pow(max(1.-pow((t-.64)/.36,2.),0.),.70));if(t<0.||t>1.)w=0.;
-      float sp=clamp((.28-t)/.21,0.,1.)*.118,c1=max(abs(cos(ro)),abs(sin(ro))),fin=smoothstep(pw,-pw,an-.076-sp*c1)*smoothstep(-pw,pw,t+.05-.32*max(an-.08,0.))*step(t,.28),sg=n<0.?-1.:1.;
-      col=mix(col,vec3(.60,.62,.66)*(.42+.50*max(sg*ld,0.)+.12)+vec3(1.,.62,.36)*(.24*smoothstep(.12,-.04,t)+.10*max(sg*lw,0.)),fin*fo);
-      float bell=smoothstep(pw,-pw,an-(.040-.35*t*.5))*step(-.05,t)*step(t,.0);col=mix(col,vec3(.24,.20,.17),bell*fo);
-      if(w>0.){float x=clamp(n/w,-1.,1.),z=sqrt(1.-x*x),df=.13+1.12*pow(clamp(x*ld+.55*z,0.,1.),1.1);
-
-#define BD(a,b) smoothstep(-pw,pw,t-a)*smoothstep(pw,-pw,t-b)
-        vec3 b=vec3(1.,1.,1.02)*df;
-        b*=1.-.82*(BD(.055,.080));b*=1.-.86*(BD(.585,.622));b*=1.-.45*(BD(.340,.346));b*=1.-.45*(BD(.200,.205));b*=1.-.30*(BD(.470,.474));
-        b=mix(b,vec3(.05,.06,.08)+vec3(.5,.58,.7)*pow(z,6.)*.35,smoothstep(.026,.026-pw*1.6,length(vec2(t-.70,n)))); // window
-        b+=vec3(1.,1.,1.)*.55*pow(clamp(x*ld*1.1+.72*z,0.,1.),14.);
-        b+=vec3(1.,.70,.44)*(.42*pow(max(x*lw,0.),2.)+.22*smoothstep(.24,0.,t)*z);
-        col=mix(col,b,smoothstep(pw,-pw,an-w)*fo);}}}
+    len*=mix(1.,.86,clamp(hd/all,0.,1.));if(hd<all+len*2.)rocket(col,f-P0,ax,len,back,d,vec3(1.,.67,.38),gone);}
   col*=smoothstep(0.,.5,L*1.5-abs(f.x-A.x)/R.x);
   o=vec4(done(col),1.);}`,
-milky:`float fb(vec2 p){return .52*textureLod(N,p,0.).r+.28*textureLod(N,p*2.3+.31,0.).r+.20*textureLod(N,p*5.7+.67,0.).r;}
+milky:RK+`float fb(vec2 p){return .52*textureLod(N,p,0.).r+.28*textureLod(N,p*2.3+.31,0.).r+.20*textureLod(N,p*5.7+.67,0.).r;}
 void main(){vec2 f=vec2(gl_FragCoord.x,R.y*D-gl_FragCoord.y)/D;float U=max(R.x,900.);
   vec2 p=(f-vec2(R.x*.5,R.y*F))/U;float cs=cos(.30),sn=sin(.30);p=vec2(cs*p.x-sn*p.y,sn*p.x+cs*p.y);
   float t=T*.0011;vec2 w=vec2(p.x*.55+t,p.y*.9);float n=fb(w*1.1+.12*vec2(fb(w*1.7),fb(w*1.7+.5)));
@@ -122,6 +125,12 @@ void main(){vec2 f=vec2(gl_FragCoord.x,R.y*D-gl_FragCoord.y)/D;float U=max(R.x,9
     if(h<(.10+.55*cl)*band*(1.-dust)){float m=h1(i+4.4),d=length(q-i-.5-.7*(vec2(h1(i+1.),h1(i+2.))-.5))*s;col+=mix(vec3(.82,.88,1.),vec3(.95,.95,.96),h1(i+8.))*(.10+.62*m*m*m*m)*exp(-d*d/(k==0?.30:.50));}}
   vec3 st=sky(f);col+=mix(vec3(dot(st,vec3(.3,.59,.11))),st,.3)*(1.-.6*dust); // silver, not gold
   col*=mix(1.,.62,exp(-pow((f.y-B.x)/92.,2.)-pow((f.x-R.x*.5)/330.,2.))); // calm behind the heading
+  // the rocket: off the lower horizon, up behind the sliders, out beside the heading. Longer than a row of cards is tall, so part of it always shows
+  if(M.x>=0.){float ph=step(R.x,600.),xe=R.x*.5+min(R.x*mix(.355,.424,ph),640.),run=min(R.x*mix(.25,.42,ph),420.),len=ph>.5?132.:R.x<1100.?210.:248.,r=(run*run+R.y*R.y)/(2.*run);
+    vec2 C0=vec2(xe-r,0.),q=f-C0;float g0=asin(R.y/r),all=r*(g0+asin((len*.2)/r)),k=M.x/M.y,hd=mix(-len*.62,all,k*1.32-.32*k*k),s=r*(g0-atan(q.y,q.x)),d=length(q)-r,back=hd-s;
+    if(back>-2.&&abs(d)<90.){float n=textureLod(N,vec2(s*.0016,T*.010),0.).r,n2=textureLod(N,vec2(s*.009,d*.010+T*.02),0.).r,w=3.+back*.015*(.5+n),dd=d+(n-.5)*back*.05,fd=1.15*exp(-back/(all*.30))*smoothstep(-2.,6.,back)*exp(-max(0.,hd-all)/all*7.);
+      col+=mix(vec3(1.,.96,.90),vec3(.66,.70,.78),smoothstep(0.,all*.2,back))*fd*(.80*exp(-dd*dd/(w*w))*(.6+.7*n2)+.15*exp(-abs(dd)/(w*3.2)));}
+    float g=g0-hd/r;rocket(col,f-C0-r*vec2(cos(g),sin(g)),vec2(sin(g),-cos(g)),len,back,d,vec3(.98,.80,.62),1.);}
   o=vec4(done(col*smoothstep(0.,1.,L)),1.);}`,
 launch:`void main(){vec2 f=vec2(gl_FragCoord.x,R.y*D-gl_FragCoord.y)/D;vec3 col=sky(f);
   bool wide=A.x-B.x>R.x*.3;
@@ -184,10 +193,10 @@ void main(){float r=p.x,th=p.y-T*.022*pow(max(r,.15),-1.),born=smoothstep(p.w,p.
       sum+=amp;amp*=.55}
     for(let i=0;i<n*n;i++)img[i]=255*Math.min(1,Math.max(0,(acc[i]/sum-.5)*1.5+.5));
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,n,n,0,gl.RED,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}
-  let pics=0,W=0,H=0,dpr=1,vis=true,raf=0,last=0,L=still?1:0,T=scene==='launch'?0:scene==='voice'?3:20,mx=0,my=0,tx=0,ty=0,P=0,want=0,idle=0;const N14=14,sat=new Float32Array(N14*4);
+  let pics=0,W=0,H=0,dpr=1,vis=true,raf=0,last=0,L=still?1:0,T=scene==='launch'?0:scene==='voice'?3:20,mx=0,my=0,tx=0,ty=0,P=0,want=0,idle=0;let fly=-1;const FLY=cv.parentElement.offsetWidth>600?10.5:9,N14=14,sat=new Float32Array(N14*4);
   if(scene==='reels'){const im=new Image();im.onload=()=>{gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.activeTexture(gl.TEXTURE0);pics=still?1:.001;if(!raf)draw()};im.src='assets/space-reels.webp?1'}
   const G=[0,0,0,0],set=(p)=>{gl.useProgram(p.pr);gl.uniform2f(p.u.R,W,H);gl.uniform2f(p.u.A,G[0],G[1]);gl.uniform2f(p.u.B,G[2],G[3]);gl.uniform1f(p.u.D,dpr);gl.uniform1f(p.u.T,T);gl.uniform1f(p.u.L,scene==='stars'?L:L*L*(3-2*L));
-    gl.uniform1f(p.u.F,scene==='launch'||scene==='reels'?+still:scene==='milky'?.47:scene==='stars'?(W>820?2.55:2.2):0);gl.uniform1i(p.u.N,0);gl.uniform1i(p.u.K,1);gl.uniform1f(p.u.Q,pics);gl.uniform2f(p.u.M,mx,my);gl.uniform1f(p.u.P,P);
+    gl.uniform1f(p.u.F,scene==='launch'||scene==='reels'?+still:scene==='milky'?.47:scene==='stars'?(W>820?2.55:2.2):0);gl.uniform1i(p.u.N,0);gl.uniform1i(p.u.K,1);gl.uniform1f(p.u.Q,pics);scene==='milky'?gl.uniform2f(p.u.M,fly<0?-1:still?FLY*.60:fly%(FLY+2),FLY):gl.uniform2f(p.u.M,mx,my);gl.uniform1f(p.u.P,P);
     if(scene==='reels'){const X=G[2],Y=G[3],big=W>600,th=X*(big?.17:.158),o=[],
         // inner orbit: six reels, closer and quicker. Outer orbit: eight, slower. near/far = how far below and above the film each one passes
         O=[{n:6,s:big?1.52:1.29,near:Y+th+X*(big?.20:.32),far:Y+th*.62+X*(big?.18:.34),v:.052,p:.2,id:[3,7,5,11,8,1]},{n:8,s:big?1.82:1.55,near:Y+th*3+X*(big?.29:.41),far:Y+th*1.86+X*(big?.27:.43),v:.033,p:.46,id:[15,6,2,13,0,14,12,10]}];
@@ -200,12 +209,14 @@ void main(){float r=p.x,th=p.y-T*.022*pow(max(r,.15),-1.),born=smoothstep(p.w,p.
   const draw=()=>{gl.disable(gl.BLEND);gl.bindVertexArray(quad);set(bg);gl.drawArrays(gl.TRIANGLES,0,3);
     if(pts){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.bindVertexArray(vao);set(pts);gl.drawArrays(gl.POINTS,0,COUNT)}};
   const LEN={voice:1.8,reels:1.8,launch:1.6,stars:7,milky:1.6}[scene];
-  const loop=t=>{const dt=last?Math.min(.05,(t-last)/1000):0;last=t;L=Math.min(1,L+dt/LEN);if(scene!=='launch'||L>.7)T+=dt;if(scene==='voice'){if(want&&performance.now()-idle>(want>1?1100:6000))want=0;const e=1-Math.exp(-dt*9);mx+=(tx-mx)*e;my+=(ty-my)*e;P+=((want?1:0)-P)*(1-Math.exp(-dt*(want?6:2.2)))}
+  const loop=t=>{const dt=last?Math.min(.05,(t-last)/1000):0;last=t;L=Math.min(1,L+dt/LEN);if(scene!=='launch'||L>.7)T+=dt;if(fly>=0)fly+=dt;if(scene==='voice'){if(want&&performance.now()-idle>(want>1?1100:6000))want=0;const e=1-Math.exp(-dt*9);mx+=(tx-mx)*e;my+=(ty-my)*e;P+=((want?1:0)-P)*(1-Math.exp(-dt*(want?6:2.2)))}
     if(pics&&pics<1)pics=Math.min(1,pics+dt/.9);draw();raf=vis&&!document.hidden?requestAnimationFrame(loop):0};
   const go=()=>{if(vis&&!raf&&!still&&!document.hidden){last=0;raf=requestAnimationFrame(loop)}};
   if(scene==='voice'&&!still){const mv=e=>{const b=host.getBoundingClientRect();tx=e.clientX-b.left;ty=e.clientY-b.top;if(P<.03){mx=tx;my=ty}want=e.pointerType==='touch'?2:1;idle=performance.now();
       // only when the arrow is near the ring; over the headline the two voices carry on
       if(Math.hypot(tx-G[0],ty-G[1])>G[2]*2.35)want=0};host.addEventListener('pointermove',mv,{passive:true});host.addEventListener('pointerdown',mv,{passive:true});host.addEventListener('pointerleave',()=>{want=0})}
+  // it takes off each time the section reaches the middle of the screen
+  if('rocket' in cv.dataset){if(still)fly=1;else new IntersectionObserver(es=>{fly=es[es.length-1].isIntersecting?0:-1},{rootMargin:'-42% 0px -42% 0px'}).observe(host)}
   new ResizeObserver(size).observe(host);new ResizeObserver(size).observe(anchor);size();cv.classList.add('on');
   new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;go()}).observe(host);document.addEventListener('visibilitychange',go);go();
  };
