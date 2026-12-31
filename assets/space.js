@@ -1,6 +1,6 @@
 // hero backgrounds of the inner pages. Same space as the home page, one scene per page, each about what the page sells:
 //   voice   podcasting: the ring of light is a live waveform around the studio table, one side speaks, the other answers
-//   reels   curated content: our real reels orbit the one that is playing, in two rings
+//   reels   curated content: our real reels orbit the one that is playing, in two rings, and a rocket climbs behind it
 //   launch  launch videos: a rocket follows its planned path over the horizon
 //   stars   case studies: one star per follower of our own page, 789 growing to 13,000
 //   milky   the dark sections further down: the Milky Way behind our work
@@ -67,6 +67,27 @@ void main(){vec2 f=vec2(gl_FragCoord.x,R.y*D-gl_FragCoord.y)/D;vec3 col=sky(f);
   col+=vec3(1.,.80,.60)*.05*side*exp(-abs(r-1.)*8.);
   float r2=ov(e2),s2=.78+.40*cos(TAU*(atan(e2.x,-e2.y)/TAU-.30)),d2=(r2-1.)/max(1.1/(E.w*D),.0012);col+=vec3(1.,.92,.82)*.34*s2*exp(-d2*d2)+vec3(1.,.82,.64)*.022*s2*exp(-abs(r2-1.)*9.);
   float cl=A.x-B.x;if(cl>R.x*.3)col=mix(sky(f),col,smoothstep(cl-B.x*1.15,cl-B.x*.55,f.x));else col=mix(sky(f),col,smoothstep(A.y-B.y-B.x*.78,A.y-B.y-B.x*.40,f.y));
+  // the rocket: up from the horizon, behind the film, out over the top, smaller as it goes
+  {bool wide=cl>R.x*.3;float yb=R.y-10.,yt=wide?-130.:A.y-B.y-B.x*1.05,hy=yb-yt,k=F>.5?.27:mod(T-21.6,27.)/10.5,hd=k*(.66+.34*k),v=(yb-f.y)/hy;
+    float X=A.x+B.x*(-.52+.15*v+1.1*v*v),sl=B.x*(.15+2.2*v)/hy,d=(f.x-X)/sqrt(1.+sl*sl),back=(hd-v)*hy,out1=wide?1.:smoothstep(1.,.80,v);
+    // the trail thins out and drifts as it cools
+    if(back>-2.&&abs(d)<60.){float n=textureLod(N,vec2(v*1.7,T*.010),0.).r,n2=textureLod(N,vec2(v*7.,d*.010+T*.02),0.).r,w=1.2+max(back,0.)*.012*(.5+n),dd=d+(n-.5)*max(back,0.)*.05,fd=exp(-max(back,0.)/(hy*.24))*smoothstep(-2.,6.,back)*out1;
+      col+=mix(vec3(1.,.93,.84),vec3(.92,.66,.45),smoothstep(0.,hy*.22,back))*fd*(.62*exp(-dd*dd/(w*w))*(.6+.7*n2)+.10*exp(-abs(dd)/(w*3.2)));}
+    float s1=B.x*(.15+2.2*hd)/hy;vec2 ax=normalize(vec2(s1,-1.)),q=f-vec2(A.x+B.x*(-.52+.15*hd+1.1*hd*hd),yb-hd*hy);float len=(wide?88.:54.)*mix(1.04,.62,clamp(hd,0.,1.)),t=dot(q,ax)/len,n=dot(q,vec2(-ax.y,ax.x))/len,an=abs(n),pw=1./(len*D);
+    if(hd<1.25&&t>-1.6&&t<1.2&&an<.8){float fo=wide?1.:smoothstep(.98,.82,hd);
+      float fk=.86+.14*sin(T*41.)*sin(T*27.),ft=max(-t-.02,0.),fw=.046*(1.-ft/.9)+.004;
+      col+=fo*step(t,.0)*step(ft,.9)*fk*(vec3(1.,.96,.90)*1.7*exp(-n*n/(fw*fw*.35))*smoothstep(.42,.0,ft)+vec3(1.,.66,.36)*.8*exp(-n*n/(fw*fw))*smoothstep(.9,.0,ft));
+      col+=fo*vec3(1.,.70,.44)*fk*(.30*exp(-length(vec2(t+.05,n))*9.)+.06*exp(-length(vec2(t+.05,n))*2.6));
+      float ro=T*.22,w=.078*(t<.66?smoothstep(-.10,.07,t)*.25+.75:pow(max(1.-pow((t-.66)/.34,2.),0.),.72));if(t<0.||t>1.)w=0.;
+      // fins, turning slowly with the body
+      float sp=clamp((.27-t)/.20,0.,1.)*.115,c1=max(abs(cos(ro)),abs(sin(ro))),fin=smoothstep(pw,-pw,an-.074-sp*c1)*smoothstep(-pw,pw,t+.045-.30*max(an-.078,0.))*step(t,.27);
+      col=mix(col,vec3(.52,.53,.56)*(n<0.?.92:.30)+vec3(1.,.62,.36)*.20*smoothstep(.12,-.04,t),fin*fo);
+      float bell=smoothstep(pw,-pw,an-(.036-.35*t*.5))*step(-.045,t)*step(t,.0);col=mix(col,vec3(.20,.17,.15),bell*fo);
+      if(w>0.){float x=clamp(n/w,-1.,1.),z=sqrt(1.-x*x),df=.07+.98*pow(clamp(-.70*x+.62*z,0.,1.),1.15);
+        vec3 b=vec3(1.,1.01,1.04)*df;float a1=smoothstep(-pw,pw,t-.055)*smoothstep(pw,-pw,t-.078),a2=smoothstep(-pw,pw,t-.60)*smoothstep(pw,-pw,t-.632),a3=smoothstep(-pw,pw,t-.36)*smoothstep(pw,-pw,t-.366);
+        b*=1.-.80*a1;b*=1.-.84*a2;b*=1.-.5*a3;
+        b+=vec3(1.,.74,.50)*(.34*pow(max(x,0.),3.)+.16*smoothstep(.22,0.,t)*z);
+        col=mix(col,b,smoothstep(pw,-pw,an-w)*fo);}}}
   // the covers, far ones first
   for(int k=0;k<14;k++){vec4 c=C[k];float id=floor(c.w),far=fract(c.w)*2.;vec2 hs=vec2(.5614,1.)*c.z,u=f-c.xy;float rd=c.z*.11;vec2 b=abs(u)-hs+rd;float sd=length(max(b,0.))+min(max(b.x,b.y),0.)-rd;
     if(sd<c.z*.5){float z=clamp(c.z/Z.z*2.63-1.63,0.,1.); // 0 far, 1 near
@@ -156,7 +177,7 @@ void main(){float r=p.x,th=p.y-T*.022*pow(max(r,.15),-1.),born=smoothstep(p.w,p.
   let pics=0,W=0,H=0,dpr=1,vis=true,raf=0,last=0,L=still?1:0,T=scene==='launch'?0:scene==='voice'?3:20,mx=0,my=0,tx=0,ty=0,P=0,want=0,idle=0;const N14=14,sat=new Float32Array(N14*4);
   if(scene==='reels'){const im=new Image();im.onload=()=>{gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.activeTexture(gl.TEXTURE0);pics=still?1:.001;if(!raf)draw()};im.src='assets/space-reels.webp?1'}
   const G=[0,0,0,0],set=(p)=>{gl.useProgram(p.pr);gl.uniform2f(p.u.R,W,H);gl.uniform2f(p.u.A,G[0],G[1]);gl.uniform2f(p.u.B,G[2],G[3]);gl.uniform1f(p.u.D,dpr);gl.uniform1f(p.u.T,T);gl.uniform1f(p.u.L,scene==='stars'?L:L*L*(3-2*L));
-    gl.uniform1f(p.u.F,scene==='launch'?+still:scene==='milky'?.47:scene==='reels'?(W>820?1.52:1.25):scene==='stars'?(W>820?2.55:2.2):0);gl.uniform1i(p.u.N,0);gl.uniform1i(p.u.K,1);gl.uniform1f(p.u.Q,pics);gl.uniform2f(p.u.M,mx,my);gl.uniform1f(p.u.P,P);
+    gl.uniform1f(p.u.F,scene==='launch'||scene==='reels'?+still:scene==='milky'?.47:scene==='stars'?(W>820?2.55:2.2):0);gl.uniform1i(p.u.N,0);gl.uniform1i(p.u.K,1);gl.uniform1f(p.u.Q,pics);gl.uniform2f(p.u.M,mx,my);gl.uniform1f(p.u.P,P);
     if(scene==='reels'){const X=G[2],Y=G[3],big=W>600,th=X*(big?.17:.158),o=[],
         // inner orbit: six reels, closer and quicker. Outer orbit: eight, slower. near/far = how far below and above the film each one passes
         O=[{n:6,s:big?1.52:1.29,near:Y+th+X*(big?.20:.32),far:Y+th*.62+X*(big?.18:.34),v:.052,p:.2,id:[3,7,5,11,8,1]},{n:8,s:big?1.82:1.55,near:Y+th*3+X*(big?.29:.41),far:Y+th*1.86+X*(big?.27:.43),v:.033,p:.46,id:[15,6,2,13,0,14,12,10]}];

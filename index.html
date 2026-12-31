@@ -1040,7 +1040,7 @@ var end=function(){i.remove()};t.finished.then(end,end)});
         <dl class="facts">
           <div><dt>Signups</dt><dd>570</dd></div>
           <div><dt>Videos published</dt><dd>8</dd></div>
-          <div><dt>Views</dt><dd>2.7M</dd></div>
+          <div><dt>Views</dt><dd>3.1M</dd></div>
           <div><dt>Timeframe</dt><dd>29 days</dd></div>
         </dl>
         <a class="btn b-soft cs-link" href="case-studies.html#waqademy">Read the case study <svg><use href="#chev"/></svg></a>
@@ -1158,7 +1158,7 @@ var end=function(){i.remove()};t.finished.then(end,end)});
   </div>
 </section>
 
-<script src="assets/space.js?4" defer></script>
+<script src="assets/space.js?5" defer></script>
 <script>
 (()=>{
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1192,7 +1192,7 @@ vec4 disc(float u,vec3 q,vec3 e,float w){
   vec3 v=vec3(cos(th*6.2831853),0.,-sin(th*6.2831853));float bt=sqrt(.5/(r-1.)),dp=sqrt(1.-1.5/r)/(1.-bt*dot(v,e));
   float bo=pow(dp*1.22,1.15),tk=clamp(pow(IN/r,.62)*(.55+.45*dp*1.2),0.,1.3);
   vec3 c=mix(vec3(.90,.47,.25),vec3(1.,.76,.52),smoothstep(.36,.66,tk));c=mix(c,vec3(1.,.95,.88),smoothstep(.62,1.02,tk));
-  float lit=smoothstep(0.,.2,L*1.2-abs(th)*2.);
+  float lit=smoothstep(0.,1.3,L*2.3-abs(th)*2.);
   return vec4(mix(vec3(dot(c,vec3(.3,.55,.15))),c,.92)*g*bo*lit*1.16,clamp((.25+.9*lane)*edge*smoothstep(0.,.07,x)*1.1,0.,.93)*lit);
 }
 void main(){
@@ -1391,19 +1391,19 @@ void main(){float v=h.x,r=abs(h.y);
       if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE&&hdr){hdr=false;size()} };
     const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,4), io=x=>x<0?0:x>1?1:x*x*(3-2*x), bind=(n,x)=>{gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,x)}, tri=()=>gl.drawArrays(gl.TRIANGLES,0,3);
     // the camera: wide on the hole, then it pushes in until it flies beside the ship, stays a while, and falls back. c: 0 wide, 1 with the ship
-    let lead=9; const LAP=64, DUR=56, GO=9.6, BACK=29, sm=x=>{x=x<0?0:x>1?1:x;return x*x*x*(x*(6*x-15)+10)}, mix=(a,b,k)=>a+(b-a)*k;
+    let lead=9, held=null; const LAP=64, DUR=56, GO=9.6, BACK=29, sm=x=>{x=x<0?0:x>1?1:x;return x*x*x*(x*(6*x-15)+10)}, mix=(a,b,k)=>a+(b-a)*k;
     const lap=s=>{const k=s-1.5; return k<0?-1:k<LAP?k+lead:(k-LAP)%LAP}, V={};
     const cam=s=>{const t=lap(s), c=still?0:sm((t-GO)/5.6)*(1-sm((t-BACK)/6.4)), z=Math.pow(P.n.j/P.k,c), n=(z-1)/(P.n.j/P.k-1), k=c*.45+n*.55, w=Math.max(0,t-GO-4)*c; // things close by shift more the nearer we get
       V.c=c; V.n=n; V.x=mix(P.x,P.n.hx-w*P.r*.018,1-Math.pow(1-k,1.9)); V.y=mix(P.y,P.n.hy,Math.pow(k,1.7)); // round the headline, not across it
       const q=!P.side||c<=0||c>=1?1:1-sm(Math.min(c/.17,(1-c)/.10)); if(q!==V.q){V.q=q; q<1?sub.style.setProperty('opacity',q.toFixed(3),'important'):sub.style.removeProperty('opacity')}; V.r=P.r*mix(1,P.n.g+w*.008,k); V.z=mix(P.z,P.z-5,k)};
     const scene=(now,s,w,h,k,half)=>{
-      const a=ease((s-.38)/2.5); gl.viewport(0,0,w,h); gl.useProgram(P1.p); const u=P1;
+      const a=sm((s-.15)/3.1); gl.viewport(0,0,w,h); gl.useProgram(P1.p); const u=P1;
       gl.uniform2f(u.R,w,h); gl.uniform2f(u.C,V.x*k,(H-V.y)*k); gl.uniform1f(u.S,V.r/2.598*k); gl.uniform1f(u.T,T0+s*(1+1.6*Math.exp(-s*.9))); gl.uniform1f(u.D,k*1.1); gl.uniform1f(u.Q,half?1:0);
-      gl.uniform1f(u.I,(P.i*(.04+.96*a)+cy*1.4)*Math.PI/180); gl.uniform1f(u.A,cx*.05); gl.uniform1f(u.Z,(V.z*a+cx*.8)*Math.PI/180); gl.uniform1f(u.E,io(s/.5));
-      gl.uniform1f(u.L,io((s-.02)/1.3)); gl.uniform1f(u.W,io((s+.2)/1.8)); gl.uniform1f(u.G,1+.75*Math.exp(-Math.pow((s-1.15)/.55,2))); tri()};
+      gl.uniform1f(u.I,(P.i*(.04+.96*a)+cy*1.4)*Math.PI/180); gl.uniform1f(u.A,cx*.05); gl.uniform1f(u.Z,(V.z*a+cx*.8)*Math.PI/180); gl.uniform1f(u.E,io(s/.8));
+      gl.uniform1f(u.L,io((s-.05)/3.1)); gl.uniform1f(u.W,io((s+.2)/1.8)); gl.uniform1f(u.G,1+.30*Math.exp(-Math.pow((s-1.9)/.9,2))); tri()};
     const blur=(src,dst,vx,vy)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,dst.f); gl.viewport(0,0,dst.w,dst.h); gl.uniform2f(P2.R,dst.w,dst.h); bind(5,src.x); gl.uniform2f(P2.V,vx/dst.w,vy/dst.h); tri()};
     const frame=(now,s)=>{ // s: seconds since the ring arrived. First a thread of light seen edge on, it runs round the hole, then the view tilts and opens
-      const [a,b,c,d,f]=targets; cam(s); bind(3,null); bind(4,null);
+      const [a,b,c,d,f]=targets; cam(s); const l=held&&held(now); if(l){V.x=l.x;V.y=l.y;V.r=l.r} bind(3,null); bind(4,null);
       gl.bindFramebuffer(gl.FRAMEBUFFER,a.f); scene(now,s,a.w,a.h,a.w/W,true);
       gl.useProgram(P2.p); gl.uniform1i(P2.X,5); blur(a,b,.8,0); blur(b,c,0,.8); blur(c,d,1,0); blur(d,f,0,1);
       gl.bindFramebuffer(gl.FRAMEBUFFER,null); bind(5,null); bind(3,c.x); bind(4,f.x); scene(now,s,cv.width,cv.height,dpr,false);
@@ -1428,7 +1428,7 @@ void main(){float v=h.x,r=abs(h.y);
       gl.disable(gl.BLEND)};
     size(); T0=40;
     addEventListener('resize',()=>{const r=host.getBoundingClientRect(); if(Math.abs(r.width-W)<1&&Math.abs(r.height-H)<1)return; size(); if(still)frame(0,30)},{passive:true});
-    if(still){frame(0,30); return{at:()=>P,start(){}}}
+    if(still){frame(0,30); return{at:()=>P,hold(){},start(){}}}
     let go=false;
     const loop=now=>{raf=0; if(!vis)return; if(go&&!t0)t0=now; const dt=last?now-last:16; last=now;
       cx+=(tx-cx)*Math.min(1,dt/420); cy+=(ty-cy)*Math.min(1,dt/420);
@@ -1439,10 +1439,10 @@ void main(){float v=h.x,r=abs(h.y);
     host.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return; tx=e.clientX/W*2-1; ty=e.clientY/H*2-1},{passive:true});
     let sr=0; addEventListener('scroll',()=>{if(sr)return; sr=requestAnimationFrame(()=>{sr=0; const y=Math.min(scrollY,H); cv.style.transform='translate3d(0,'+(y*.24).toFixed(1)+'px,0)'; cv.style.opacity=(1-y/H*.65).toFixed(3)})},{passive:true});
     new IntersectionObserver(es=>{vis=es[0].isIntersecting; if(vis&&!raf){last=0;raf=requestAnimationFrame(loop)}}).observe(host);
-    return{at:()=>P,start:()=>{if(go)return; go=true; const n=performance.getEntriesByType('navigation')[0]; lead=Math.max(0,Math.min(9,5.7+(performance.now()-(n&&n.activationStart||0))/1000))}};
+    return{at:()=>P,hold:f=>{held=f},start:()=>{if(go)return; go=true; const n=performance.getEntriesByType('navigation')[0]; lead=Math.max(0,Math.min(8.4,5.7+(performance.now()-(n&&n.activationStart||0))/1000))}};
   })();
   // opening: a ring of light on a star chart. Eight founders pass through it, it closes into the O of the logo, then travels out to become the ring of the black hole.
-  // The chart starts seen from above and keeps tilting until it lies edge on, and that line of light opens into the disc
+  // The chart starts seen from above and keeps tilting until it lies edge on. The black hole itself forms round the O while it travels, so nothing is swapped at the end
   (()=>{
     const root=document.documentElement, el=document.getElementById('open'), start=()=>{root.classList.remove('opening');root.classList.add('opened')};
     if(!root.classList.contains('opening')||!el){if(el)el.remove(); if(hole)hole.start(); start(); return}
@@ -1457,11 +1457,11 @@ void main(){float v=h.x,r=abs(h.y);
     const im=new Image(); im.onload=()=>{strip.style.backgroundImage='url('+im.src+')';ready=true}; im.onerror=()=>{lost=true}; im.src='assets/opening.webp?4';
     const end=()=>{if(done)return; done=true; removeEventListener('resize',fit); el.remove()};
     const light=()=>{if(!lit){lit=true;if(hole)hole.start()}}, words=()=>{if(!text){text=true;start()}};
-    const skip=()=>{light();words();el.classList.add('off');setTimeout(end,320)};
+    const skip=()=>{if(hole)hole.hold(null);light();words();el.classList.add('off');setTimeout(end,320)};
     // it belongs to the top of this page only: gone at once if the page jumps down, and never carried into the next page
-    const drop=()=>{if(done)return; light();words();end()}; addEventListener('scroll',()=>{if(scrollY>innerHeight*.3)drop()},{passive:true}); addEventListener('pageswap',e=>{if(done)return; drop(); if(e.viewTransition)e.viewTransition.skipTransition()});
+    const drop=()=>{if(done)return; if(hole)hole.hold(null); light();words();end()}; addEventListener('scroll',()=>{if(scrollY>innerHeight*.3)drop()},{passive:true}); addEventListener('pageswap',e=>{if(done)return; drop(); if(e.viewTransition)e.viewTransition.skipTransition()});
     ['wheel','touchmove','keydown','pointerdown'].forEach(n=>addEventListener(n,()=>{if(!done)skip()},{passive:true,once:true}));
-    const A=.46, CUT=.13, B=A+CUT*N, C=B+.30, D=C+.6, E=D+.40, F=E+.90; // pictures, the fall, the logo, the hold, the glide
+    const A=.46, CUT=.13, B=A+CUT*N, C=B+.30, D=C+.6, E=D+.40, GL=1.35, F=E+GL, HB=E+.38; // HB: the black hole starts to form // pictures, the fall, the logo, the hold, the glide
     // orbits: size (in rings), where the body starts, how fast it goes, body size, dashes
     const ORB=[[1.62,.4,1.15,1.7],[2.25,2.7,.8,2.4],[3.05,4.5,.58,1.5,1],[4.1,1.15,.42,3],[5.5,3.55,.3,1.8],[7.4,5.6,.22,2.2,1]];
     let sd=7; const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647, ST=Array.from({length:180},()=>[Math.pow(rnd(),.6)*1.1+.12,rnd()*2*PI,.45+rnd()*.85,.2+.65*Math.pow(rnd(),2)]);
@@ -1479,30 +1479,44 @@ void main(){float v=h.x,r=abs(h.y);
         if(i===1||i===3){const n=i===1?48:72; g.globalAlpha=a*.30*go*cl(flat*3); g.beginPath(); for(let j=0;j<n*go;j++){const t=st+j/n*2*PI, e=j%6?.02:.05, c=Math.cos(t), y=Math.sin(t)*flat; g.moveTo(c*rr,y*rr); g.lineTo(c*rr*(1+e),y*rr*(1+e))} g.stroke()}
         for(const m of [0,PI]){const x=Math.cos(m)*rr; g.globalAlpha=a*.5*ax; g.beginPath(); g.moveTo(x,-3); g.lineTo(x,3); g.stroke()}
         // the body and the light it leaves behind
-        const o=a*soft((s-.35-i*.05)/.4)*(1-.55*i/6); if(o>0){const T=16; for(let j=0;j<T;j++){const t1=th-j*.035, t2=t1-.036; g.globalAlpha=o*.75*Math.pow(1-j/T,1.6); g.strokeStyle='#e8ceb0'; g.lineWidth=1.2; g.beginPath(); g.moveTo(Math.cos(t1)*rr,Math.sin(t1)*rr*flat); g.lineTo(Math.cos(t2)*rr,Math.sin(t2)*rr*flat); g.stroke()}
+        const o=a*soft((s-.35-i*.05)/.4)*(1-.55*i/6)*(i?1:1-soft((s-E+.15)/.3)); if(o>0){const T=16; for(let j=0;j<T;j++){const t1=th-j*.035, t2=t1-.036; g.globalAlpha=o*.75*Math.pow(1-j/T,1.6); g.strokeStyle='#e8ceb0'; g.lineWidth=1.2; g.beginPath(); g.moveTo(Math.cos(t1)*rr,Math.sin(t1)*rr*flat); g.lineTo(Math.cos(t2)*rr,Math.sin(t2)*rr*flat); g.stroke()}
           g.globalAlpha=o; g.fillStyle='#fff4e6'; g.beginPath(); g.arc(Math.cos(th)*rr,Math.sin(th)*rr*flat,z*(1+.18*Math.sin(th)),0,2*PI); g.fill()}});
       g.restore();
+      label.r=mix(R*1.30,LW*.78,soft((s-B-.1)/.6)); const cT=Math.cos(turn), sT=Math.sin(turn), sun=1-soft((s-E+.05)/.32);
+      if(sun>0)ORB.forEach(([r,p,v],i)=>{const th=p+s*v+fall*.5, x=Math.cos(th)*r*u, y=Math.sin(th)*r*u*flat; label(i,X+x*cT-y*sT,Y+x*sT+y*cT,sun*soft((s-.45-i*.06)/.35))});
       // a quiet pocket round the logo, so no line runs through the letters
       const po=soft((s-C+.25)/.4)*(1-soft((s-E)/.35)); if(po>0){const pr=LW*1.35, pg=g.createRadialGradient(cx,cy,LW*.62,cx,cy,pr); pg.addColorStop(0,'rgba(0,0,0,1)'); pg.addColorStop(1,'rgba(0,0,0,0)'); g.globalCompositeOperation='destination-out'; g.globalAlpha=po; g.fillStyle=pg; g.fillRect(cx-pr,cy-pr,2*pr,2*pr); g.globalCompositeOperation='source-over'}
       // the dial round the ring: one mark lights for each founder, and it turns a notch with every cut
       const di=a*out((s-.2)/.6)*(1-soft((s-C+.1)/.4)); if(di>0){const n=Math.max(0,Math.min(N-1,Math.floor((s-A)/CUT))), f=(s-A)/CUT-n, no=s<A?0:n+out(f*1.6)-1, r1=R*1.13*mix(1,.62,io((s-B-.12)/.62)), T=96;
         for(let j=0;j<T;j++){const big=j%12===0, t=-PI/2+(j/T-no/T)*2*PI, w=big?.085:.04, hot=big&&s>=A&&j/12<=n; g.globalAlpha=di*(hot?.95:big?.5:.26)*cl((out((s-.2)/.7)*T-j)/6); g.strokeStyle=hot?'#ffe3c2':'#ece8e0'; g.lineWidth=hot?1.4:1; g.beginPath(); g.moveTo(cx+Math.cos(t)*r1,cy+Math.sin(t)*r1); g.lineTo(cx+Math.cos(t)*r1*(1+w),cy+Math.sin(t)*r1*(1+w)); g.stroke()}}
       g.globalAlpha=1};
+    // where the ring is at a given moment. The black hole asks for it too, so both are always in the same place
+    const sm=x=>{x=cl(x);return x*x*x*(x*(6*x-15)+10)};
+    const pose=s=>{const h=hole?hole.at():{x:cx,y:cy,r:Math.max(W,H)}, p={x:h.x,y:h.y-scrollY*.76,r:h.r}, close=io((s-B-.12)/.62), glide=sm((s-E)/GL), Ro=102.9*k;
+      return{p,close,glide,r:glide>0?Ro*Math.pow(p.r/Ro,glide):mix(R,Ro,close),x:mix(mix(cx,ox,close),p.x,glide),y:mix(mix(cy,oy,close),p.y,glide)}};
+    if(hole)hole.hold(now=>{if(done||!t0||text&&el.classList.contains('off'))return null; const e=tick.p&&now-tick.p>90?now-tick.p-34:0, o=pose((now-t0-e)/1000+jump); return o.glide<1?{x:o.x,y:o.y+scrollY*.76,r:o.r}:null});
+    // our real numbers, one on each orbit, carried round by its body
+    const NUM=[['49','days'],['570','signups'],['13K','followers'],['6.1M','views'],['211K','likes'],['3.1M','views']], fam=getComputedStyle(root).getPropertyValue('--display')||'Helvetica,Arial,sans-serif';
+    const label=(i,x,y,o)=>{const f=W<783?12:14, gap=4; g.font='500 '+f+'px '+fam; const a=g.measureText(NUM[i][0]).width; g.font='400 '+(f-2)+'px '+fam; const b=g.measureText(NUM[i][1]).width, w=a+gap+b;
+      const dx=x-cx, dy=y-cy, l=Math.hypot(dx,dy)||1, X=x+dx/l*(w/2+12), Y=y+dy/l*17; // it sits on the outer side of its body
+      const nx=Math.max(0,Math.abs(X-cx)-w/2), ny=Math.max(0,Math.abs(Y-cy)-f/2); o*=soft((Math.hypot(nx,ny)-label.r)/26)*soft((Math.min(X-w/2,W-X-w/2,Y-f,H-Y-f)-6)/22); if(o<.01)return;
+      g.textBaseline='middle'; g.textAlign='left'; g.fillStyle='#fff'; g.globalAlpha=o*.92; g.font='500 '+f+'px '+fam; g.fillText(NUM[i][0],X-w/2,Y); g.fillStyle='#e9e4da'; g.globalAlpha=o*.56; g.font='400 '+(f-2)+'px '+fam; g.fillText(NUM[i][1],X-w/2+a+gap,Y+.5)};
     const tick=now=>{
       if(done)return; if(!text&&!root.classList.contains('opening')){light();text=true;return end()} if(!t0)t0=now; if(tick.p&&now-tick.p>90)t0+=now-tick.p-34; let s=(now-t0)/1000;
       if(s>A&&!ready&&!jump){if(!wait)wait=now; if(now-wait<600&&!lost){t0+=now-(tick.p||now);s=A} else jump=C-A} tick.p=now; s+=s>=A?jump:0; // slow connection: wait a moment, then go straight to the logo
-      const p=hole?hole.at():{x:cx,y:cy,r:Math.max(W,H)}, close=io((s-B-.12)/.62), glide=io((s-E)/.90), w=2*PI*102.9*k;
-      const Ro=102.9*k, So=56.2*k, r=mix(mix(R,Ro,close),p.r,glide), sw=mix(mix(1.4,So,Math.pow(close,2.2)),1.3,1-Math.pow(1-glide,3)), x=mix(mix(cx,ox,close),p.x,glide), y=mix(mix(cy,oy,close),p.y,glide), L=2*PI*r;
+      const {p,close,glide,r,x,y}=pose(s), Ro=102.9*k, So=56.2*k, sw=mix(mix(1.4,So,Math.pow(close,2.2)),1.3,1-Math.pow(1-glide,2.6)), L=2*PI*r;
       ring.setAttribute('cx',x); ring.setAttribute('cy',y); ring.setAttribute('r',r); ring.setAttribute('stroke-width',sw);
       const dr=out((s-.05)/.62); ring.setAttribute('stroke-dasharray',dr<1?(L*dr)+' '+L:'none'); ring.setAttribute('transform','rotate('+(-90-60*(1-dr))+' '+x+' '+y+')');
-      ring.style.stroke='rgb('+[mix(255,232,glide),mix(255,206,glide),mix(255,176,glide)].map(Math.round)+')'; ring.style.opacity=1-cl((s-F+.02)/.4);
-      const ma=soft((close-.35)/.6)*(1-soft(glide/.55)); met.forEach(m=>{m.setAttribute('cx',x);m.setAttribute('cy',y);m.setAttribute('r',r);m.setAttribute('stroke-width',sw+.4);m.style.opacity=ma});
+      ring.style.stroke='rgb('+[mix(255,232,glide),mix(255,206,glide),mix(255,176,glide)].map(Math.round)+')'; ring.style.opacity=1-soft((s-HB-.12)/.85);
+      const ma=soft((close-.35)/.6)*(1-soft(glide/.5)); met.forEach(m=>{m.setAttribute('cx',x);m.setAttribute('cy',y);m.setAttribute('r',r);m.setAttribute('stroke-width',sw+.4);m.style.opacity=ma});
       const n=Math.min(N-1,Math.floor((s-A)/CUT)); if(n!==shot&&s>=A){shot=n;strip.style.transform='translate3d('+(-n*100/N)+'%,0,0)'}
       const fall=inn((s-B+.06)/.42); pics.style.opacity=s<A||jump?0:out((s-A)/.12)*(1-fall*.85); pics.style.transform='translate(-50%,-50%) scale('+(.985*(1-fall)).toFixed(4)+') rotate('+(fall*38).toFixed(2)+'deg)';
-      const rv=(s-C-.02)/.55, go=cl((s-E+.02)/.34); logo.style.setProperty('--m',(cl(rv)*150-25).toFixed(1)+'%'); logo.style.opacity=rv<=0?0:1-go; logo.style.filter=go>0?'blur('+(go*9).toFixed(1)+'px)':'none';
-      const tilt=soft((s-.2)/(E-.2)), flat=mix(mix(.94,.30,tilt),0,Math.pow(cl((s-E)/.98),1.3)); // from above, to edge on
-      chart(s,mix(cx,p.x,glide),mix(cy,p.y,glide),mix(R*mix(1,.86,close),p.r*.62,glide),flat,mix(mix(-.62,-.22,tilt),0,glide),soft((s-B)/.7),soft((s-F+.22)/.5));
-      if(s>=E+.34)words(); if(s>=F-.34)light(); if(s>F+.45)return end();
+      const rv=(s-C-.02)/.55, go=soft(glide/.34), zm=r/Ro; logo.style.setProperty('--m',(cl(rv)*150-25).toFixed(1)+'%'); logo.style.opacity=rv<=0?0:1-go; logo.style.filter=go>0?'blur('+(go*2.6).toFixed(2)+'px)':'none';
+      // the letters stay attached to the O: we fly in through it and they pass by
+      logo.style.transform=glide>0?'translate(-50%,-50%) translate('+(x-cx-(ox-cx)*zm).toFixed(2)+'px,'+(y-cy-(oy-cy)*zm).toFixed(2)+'px) scale('+zm.toFixed(4)+')':'';
+      const tilt=soft((s-.2)/(E-.2)), flat=mix(mix(.94,.30,tilt),.03,sm((s-E)/(GL*.92))); // from above, to edge on
+      chart(s,mix(cx,p.x,glide),mix(cy,p.y,glide),R*mix(1,.86,close)*Math.pow(p.r*.95/(R*.86),glide),flat,mix(mix(-.62,-.22,tilt),0,glide),soft((s-B)/.7),soft((s-E-.40)/.85));
+      if(s>=E+.62)words(); if(s>=HB)light(); if(s>F+.1)return end();
       requestAnimationFrame(tick)};
     requestAnimationFrame(tick);
   })();
