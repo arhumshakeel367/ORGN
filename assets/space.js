@@ -1,6 +1,6 @@
 // hero backgrounds of the inner pages. Same space as the home page, one scene per page, each about what the page sells:
 //   voice   podcasting: the ring of light is a live waveform around the studio table, one side speaks, the other answers
-//   reels   curated content: our real reels orbit the one that is playing, in two rings, and a rocket climbs behind it
+//   reels   curated content: our real reels orbit the one that is playing, in two rings, and a rocket swings round it
 //   launch  launch videos: a rocket follows its planned path over the horizon
 //   stars   case studies: one star per follower of our own page, 789 growing to 13,000
 //   milky   the dark sections further down: the Milky Way behind our work
@@ -67,27 +67,6 @@ void main(){vec2 f=vec2(gl_FragCoord.x,R.y*D-gl_FragCoord.y)/D;vec3 col=sky(f);
   col+=vec3(1.,.80,.60)*.05*side*exp(-abs(r-1.)*8.);
   float r2=ov(e2),s2=.78+.40*cos(TAU*(atan(e2.x,-e2.y)/TAU-.30)),d2=(r2-1.)/max(1.1/(E.w*D),.0012);col+=vec3(1.,.92,.82)*.34*s2*exp(-d2*d2)+vec3(1.,.82,.64)*.022*s2*exp(-abs(r2-1.)*9.);
   float cl=A.x-B.x;if(cl>R.x*.3)col=mix(sky(f),col,smoothstep(cl-B.x*1.15,cl-B.x*.55,f.x));else col=mix(sky(f),col,smoothstep(A.y-B.y-B.x*.78,A.y-B.y-B.x*.40,f.y));
-  // the rocket: up from the horizon, behind the film, out over the top, smaller as it goes
-  {bool wide=cl>R.x*.3;float yb=R.y-10.,yt=wide?-130.:A.y-B.y-B.x*1.05,hy=yb-yt,k=F>.5?.27:mod(T-21.6,27.)/10.5,hd=k*(.66+.34*k),v=(yb-f.y)/hy;
-    float X=A.x+B.x*(-.52+.15*v+1.1*v*v),sl=B.x*(.15+2.2*v)/hy,d=(f.x-X)/sqrt(1.+sl*sl),back=(hd-v)*hy,out1=wide?1.:smoothstep(1.,.80,v);
-    // the trail thins out and drifts as it cools
-    if(back>-2.&&abs(d)<60.){float n=textureLod(N,vec2(v*1.7,T*.010),0.).r,n2=textureLod(N,vec2(v*7.,d*.010+T*.02),0.).r,w=1.2+max(back,0.)*.012*(.5+n),dd=d+(n-.5)*max(back,0.)*.05,fd=exp(-max(back,0.)/(hy*.24))*smoothstep(-2.,6.,back)*out1;
-      col+=mix(vec3(1.,.93,.84),vec3(.92,.66,.45),smoothstep(0.,hy*.22,back))*fd*(.62*exp(-dd*dd/(w*w))*(.6+.7*n2)+.10*exp(-abs(dd)/(w*3.2)));}
-    float s1=B.x*(.15+2.2*hd)/hy;vec2 ax=normalize(vec2(s1,-1.)),q=f-vec2(A.x+B.x*(-.52+.15*hd+1.1*hd*hd),yb-hd*hy);float len=(wide?88.:54.)*mix(1.04,.62,clamp(hd,0.,1.)),t=dot(q,ax)/len,n=dot(q,vec2(-ax.y,ax.x))/len,an=abs(n),pw=1./(len*D);
-    if(hd<1.25&&t>-1.6&&t<1.2&&an<.8){float fo=wide?1.:smoothstep(.98,.82,hd);
-      float fk=.86+.14*sin(T*41.)*sin(T*27.),ft=max(-t-.02,0.),fw=.046*(1.-ft/.9)+.004;
-      col+=fo*step(t,.0)*step(ft,.9)*fk*(vec3(1.,.96,.90)*1.7*exp(-n*n/(fw*fw*.35))*smoothstep(.42,.0,ft)+vec3(1.,.66,.36)*.8*exp(-n*n/(fw*fw))*smoothstep(.9,.0,ft));
-      col+=fo*vec3(1.,.70,.44)*fk*(.30*exp(-length(vec2(t+.05,n))*9.)+.06*exp(-length(vec2(t+.05,n))*2.6));
-      float ro=T*.22,w=.078*(t<.66?smoothstep(-.10,.07,t)*.25+.75:pow(max(1.-pow((t-.66)/.34,2.),0.),.72));if(t<0.||t>1.)w=0.;
-      // fins, turning slowly with the body
-      float sp=clamp((.27-t)/.20,0.,1.)*.115,c1=max(abs(cos(ro)),abs(sin(ro))),fin=smoothstep(pw,-pw,an-.074-sp*c1)*smoothstep(-pw,pw,t+.045-.30*max(an-.078,0.))*step(t,.27);
-      col=mix(col,vec3(.52,.53,.56)*(n<0.?.92:.30)+vec3(1.,.62,.36)*.20*smoothstep(.12,-.04,t),fin*fo);
-      float bell=smoothstep(pw,-pw,an-(.036-.35*t*.5))*step(-.045,t)*step(t,.0);col=mix(col,vec3(.20,.17,.15),bell*fo);
-      if(w>0.){float x=clamp(n/w,-1.,1.),z=sqrt(1.-x*x),df=.07+.98*pow(clamp(-.70*x+.62*z,0.,1.),1.15);
-        vec3 b=vec3(1.,1.01,1.04)*df;float a1=smoothstep(-pw,pw,t-.055)*smoothstep(pw,-pw,t-.078),a2=smoothstep(-pw,pw,t-.60)*smoothstep(pw,-pw,t-.632),a3=smoothstep(-pw,pw,t-.36)*smoothstep(pw,-pw,t-.366);
-        b*=1.-.80*a1;b*=1.-.84*a2;b*=1.-.5*a3;
-        b+=vec3(1.,.74,.50)*(.34*pow(max(x,0.),3.)+.16*smoothstep(.22,0.,t)*z);
-        col=mix(col,b,smoothstep(pw,-pw,an-w)*fo);}}}
   // the covers, far ones first
   for(int k=0;k<14;k++){vec4 c=C[k];float id=floor(c.w),far=fract(c.w)*2.;vec2 hs=vec2(.5614,1.)*c.z,u=f-c.xy;float rd=c.z*.11;vec2 b=abs(u)-hs+rd;float sd=length(max(b,0.))+min(max(b.x,b.y),0.)-rd;
     if(sd<c.z*.5){float z=clamp(c.z/Z.z*2.63-1.63,0.,1.); // 0 far, 1 near
@@ -95,6 +74,37 @@ void main(){vec2 f=vec2(gl_FragCoord.x,R.y*D-gl_FragCoord.y)/D;vec3 col=sky(f);
       if(sd<1.){vec2 tc=clamp(u/hs*.5+.5,.004,.996);vec3 im=textureLod(K,(vec2(mod(id,8.),floor(id/8.))+tc)/vec2(8.,2.),max(0.,log2(114./(c.z*D)))).rgb;
         im=mix(vec3(dot(im,vec3(.3,.58,.12))),im,.80)*vec3(1.03,.99,.93)*mix(.34,1.08,z)*mix(1.,.80,far);im+=vec3(1.,.92,.82)*.16*mix(.4,1.,z)*smoothstep(-1.6,-.4,sd);
         col=mix(col,im*1.05,Q*smoothstep(.6,-.6,sd*D));}}}
+  // the rocket: in low over the horizon, round under the film and up its open side. Never behind the film, so it is on show for the whole flight
+  {bool wide=cl>R.x*.3;float hx=A.x+B.x,XR=min(hx+(R.x-hx)*.5,hx+B.x*.78),r=wide?min(230.,(XR-A.x)*.8):(XR-A.x)*.51,al=wide?62./R.x:.10,yb=wide?R.y-120.:mix(A.y+B.y,R.y-30.,.46),len=wide?158.:R.x>600.?124.:92.;
+    vec2 C0=vec2(XR-r,yb-r),u=vec2(cos(al),-sin(al)),q=f-C0;float SL=(C0.x+r*sin(al)+len)/u.x,SA=r*(TAU*.25-al),top=wide?C0.y+len*1.2:C0.y-(A.y-B.y)+len*1.35,all=SL+SA+top;
+    float k=F>.5?.80:mod(T-20.5,21.)/16.,hd=(k*.86+.14*k*k)*all,s,d; // how far along the path, and how far off it
+    if(q.y<0.){d=q.x-r;s=SL+SA-q.y;}else if(dot(q,u)<0.&&q.x<r*.5){d=dot(q,vec2(-u.y,u.x))-r;s=SL+dot(q,u);}else{d=length(q)-r;s=SL+r*(atan(q.x,q.y)-al);}
+    float gone=wide?1.:smoothstep(all,all-len*1.1,hd),here=wide?1.:smoothstep(all-len*.2,all-len*1.3,s),after=exp(-max(0.,hd-all)/all*9.);
+    // the trail: hot and thin behind the engines, wide and faint as it cools
+    float back=hd-s;if(back>-2.&&abs(d)<70.){float n=textureLod(N,vec2(s*.0016,T*.010),0.).r,n2=textureLod(N,vec2(s*.009,d*.010+T*.02),0.).r,w=2.2+back*.013*(.5+n),dd=d+(n-.5)*back*.045,fd=exp(-back/(all*.17))*smoothstep(-2.,6.,back)*here*after;
+      col+=mix(vec3(1.,.93,.84),vec3(.95,.68,.46),smoothstep(0.,all*.2,back))*fd*(.80*exp(-dd*dd/(w*w))*(.6+.7*n2)+.13*exp(-abs(dd)/(w*3.2)));}
+    vec2 ax,P0;if(hd<SL){ax=u;P0=C0-vec2(u.y,-u.x)*r+u*(hd-SL);}else if(hd<SL+SA){float g=al+(hd-SL)/r;ax=vec2(cos(g),-sin(g));P0=C0+r*vec2(sin(g),cos(g));}else{ax=vec2(0.,-1.);P0=C0+vec2(r,-(hd-SL-SA));}
+    len*=mix(1.,.86,clamp(hd/all,0.,1.));q=f-P0;vec2 sd2=vec2(-ax.y,ax.x);float t=dot(q,ax)/len,n=dot(q,sd2)/len,an=abs(n),pw=1./(len*D);
+    if(hd<all+len*2.&&t>-1.9&&t<1.3&&an<1.){float fo=gone;
+      // the flame and the light it throws around it
+      float fk=.86+.14*sin(T*41.)*sin(T*27.),ft=max(back/len-.02,0.),nf=d/len,fw=.050*(1.-ft/.78)+.004;
+      col+=fo*step(t,.0)*step(ft,.78)*fk*(vec3(1.,.97,.92)*2.3*exp(-nf*nf/(fw*fw*.35))*smoothstep(.42,.0,ft)+vec3(1.,.66,.36)*1.1*exp(-nf*nf/(fw*fw))*smoothstep(.78,.0,ft));
+      col+=fo*vec3(1.,.70,.44)*fk*(.46*exp(-length(vec2(t+.05,n))*8.)+.10*exp(-length(vec2(t+.05,n))*2.4));
+      // light from the upper left, and the warm glow of the horizon from below
+      vec2 LT=vec2(-.56,-.62);float ld=dot(sd2,LT),lw=sd2.y,ro=T*.22;
+      float w=.080*(t<.64?smoothstep(-.10,.07,t)*.22+.78:pow(max(1.-pow((t-.64)/.36,2.),0.),.70));if(t<0.||t>1.)w=0.;
+      float sp=clamp((.28-t)/.21,0.,1.)*.118,c1=max(abs(cos(ro)),abs(sin(ro))),fin=smoothstep(pw,-pw,an-.076-sp*c1)*smoothstep(-pw,pw,t+.05-.32*max(an-.08,0.))*step(t,.28),sg=n<0.?-1.:1.;
+      col=mix(col,vec3(.60,.62,.66)*(.42+.50*max(sg*ld,0.)+.12)+vec3(1.,.62,.36)*(.24*smoothstep(.12,-.04,t)+.10*max(sg*lw,0.)),fin*fo);
+      float bell=smoothstep(pw,-pw,an-(.040-.35*t*.5))*step(-.05,t)*step(t,.0);col=mix(col,vec3(.24,.20,.17),bell*fo);
+      if(w>0.){float x=clamp(n/w,-1.,1.),z=sqrt(1.-x*x),df=.13+1.12*pow(clamp(x*ld+.55*z,0.,1.),1.1);
+
+#define BD(a,b) smoothstep(-pw,pw,t-a)*smoothstep(pw,-pw,t-b)
+        vec3 b=vec3(1.,1.,1.02)*df;
+        b*=1.-.82*(BD(.055,.080));b*=1.-.86*(BD(.585,.622));b*=1.-.45*(BD(.340,.346));b*=1.-.45*(BD(.200,.205));b*=1.-.30*(BD(.470,.474));
+        b=mix(b,vec3(.05,.06,.08)+vec3(.5,.58,.7)*pow(z,6.)*.35,smoothstep(.026,.026-pw*1.6,length(vec2(t-.70,n)))); // window
+        b+=vec3(1.,1.,1.)*.55*pow(clamp(x*ld*1.1+.72*z,0.,1.),14.);
+        b+=vec3(1.,.70,.44)*(.42*pow(max(x*lw,0.),2.)+.22*smoothstep(.24,0.,t)*z);
+        col=mix(col,b,smoothstep(pw,-pw,an-w)*fo);}}}
   col*=smoothstep(0.,.5,L*1.5-abs(f.x-A.x)/R.x);
   o=vec4(done(col),1.);}`,
 milky:`float fb(vec2 p){return .52*textureLod(N,p,0.).r+.28*textureLod(N,p*2.3+.31,0.).r+.20*textureLod(N,p*5.7+.67,0.).r;}
