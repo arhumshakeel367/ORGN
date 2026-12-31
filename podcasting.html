@@ -572,6 +572,37 @@ footer nav a:active{transform:none}
 .cta-card .mail a:hover{opacity:.7}.cta-card .mail a:active{opacity:.5}
 .hero.sub-hero{padding-bottom:calc(var(--limb)*.62)}
 .pod,.cs:first-of-type{padding-top:calc(var(--sec)*.75)}
+/* clips: covers only until one is opened */
+.clips{padding-top:0}
+.clip-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px;padding:0 12px}
+.clip{display:block;color:inherit;text-decoration:none;border-radius:14px;outline-offset:6px}
+.clip .cp{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border-radius:14px;background:#0d0f12;box-shadow:0 0 0 1px rgba(12,14,18,.06),0 22px 36px -26px rgba(12,14,18,.5)}
+.clip img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--spring)}
+.clip .cp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,5,6,0) 76%,rgba(3,5,6,.42));pointer-events:none}
+.clip .pb{position:absolute;left:10px;bottom:10px;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(244,244,242,.94);color:#0a0a0a;transition:transform .6s var(--spring)}
+.clip .pb svg{width:12px;height:12px;fill:currentColor}
+.clip em{position:absolute;right:12px;bottom:20px;z-index:1;font:500 11px/1 var(--mono);font-style:normal;color:#f4f4f2}
+.clip small{display:block;margin-top:14px;font:400 12.5px/1.3 var(--body);color:var(--muted)}
+.clip b{display:block;margin-top:5px;font:500 16px/1.25 var(--display);letter-spacing:-.02em;text-wrap:balance}
+@media (max-width:479px){.clip small{font-size:11.5px;letter-spacing:-.01em;white-space:nowrap}.clip .pb{width:30px;height:30px}.clip em{bottom:17px}}
+@media (hover:hover){.clip:hover img{transform:scale(1.035)}.clip:hover .pb{transform:scale(1.1)}}
+.clip:focus-visible{outline:2px solid currentColor}
+.clip:active .cp{transform:scale(.985)}
+.vdlg{width:min(92vw,calc((100dvh - 128px)*9/16),440px);margin:auto;padding:0;border:0;border-radius:18px;overflow:hidden;background:#0a0c0f;color:var(--snow);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 60px 120px -40px rgba(0,0,0,.9)}
+.vdlg[open]{animation:vd-in .5s var(--spring) both}
+.vdlg::backdrop{background:rgba(1,2,3,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.vdlg video{display:block;width:100%;aspect-ratio:9/16;background:#000}
+.vdlg .vm{padding:14px 18px 16px}
+.vdlg small{display:block;font:400 12px/1.2 var(--body);color:var(--snow-50)}
+.vdlg b{display:block;margin-top:5px;font:500 16px/1.25 var(--display);letter-spacing:-.02em}
+.vdlg .rx{position:absolute;right:10px;top:10px;z-index:2;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;background:rgba(10,12,15,.72);color:#f4f4f2;box-shadow:0 0 0 1px rgba(255,255,255,.22) inset;transition:transform .5s var(--spring)}
+.vdlg .rx:hover{transform:scale(1.08) rotate(90deg)}
+.vdlg .rx:focus-visible{outline:2px solid #f4f4f2;outline-offset:2px}
+.vdlg .rx:active{transform:scale(.92)}
+.vdlg .rx svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+@keyframes vd-in{from{opacity:0;transform:translateY(18px) scale(.97)}}
+@media (min-width:900px){.clip-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px}.clip b{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.vdlg[open]{animation:none}}
 </style>
 <script>
 /* aim the page change at the ring of the page that is opening */
@@ -681,6 +712,24 @@ var end=function(){i.remove()};t.finished.then(end,end)});
         <div class="st-w rv"><span class="tg">Step <b>04</b> / 04</span><h3>Distribution</h3><p>Uploaded natively where tech and VC audiences already are, <b>on a steady schedule.</b></p></div>
         <div class="ob rv"><div class="g4"><div class="pf an" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17" cy="7" r=".9" fill="currentColor" stroke="none"/></svg>Instagram</div><div class="pf an" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor" stroke="none"/></svg>YouTube</div><div class="pf an" style="--i:2"><svg class="xg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X</div><div class="pf an" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 10.8v5.700M11.500 16.500v-5.700M11.500 13.600c0-1.700 1.100-2.800 2.500-2.800s2.200 1 2.200 2.700v3"/><circle cx="8" cy="7.800" r=".9" fill="currentColor" stroke="none"/></svg>LinkedIn</div></div></div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="pod clips" id="clips">
+  <div class="rail">
+    <div class="sec-head rv">
+      <div><span class="label">Clips</span><h2>Clips we’ve made</h2><p class="sec-sub">Cut from our clients’ shows, and for our own page, Founders ORGN.</p></div>
+    </div>
+    <div class="clip-g">
+      <a class="clip rv" href="assets/pod/jhs-marathon.mp4" data-clip><span class="cp"><img src="assets/pod/jhs-marathon.webp" alt="" loading="lazy" width="540" height="720"><span class="pb"><svg viewBox="0 0 12 12"><path d="M3.500 2.200v7.600L9.800 6z"/></svg></span><em>0:37</em></span><small>The James Hempton Show</small><b>Where most people quit in the Dublin Marathon</b></a>
+      <a class="clip rv" href="assets/pod/jhs-day-to-day.mp4" data-clip><span class="cp"><img src="assets/pod/jhs-day-to-day.webp" alt="" loading="lazy" width="540" height="720"><span class="pb"><svg viewBox="0 0 12 12"><path d="M3.500 2.200v7.600L9.800 6z"/></svg></span><em>0:35</em></span><small>The James Hempton Show</small><b>“I used to hate my day-to-day life”</b></a>
+      <a class="clip rv" href="assets/pod/jhs-rockefeller.mp4" data-clip><span class="cp"><img src="assets/pod/jhs-rockefeller.webp" alt="" loading="lazy" width="540" height="720"><span class="pb"><svg viewBox="0 0 12 12"><path d="M3.500 2.200v7.600L9.800 6z"/></svg></span><em>0:29</em></span><small>The James Hempton Show</small><b>One move a year changes everything</b></a>
+      <a class="clip rv" href="assets/pod/jhs-dublin.mp4" data-clip><span class="cp"><img src="assets/pod/jhs-dublin.webp" alt="" loading="lazy" width="540" height="720"><span class="pb"><svg viewBox="0 0 12 12"><path d="M3.500 2.200v7.600L9.800 6z"/></svg></span><em>0:33</em></span><small>The James Hempton Show</small><b>Why Dublin is the only marathon PB that matters</b></a>
+      <a class="clip rv" href="assets/pod/no-cheating.mp4" data-clip><span class="cp"><img src="assets/pod/no-cheating.webp" alt="" loading="lazy" width="540" height="720"><span class="pb"><svg viewBox="0 0 12 12"><path d="M3.500 2.200v7.600L9.800 6z"/></svg></span><em>0:54</em></span><small>New Order</small><b>Is using AI cheating?</b></a>
+      <a class="clip rv" href="assets/pod/no-money.mp4" data-clip><span class="cp"><img src="assets/pod/no-money.webp" alt="" loading="lazy" width="540" height="720"><span class="pb"><svg viewBox="0 0 12 12"><path d="M3.500 2.200v7.600L9.800 6z"/></svg></span><em>0:45</em></span><small>New Order</small><b>Would you let AI spend your money?</b></a>
+      <a class="clip rv" href="assets/pod/naval.mp4" data-clip><span class="cp"><img src="assets/pod/naval.webp" alt="" loading="lazy" width="540" height="720"><span class="pb"><svg viewBox="0 0 12 12"><path d="M3.500 2.200v7.600L9.800 6z"/></svg></span><em>0:59</em></span><small>Founders ORGN</small><b>Naval Ravikant: “If you can’t decide, the answer is no”</b></a>
+      <a class="clip rv" href="assets/pod/jensen.mp4" data-clip><span class="cp"><img src="assets/pod/jensen.webp" alt="" loading="lazy" width="540" height="720"><span class="pb"><svg viewBox="0 0 12 12"><path d="M3.500 2.200v7.600L9.800 6z"/></svg></span><em>0:46</em></span><small>Founders ORGN</small><b>Jensen Huang on why nobody should have to program</b></a>
     </div>
   </div>
 </section>
@@ -825,6 +874,26 @@ var end=function(){i.remove()};t.finished.then(end,end)});
   m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
   addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
   matchMedia('(min-width:720px)').addEventListener('change',e=>{if(e.matches)set(false)});
+})();
+</script>
+<dialog class="vdlg" id="vdlg" aria-label="Clip player">
+  <button class="rx" type="button" aria-label="Close"><svg viewBox="0 0 12 12"><path d="M1.500 1.500l9 9M10.500 1.500l-9 9"/></svg></button>
+  <video controls playsinline preload="none"></video>
+  <div class="vm"><small></small><b></b></div>
+</dialog>
+<script>
+// clips open in a player on the page; without it the link opens the video file
+(()=>{
+  const d=document.getElementById('vdlg'); if(!d||!d.showModal)return;
+  const v=d.querySelector('video'); let from=null;
+  document.querySelectorAll('a[data-clip]').forEach(a=>a.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey)return; e.preventDefault();
+    for(const t of ['small','b'])d.querySelector(t).textContent=a.querySelector(t).textContent;
+    from=e.detail>0?a:null; v.src=a.getAttribute('href'); d.showModal(); v.focus({preventScroll:true}); v.play().catch(()=>{});
+  }));
+  d.querySelector('.rx').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+  d.addEventListener('close',()=>{v.pause(); v.removeAttribute('src'); v.load(); const f=from; from=null; if(f)requestAnimationFrame(()=>f.blur())});
 })();
 </script>
 </body>
